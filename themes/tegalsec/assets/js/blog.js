@@ -54,7 +54,7 @@
         }
       }).catch(function () {});
     var box = k('avatars');
-    if (box) fetch('https://discord.com/api/guilds/' + dc.dataset.guild + '/widget.json')
+    if (box) fetch('https://discord.com/api/guilds/' + dc.dataset.guild + '/widget.json', { cache: 'no-store' })
       .then(function (r) { return r.json(); }).then(function (w) {
         box.innerHTML = '';
         var ms = (w.members || []), max = +(dc.dataset.max || 10);
