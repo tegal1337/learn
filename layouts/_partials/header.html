@@ -1,0 +1,33 @@
+{{- $main := site.Params.mainSite -}}
+{{- $blog := site.Params.blogSite -}}
+{{- $cur := "" -}}
+{{- if .IsHome }}{{ $cur = "home" }}{{ else if eq .Section "jalur" }}{{ $cur = .Params.track }}{{ else }}{{ with .File }}{{ $cur = .ContentBaseName }}{{ end }}{{ end -}}
+<header class="site-header">
+  <div class="wrap">
+    <div class="hd-left">
+      <a class="brand" href="{{ "" | relURL }}">TEGALSEC<span class="acc">/learn</span><span class="cursor"></span></a>
+      <nav class="nav" id="nav">
+        <a href="{{ "" | relURL }}"{{ if eq $cur "home" }} aria-current="page"{{ end }}>jalur</a>
+        {{- range sort hugo.Data.tracks "order" }}
+        {{- $p := site.GetPage (printf "/jalur/%s" .slug) }}
+        {{- with $p }}<a href="{{ .RelPermalink }}"{{ if eq $cur .Params.track }} aria-current="page"{{ end }}>{{ lower .Params.short }}</a>{{ end }}
+        {{- end }}
+        <a href="{{ "mulai/" | relURL }}"{{ if eq $cur "mulai" }} aria-current="page"{{ end }}>mulai</a>
+        <a class="nav-main" href="{{ $blog }}/">blog ↗</a>
+        <a class="nav-main" href="{{ $main }}/">tegalsec.org ↗</a>
+        <div class="nav-soc">
+          <a href="https://www.instagram.com/tegalsec/" aria-label="Instagram">{{ partial "icons/instagram.html" . }}</a>
+          <a href="https://github.com/tegal1337" aria-label="GitHub">{{ partial "icons/github.html" . }}</a>
+          <a href="https://discord.gg/cyKWK59aUC" aria-label="Discord">{{ partial "icons/discord.html" . }}</a>
+        </div>
+      </nav>
+    </div>
+    <div class="hd-right">
+      <a class="hd-main" href="{{ $blog }}/">blog ↗</a>
+      <a class="soc" href="https://github.com/{{ site.Params.repo }}" aria-label="Sumber di GitHub">{{ partial "icons/github.html" . }}</a>
+      <a class="soc" href="https://discord.gg/cyKWK59aUC" aria-label="Discord">{{ partial "icons/discord.html" . }}</a>
+      <button class="theme-toggle" type="button" aria-label="Ganti mode terang/gelap"><span class="track"></span><span class="lbl">dark</span></button>
+      <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Buka menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>

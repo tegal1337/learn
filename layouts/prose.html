@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="page-head">
+    <div class="path"><a href="{{ "" | relURL }}">~/learn</a>/<b>{{ with .File }}{{ .ContentBaseName }}{{ end }}</b></div>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  </header>
+  <article class="content lp-prose">{{ .Content }}</article>
+</div>
+{{ end }}

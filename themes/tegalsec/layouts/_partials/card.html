@@ -1,0 +1,13 @@
+<article class="card post">
+  {{- with partial "cover.html" (dict "page" . "w" 720) }}
+  <a class="thumb-wrap" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true"><img class="thumb" src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" decoding="async"></a>
+  {{- else }}
+  <a class="noimg" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ path.Base (strings.TrimSuffix "/" .RelPermalink) | truncate 28 }}</a>
+  {{- end }}
+  <div class="inner">
+    <div class="date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p class="clamp-3 dim" style="font-size:.86rem">{{ .Description | default .Summary | plainify | htmlUnescape | truncate 180 }}</p>
+    <div class="meta">{{ range first 3 .Params.categories }}<span class="tag">{{ . | urlize }}</span>{{ end }}</div>
+  </div>
+</article>

@@ -1,0 +1,7 @@
+{{- $rel := first 3 (site.RegularPages.Related .) -}}
+{{- with $rel }}
+<div class="related">
+  <h2 class="rel-h">baca juga</h2>
+  <div class="grid g3">{{ range . }}{{ partial "card.html" . }}{{ end }}</div>
+</div>
+{{- end }}

@@ -1,0 +1,9 @@
+{{- /* Kompatibilitas: tegalsec.org mengambil tulisan terbaru via /wp-json/wp/v2/posts (WordPress REST API). */ -}}
+{{- $out := slice -}}
+{{- range first 6 (where site.RegularPages "Section" "posts") -}}
+{{- $img := partial "cover.html" (dict "page" . "w" 720) -}}
+{{- $media := slice -}}
+{{- with $img }}{{ $media = slice (dict "source_url" .Permalink "media_details" (dict "sizes" (dict "medium_large" (dict "source_url" .Permalink)))) }}{{ end -}}
+{{- $out = $out | append (dict "id" .Params.wp_id "date" (.Date.Format "2006-01-02T15:04:05") "link" .Permalink "slug" (path.Base (strings.TrimSuffix "/" .RelPermalink)) "title" (dict "rendered" .Title) "excerpt" (dict "rendered" (printf "<p>%s</p>" (.Description | default .Summary | plainify))) "_embedded" (dict "wp:featuredmedia" $media)) -}}
+{{- end -}}
+{{- $out | jsonify -}}

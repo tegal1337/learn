@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="page-head">
+    <div class="path">~/blog/<b>{{ path.Base (strings.TrimSuffix "/" .RelPermalink) }}</b></div>
+    <h1>{{ .Title | lower }}</h1>
+    <p>{{ len .Pages }} tulisan</p>
+  </header>
+  <div class="layout"><div class="main-col">{{ partial "yearlog.html" .Pages }}</div>{{ partial "sidebar.html" (dict "page" . "toc" false) }}</div>
+</div>
+{{ end }}

@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{- $kind := index (dict "categories" "category" "tags" "tag" "authors" "author") .Data.Plural -}}
+<div class="wrap">
+  <header class="page-head">
+    <div class="path"><a class="faint" href="{{ "" | relURL }}">~/blog</a>/<b>{{ $kind }}</b></div>
+    <h1>{{ index (dict "tag" "tag" "category" "kategori" "author" "penulis") $kind }}</h1>
+    <p class="comment" style="margin:0">ls -l {{ $kind }}/ | sort -rn</p>
+  </header>
+  <div style="padding-bottom:64px">
+    {{- if ne $kind "tag" }}
+    <table class="ls">
+      <thead><tr><th>{{ index (dict "category" "kategori" "author" "penulis") $kind }}</th><th class="hide-sm">terakhir</th><th style="text-align:right">tulisan</th></tr></thead>
+      <tbody>
+      {{- range .Data.Terms.ByCount }}
+        <tr><td class="t"><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a></td><td class="d hide-sm">{{ (index .Pages 0).Date.Format "2006-01-02" }}</td><td class="n">{{ .Count }}</td></tr>
+      {{- end }}
+      </tbody>
+    </table>
+    {{- else }}
+    <div class="terms">{{ range .Data.Terms.Alphabetical }}<a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title }}<span class="n">{{ .Count }}</span></a>{{ end }}</div>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

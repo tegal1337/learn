@@ -1,0 +1,13 @@
+{{- $c := site.Params.community -}}
+<div class="term cta-term">
+  <div class="term-bar"><i></i><i></i><i></i><span>guest@tegalsec: ~</span></div>
+  <div class="term-body">
+    <div class="prompt">echo $PERTANYAAN</div>
+    <p class="out">Ada yang mau didiskusikan dari tulisan ini? Lanjut ngobrol bareng komunitas.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://discord.gg/{{ $c.discordInvite }}" rel="noopener" target="_blank">join discord</a>
+      <a class="btn" href="https://www.instagram.com/{{ $c.instagram }}/" rel="noopener" target="_blank">follow instagram</a>
+      <a class="btn" href="{{ "index.xml" | relURL }}">rss</a>
+    </div>
+  </div>
+</div>

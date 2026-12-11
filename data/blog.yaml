@@ -1,0 +1,45 @@
+ai-hackbot-dan-tangga-karier: AI Nggak Menggantikan Orang Security, Tapi Menggergaji Tangga Kariernya
+android-deep-link-exploitation: Android Deep Link Exploitation
+apa-itu-privilege-escalation-dan-bagaimana-contoh-serangannya: Apa Itu Privilege Escalation Dan Bagaimana Contoh Serangannya?
+bang-bisa-hack-balik: '"Bang, Bisa Hack Balik?" Kenapa Permintaan Itu Hampir Selalu Mission Impossible'
+belajar-membuat-algoritma-hash-menggunakan-python: Belajar Membuat Algoritma Hash Menggunakan Python
+beyond-the-cvss-score-memahami-risiko-nyata-di-dunia-bug-bounty: 'Beyond the CVSS Score: Memahami Risiko Nyata di Dunia Bug Bounty'
+bug-bounty-dan-ai-slop: 'Bug Bounty di Era AI Slop: Ketika Laporan Jadi Murah, Kepercayaan Jadi Mahal'
+bug-bounty-get-max-impact-idor-leads-to-account-takeover: '[BUG BOUNTY] get max impact, IDOR Leads to Account Takeover'
+bug-bounty-unrestricted-file-upload: '[BUG BOUNTY] Unrestricted File Upload Vulnerability'
+cross-platform-api-reuse-in-mobile-apps-hidden-attack-surface-in-shared-backends: 'Cross-Platform API Reuse in Mobile Apps: Hidden Attack Surface in Shared Backends'
+deep-dive-into-subdomain-takeover: Deep Dive into Subdomain Takeover
+dumping-android-application-memory: Dumping Android Application Memory
+escalation-ssrf-to-rce: '[BUG BOUNTY] Escalation SSRF to RCE'
+exposing-android-webview-security-risks: Exposing Android WebView Security Risks
+from-curiosity-to-credibility-the-researchers-journey-in-a-noisy-world: 'From Curiosity to Credibility: Perjalanan Peneliti di Dunia yang Berisik'
+glitch-in-the-ui-exploiting-hidden-frontend-elements-for-unauthorized-access: 'Glitch in the UI: Exploiting Hidden Frontend Elements for Unauthorized Access'
+hacking-risks-in-android-content-providers: Hacking Risks in Android Content Providers
+hunting-as-a-craft-membangun-rasa-ingin-tahu-seorang-pentester: 'Hunting as a Craft: Membangun Rasa Ingin Tahu Seorang Pentester'
+insecure-data-storage-vulnerabilities-android: Insecure Data Storage Vulnerabilities – Android
+introduction-basic-concepts-of-linux: Introduction & Basic Concepts of Linux
+investigasi-malware-dengan-yara-rules: Investigasi malware dengan yara rules
+keamanan-qris-mpm-cpm: 'Membedah Keamanan QRIS dari Sisi Praktisi: MPM, CPM, dan Mitos "Scan QRIS Langsung Kena Hack"'
+memahami-arah-baru-owasp-top-10-2025: Memahami Arah Baru OWASP Top 10 2025
+membedah-artex: 'Membedah ARTEX: AI Pentest Agent yang Diadopsi Penyerang, dan Cara Mendeteksinya'
+mengenal-xss-cross-site-scripting-tegal1337: Mengenal XSS (Cross Site Scripting)
+menggunakan-google-search-operator-untuk-mencari-informasi-yang-spesifik: Menggunakan Google Search Operator untuk Mencari Informasi yang Spesifik
+metode-pelacakan-osint: Metode pelacakan OSINT
+mobile-hacking-lab-food-store-local-sql-injection: 'Mobile Hacking Lab – Food Store: Local SQL Injection'
+multi-stage-social-engineering-attack-pada-korban-penipuan: Multi-Stage Social Engineering Attack pada Korban Penipuan
+owasp-top-10-series-a02-cryptographic-failures: OWASP Top 10 Series – A02 (Cryptographic Failures)
+pemrograman-web-menggunakan-session-atau-cookie: 'Pemrograman Web : Menggunakan Session atau Cookie ?'
+perintah-dasar-pada-terminal-linux: Perintah Dasar Pada Terminal Linux
+perjalanan-menemukan-celah-jenis-idor-pada-mozilla-monitor: Perjalanan menemukan celah jenis IDOR pada Mozilla Monitor
+persistent-threats-from-persistent-secrets: Persistent Threats from Persistent Secrets
+pretexta-hacker-notes-tidak-sepenuhnya-teknis: 'Pretexta: “Hacker Notes” Tidak Sepenuhnya Teknis'
+qrljacking-a-new-social-engineering-attack-vector: QRLJacking – A New Social Engineering Attack Vector
+reducing-the-manual-process-of-looking-for-xss-with-dursgo-dalfox-nuclei: Reducing the manual process of looking for XSS with dursgo/dalfox/nuclei.
+reflected-xss-bypass-waf-page-notfound: Reflected XSS bypass WAF & Page notfound
+security-and-exploitation-of-broadcast-receivers-in-android: Security and Exploitation of Broadcast Receivers in Android
+semarang-jakarta-hanya-10-ribu-parameter-tampering-vulnerability: Semarang — Jakarta Hanya 10 Ribu, Parameter Tampering Vulnerability
+sql-injection-form-login-bypass: SQL Injection Form Login Bypass
+the-ethics-of-frustration-ketika-responsible-disclosure-berhadapan-dengan-birokrasi: 'The Ethics of Frustration: Ketika Responsible Disclosure Berhadapan dengan Birokrasi'
+tutorial-membuat-program-xss-scanner-menggunakan-python: Tutorial Membuat Program XSS Scanner Menggunakan Python
+tutorial-sniffing-telnet-dengan-wireshark-kali-linux: Tutorial Sniffing Telnet Dengan WireShark (Kali Linux)
+wu-spring-boot-actuator-heapdump: '[BUG BOUNTY] Unauthenticated Spring Boot Actuator to JWT Forgery and Keycloak Realm Admin'

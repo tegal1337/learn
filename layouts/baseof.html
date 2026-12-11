@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+{{ partial "header.html" . }}
+<main>
+{{ block "main" . }}{{ end }}
+</main>
+<button class="to-top" type="button" aria-label="Kembali ke atas">cd ~</button>
+{{ partial "footer.html" . }}
+{{- $js := slice (resources.Get "js/main.js") (resources.Get "js/blog.js") (resources.Get "js/learn.js") | resources.Concat "assets/js/tegalsec.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

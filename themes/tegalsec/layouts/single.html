@@ -1,0 +1,49 @@
+{{ define "main" }}
+{{- $isPost := eq .Section "posts" -}}
+{{- $toc := and $isPost (ge (len (findRE "<h[23]" .Content)) 3) -}}
+<div class="wrap">
+  <header class="article-head">
+    <div class="path"><a href="{{ "" | relURL }}">~/blog</a>/{{ if $isPost }}{{ with index (.GetTerms "categories") 0 }}<a href="{{ .RelPermalink }}">{{ .Title | urlize }}</a>/{{ end }}{{ end }}<b>{{ path.Base (strings.TrimSuffix "/" .RelPermalink) }}</b></div>
+    <h1>{{ .Title }}</h1>
+    {{- if $isPost }}
+    <div class="meta">
+      {{- with .GetTerms "authors" }}{{ with index . 0 }}<a class="by" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+      <span>{{ .Date | time.Format ":date_long" }}</span>
+      <span>{{ .ReadingTime }} menit baca</span>
+      {{- if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}<span>diperbarui {{ .Lastmod.Format "2006-01-02" }}</span>{{ end }}
+    </div>
+    {{- end }}
+  </header>
+  <div class="layout{{ if not $isPost }} single-col{{ end }}">
+    <article class="main-col">
+      {{- if $isPost }}{{ with partial "cover.html" (dict "page" . "w" 1200) }}
+      <figure class="cover"><img src="{{ .RelPermalink }}" alt="{{ with $.Params.cover }}{{ .alt | default $.Title }}{{ else }}{{ $.Title }}{{ end }}" width="{{ .Width }}" height="{{ .Height }}" fetchpriority="high"></figure>
+      {{- end }}{{ end }}
+      <div class="content">
+        {{ .Content }}
+      </div>
+      {{- if $isPost }}
+      <footer class="post-foot">
+        {{- with .GetTerms "tags" }}
+        <div class="tags">{{ range . }}<a class="chip" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>
+        {{- end }}
+        <div class="share-row"><span class="faint"># bagikan tulisan ini</span>{{ partial "share.html" . }}</div>
+        {{ partial "authorbox.html" . }}
+        <nav class="prevnext">
+          {{- with .PrevInSection }}<a class="prev" href="{{ .RelPermalink }}"><small>← lebih lama</small>{{ .Title }}</a>{{ end }}
+          {{- with .NextInSection }}<a class="next" href="{{ .RelPermalink }}"><small>lebih baru →</small>{{ .Title }}</a>{{ end }}
+        </nav>
+        {{- with .File }}
+        <p class="edit-gh"><a href="https://github.com/{{ site.Params.repo }}/blob/main/content/{{ .Path }}" rel="noopener" target="_blank">ada typo / salah info? perbaiki di github →</a></p>
+        {{- end }}
+      </footer>
+      {{ partial "cta.html" . }}
+      {{ partial "comments.html" . }}
+      {{- end }}
+    </article>
+    {{- if $isPost }}{{ partial "sidebar.html" (dict "page" . "toc" $toc) }}{{ end }}
+  </div>
+  {{- if $isPost }}{{ partial "related.html" . }}{{ end }}
+</div>
+{{- if $isPost }}<div class="read-progress" aria-hidden="true"><span></span></div>{{ end }}
+{{ end }}

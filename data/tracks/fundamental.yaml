@@ -1,0 +1,130 @@
+slug: fundamental
+order: 1
+code: "00"
+title: Fundamental
+tagline: Linux, jaringan, web, dan scripting. Pondasi sebelum menyentuh exploit apa pun.
+intro: >-
+  Hampir semua orang yang "mentok" di bidang offensive security mentoknya bukan di tools,
+  tapi di dasar: tidak paham apa yang terjadi di terminal, di jaringan, atau di balik request HTTP.
+  Jalur ini membangun dasar itu. Kerjakan berurutan, tapi jangan terlalu lama terjebak di teori.
+  Begitu nyaman di terminal dan paham alur HTTP, kamu sudah boleh mulai jalur lain sambil melengkapi yang ini.
+stages:
+  - id: linux
+    title: Hidup di terminal Linux
+    goal: Nyaman bekerja di command line tanpa GUI, karena hampir semua tools dan server ada di sini.
+    topics:
+      - Navigasi file system, permission (rwx, SUID), user dan group
+      - Pipe, redirect, grep, find, awk, sed untuk mengolah output
+      - Proses, service, cron, dan log sistem
+      - SSH, key-based auth, dan transfer file (scp, rsync)
+    resources:
+      - name: OverTheWire Bandit
+        url: https://overthewire.org/wargames/bandit/
+        note: Wargame berbasis SSH. Tiap level memaksa kamu memakai satu konsep baru.
+      - name: The Linux Command Line (buku gratis)
+        url: https://linuxcommand.org/tlcl.php
+        note: Buku lengkap dari nol sampai shell scripting, legal dan gratis.
+      - name: explainshell
+        url: https://explainshell.com/
+        note: Tempel perintah yang tidak kamu pahami, lihat arti tiap flag-nya.
+    practice:
+      - name: OverTheWire Bandit sampai level 20
+        url: https://overthewire.org/wargames/bandit/
+    blog:
+      - introduction-basic-concepts-of-linux
+      - perintah-dasar-pada-terminal-linux
+    checkpoint:
+      - Bisa mencari file berdasarkan owner, permission, atau isi tanpa melihat contekan
+      - Paham kenapa binary SUID berbahaya
+      - Bisa login SSH pakai key dan menyalin file antar mesin
+
+  - id: networking
+    title: Jaringan dan protokol
+    goal: Paham perjalanan sebuah paket, dari DNS lookup sampai respons diterima.
+    topics:
+      - Model OSI dan TCP/IP, perbedaan TCP dan UDP, three-way handshake
+      - IP addressing, subnetting, routing dasar, NAT
+      - DNS, DHCP, HTTP, TLS, SMB, dan port umum
+      - Membaca traffic dengan Wireshark dan tcpdump
+    resources:
+      - name: Professor Messer Network+ (video gratis)
+        url: https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/
+        note: Seri video lengkap materi jaringan dasar, gratis tanpa daftar.
+      - name: Wireshark User's Guide
+        url: https://www.wireshark.org/docs/wsug_html_chunked/
+        note: Dokumentasi resmi. Fokus ke bab capture filter dan display filter.
+      - name: How DNS Works
+        url: https://dnsimple.com/comics/how-dns-works/
+        note: Komik singkat tentang alur resolusi DNS.
+      - name: Nmap Reference Guide
+        url: https://nmap.org/book/man.html
+        note: Pahami tiap jenis scan, jangan cuma hafal -sV -sC.
+    practice:
+      - name: Wireshark Sample Captures
+        url: https://wiki.wireshark.org/SampleCaptures
+    blog:
+      - tutorial-sniffing-telnet-dengan-wireshark-kali-linux
+    checkpoint:
+      - Bisa menjelaskan apa yang terjadi saat mengetik URL di browser, sampai level paket
+      - Bisa memfilter satu sesi TCP di Wireshark dan membaca isinya
+      - Paham beda hasil scan SYN dan connect di Nmap
+
+  - id: web-basics
+    title: Cara kerja web
+    goal: Paham HTTP, session, dan arsitektur aplikasi web sebelum mencoba menyerangnya.
+    topics:
+      - Request dan response HTTP, method, header, status code
+      - Cookie, session, token (JWT), dan CORS
+      - Same-Origin Policy dan cara browser menegakkannya
+      - Arsitektur umum, dari frontend dan API sampai database
+    resources:
+      - name: MDN, An overview of HTTP
+        url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+        note: Referensi paling rapi untuk HTTP, cookie, CORS, dan header keamanan.
+      - name: MDN, Same-origin policy
+        url: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy
+        note: Konsep yang menjadi dasar XSS, CSRF, dan CORS misconfiguration.
+      - name: jwt.io Introduction
+        url: https://www.jwt.io/introduction
+        note: Struktur JWT, penting untuk paham serangan token nanti.
+    practice:
+      - name: Burp Suite Community Edition
+        url: https://portswigger.net/burp/communitydownload
+    blog:
+      - pemrograman-web-menggunakan-session-atau-cookie
+    checkpoint:
+      - Bisa membaca dan mengubah request di Burp Suite
+      - Paham beda cookie HttpOnly, Secure, dan SameSite
+      - Bisa decode JWT dan menjelaskan tiap bagiannya
+
+  - id: scripting
+    title: Scripting dan otomasi
+    goal: Bisa menulis script kecil untuk mengotomasi pekerjaan berulang. Tidak perlu jadi software engineer.
+    topics:
+      - Bash scripting, loop, kondisi, parsing output
+      - Python, request HTTP, parsing JSON dan HTML, threading sederhana
+      - Membaca kode orang lain (PoC exploit, tools open source)
+      - Git dasar untuk menyimpan dan berbagi tools
+    resources:
+      - name: Automate the Boring Stuff with Python
+        url: https://automatetheboringstuff.com/
+        note: Buku Python gratis yang langsung praktik, bukan teori.
+      - name: BashGuide (Greg's Wiki)
+        url: https://mywiki.wooledge.org/BashGuide
+        note: Panduan Bash yang benar, termasuk kesalahan umum yang harus dihindari.
+      - name: Python Requests docs
+        url: https://requests.readthedocs.io/en/latest/user/quickstart/
+        note: Library yang akan kamu pakai di hampir semua script web.
+      - name: Pro Git (buku gratis)
+        url: https://git-scm.com/book/en/v2
+        note: Cukup bab 1 sampai 3 untuk mulai.
+    practice:
+      - name: picoCTF
+        url: https://picoctf.org/
+    blog:
+      - tutorial-membuat-program-xss-scanner-menggunakan-python
+      - belajar-membuat-algoritma-hash-menggunakan-python
+    checkpoint:
+      - Bisa menulis script Python yang login ke web, mengambil data, lalu menyimpannya ke file
+      - Bisa membaca PoC exploit di GitHub dan menjelaskan alurnya
+      - Tools buatanmu sendiri ada di repo GitHub

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /search/
+Disallow: /wp-json/
+
+Sitemap: {{ "sitemap.xml" | absURL }}

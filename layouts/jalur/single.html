@@ -1,0 +1,66 @@
+{{ define "main" }}
+{{- $t := index (where (sort hugo.Data.tracks "order") "slug" .Params.track) 0 -}}
+{{- $blog := site.Params.blogSite -}}
+<div class="wrap">
+  <header class="page-head lp-head">
+    <div class="path"><a href="{{ "" | relURL }}">~/learn</a>/<b>{{ $t.slug }}</b></div>
+    <h1><span class="lp-code">{{ $t.code }}</span> {{ $t.title }}</h1>
+    <p>{{ $t.intro }}</p>
+    <span class="lp-prog lp-prog-lg" data-track="{{ $t.slug }}" data-total="{{ len $t.stages }}"><span class="bar"><i style="width:0"></i></span><span class="txt">0/{{ len $t.stages }} tahap selesai</span></span>
+  </header>
+
+  <div class="lp-layout">
+    <nav class="lp-toc" aria-label="Tahap">
+      <h4>tahap</h4>
+      <ol>{{ range $i, $s := $t.stages }}<li><a href="#{{ $s.id }}" data-stage-link="{{ $t.slug }}/{{ $s.id }}">{{ $s.title }}</a></li>{{ end }}</ol>
+    </nav>
+
+    <ol class="lp-stages">
+      {{- range $i, $s := $t.stages }}
+      <li class="lp-stage" id="{{ $s.id }}" data-key="{{ $t.slug }}/{{ $s.id }}">
+        <div class="lp-node" aria-hidden="true">{{ add $i 1 }}</div>
+        <div class="lp-card">
+          <div class="lp-card-head">
+            <h2>{{ $s.title }}</h2>
+            <label class="lp-done"><input type="checkbox" data-done="{{ $t.slug }}/{{ $s.id }}"> selesai</label>
+          </div>
+          <p class="lp-goal">{{ $s.goal }}</p>
+
+          <h3>yang dipelajari</h3>
+          <ul class="lp-list">{{ range $s.topics }}<li>{{ . }}</li>{{ end }}</ul>
+
+          <h3>resource</h3>
+          <ul class="lp-res">
+            {{- range $s.resources }}
+            <li><a href="{{ .url }}" rel="noopener" target="_blank">{{ .name }} ↗</a><span>{{ .note }}</span></li>
+            {{- end }}
+          </ul>
+
+          <h3>latihan</h3>
+          <ul class="lp-res lp-lab">
+            {{- range $s.practice }}
+            <li><a href="{{ .url }}" rel="noopener" target="_blank">{{ .name }} ↗</a></li>
+            {{- end }}
+          </ul>
+
+          {{- with $s.blog }}
+          <h3>dari blog tegalsec</h3>
+          <ul class="lp-res lp-blog">
+            {{- range . }}<li><a href="{{ $blog }}/{{ . }}/">{{ index hugo.Data.blog . | default . }}</a></li>{{ end }}
+          </ul>
+          {{- end }}
+
+          <h3>checkpoint</h3>
+          <ul class="lp-check">{{ range $s.checkpoint }}<li>{{ . }}</li>{{ end }}</ul>
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+  </div>
+
+  <nav class="lp-next">
+    {{- with .NextInSection }}<a class="btn" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}
+    {{- with .PrevInSection }}<a class="btn btn-primary" href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+  </nav>
+</div>
+{{ end }}

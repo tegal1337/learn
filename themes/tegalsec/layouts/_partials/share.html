@@ -1,0 +1,10 @@
+{{- $u := .Permalink | urlquery -}}{{- $t := .Title | urlquery -}}
+<div class="share-btns" data-url="{{ .Permalink }}" data-title="{{ .Title }}">
+  <a class="sb" href="https://x.com/intent/tweet?text={{ $t }}&url={{ $u }}&via=tegalsec" rel="noopener" target="_blank">x</a>
+  <a class="sb" href="https://www.facebook.com/sharer/sharer.php?u={{ $u }}" rel="noopener" target="_blank">facebook</a>
+  <a class="sb" href="https://www.linkedin.com/sharing/share-offsite/?url={{ $u }}" rel="noopener" target="_blank">linkedin</a>
+  <a class="sb" href="https://api.whatsapp.com/send?text={{ printf "%s %s" .Title .Permalink | urlquery }}" rel="noopener" target="_blank">whatsapp</a>
+  <a class="sb" href="https://t.me/share/url?url={{ $u }}&text={{ $t }}" rel="noopener" target="_blank">telegram</a>
+  <button class="sb sb-copy" type="button">salin link</button>
+  <button class="sb sb-native" type="button" hidden>lainnya…</button>
+</div>

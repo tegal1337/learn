@@ -1,0 +1,7 @@
+{{- /* returns resized cover image resource (or nil). input: dict page, w */ -}}
+{{- $p := .page -}}{{- $r := "" -}}
+{{- with $p.Params.cover -}}{{- with .image -}}{{- $r = $p.Resources.GetMatch . -}}{{- end -}}{{- end -}}
+{{- if and $r (in (slice "image/jpeg" "image/png" "image/webp") $r.MediaType.Type) -}}
+  {{- if gt $r.Width $.w -}}{{- $r = $r.Resize (printf "%dx" $.w) -}}{{- end -}}
+{{- end -}}
+{{- return $r -}}

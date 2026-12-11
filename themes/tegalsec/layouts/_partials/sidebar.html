@@ -1,0 +1,74 @@
+{{- /* input: dict "page" . "toc" bool */ -}}
+{{- $p := .page -}}
+{{- $c := site.Params.community -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+<aside class="sidebar">
+
+  {{- if $p.IsPage }}
+  <div class="side-box">
+    <h4 class="side-h">bagikan</h4>
+    {{ partial "share.html" $p }}
+  </div>
+  {{- else }}
+  <form class="side-box side-search" action="{{ "search/" | relURL }}" method="get" role="search">
+    <h4 class="side-h">cari</h4>
+    <div class="search-box"><input name="q" type="search" placeholder="grep -ri ..." aria-label="Cari tulisan"></div>
+  </form>
+  {{- end }}
+
+  <div class="side-box w-discord" data-invite="{{ $c.discordInvite }}" data-guild="{{ $c.discordGuild }}">
+    <h4 class="side-h">komunitas</h4>
+    <div class="w-head">
+      <span class="w-icon">{{ partial "icons/discord.html" . }}</span>
+      <div><b class="w-name" data-k="name">TEGALSEC OFFICIAL</b><div class="w-sub"><span class="dot on"></span><span data-k="online">–</span> online · <span data-k="members">–</span> member</div></div>
+    </div>
+    <div class="avatars" data-k="avatars"></div>
+    <a class="btn btn-primary w-btn" href="https://discord.gg/{{ $c.discordInvite }}" rel="noopener" target="_blank">join discord →</a>
+    <div class="side-links">
+      <a href="https://www.instagram.com/{{ $c.instagram }}/" rel="noopener" target="_blank">{{ partial "icons/instagram.html" . }}@{{ $c.instagram }}</a>
+      <a href="https://github.com/{{ $c.github }}" rel="noopener" target="_blank">{{ partial "icons/github.html" . }}{{ $c.github }}</a>
+    </div>
+  </div>
+
+  <div class="side-box">
+    <h4 class="side-h">kategori</h4>
+    <ul class="side-list">
+      {{- range first 10 site.Taxonomies.categories.ByCount }}
+      <li><a href="{{ .Page.RelPermalink }}"{{ if and $p.IsPage (in ($p.Params.categories | default slice) .Page.Title) }} class="cur"{{ end }}>{{ .Page.Title | lower }}</a><span>{{ .Count }}</span></li>
+      {{- end }}
+    </ul>
+    <a class="side-more" href="{{ "category/" | relURL }}">ls category/ →</a>
+  </div>
+
+  <div class="side-box">
+    <h4 class="side-h">arsip</h4>
+    <ul class="side-list">
+      {{- range $posts.GroupByDate "2006" }}
+      <li><a href="{{ "archives/" | relURL }}#y{{ .Key }}"{{ if and $p.IsPage (eq ($p.Date.Format "2006") .Key) }} class="cur"{{ end }}>{{ .Key }}/</a><span>{{ len .Pages }}</span></li>
+      {{- end }}
+    </ul>
+  </div>
+
+  <div class="side-box">
+    <h4 class="side-h">tag populer</h4>
+    <div class="tag-cloud">
+      {{- range first 18 site.Taxonomies.tags.ByCount }}<a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>{{ end }}
+    </div>
+    <a class="side-more" href="{{ "tag/" | relURL }}">ls tag/ →</a>
+  </div>
+
+  <div class="side-box">
+    <h4 class="side-h">penulis</h4>
+    <ul class="side-list">
+      {{- range site.Taxonomies.authors.ByCount }}
+      <li><a href="{{ .Page.RelPermalink }}"{{ if and $p.IsPage (in ($p.Params.authors | default slice) (path.Base (strings.TrimSuffix "/" .Page.RelPermalink))) }} class="cur"{{ end }}>{{ .Page.Title }}</a><span>{{ .Count }}</span></li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- if .toc }}
+  <div class="side-box toc-box">
+    <h4 class="side-h">isi tulisan</h4>
+    <nav class="toc">{{ $p.TableOfContents }}</nav>
+  </div>
+  {{- end }}
+</aside>

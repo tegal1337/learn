@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="page-head">
+    <div class="path">~/blog/<b>search</b></div>
+    <h1>cari</h1>
+    <p>grep -ri judul, isi, kategori, dan tag semua tulisan</p>
+  </header>
+  <div style="padding-bottom:64px">
+    <div class="search-box"><input id="q" type="search" placeholder="contoh: idor, android, xss" autocomplete="off" autofocus aria-label="Kata kunci"></div>
+    <p id="search-stat"></p>
+    <ol class="log" id="results" data-index="{{ "index.json" | relURL }}"></ol>
+  </div>
+</div>
+{{ end }}

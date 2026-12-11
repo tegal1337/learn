@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $pag := .Paginate (cond (eq (len $posts) 0) $posts (after 1 $posts)) 10 -}}
+{{- $first := index $posts 0 -}}
+<div class="wrap">
+  <header class="blog-head">
+    <div>
+      <div class="path">~/<b>blog</b></div>
+      <h1>catatan &amp; writeup komunitas<span class="cursor"></span></h1>
+      {{- $topics := slice -}}
+      {{- range site.Taxonomies.categories.ByCount }}{{ if and (lt (len $topics) 5) (ne (lower .Page.Title) "uncategorized") }}{{ $topics = $topics | append (lower .Page.Title) }}{{ end }}{{ end }}
+      <p>{{ len $posts }} tulisan · {{ len site.Taxonomies.authors }} penulis · {{ len site.Taxonomies.categories }} kategori · sejak {{ (index (last 1 $posts) 0).Date.Year }}{{ with $topics }}<br><span class="faint">topik terbanyak:</span> {{ delimit . ", " }}{{ end }}{{ with index $posts 0 }}<br><span class="faint">terakhir update:</span> {{ .Date | time.Format ":date_long" }}{{ end }}</p>
+    </div>
+    <nav class="cat-strip" aria-label="Kategori">
+      <a href="{{ "archives/" | relURL }}" class="on">semua</a>
+      {{- range first 7 site.Taxonomies.categories.ByCount }}{{ if ne .Page.Title "Uncategorized" }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title | lower }}</a>{{ end }}{{ end }}
+    </nav>
+  </header>
+
+  {{- if eq $pag.PageNumber 1 }}
+  <article class="feature">
+    {{- with partial "cover.html" (dict "page" $first "w" 1000) }}
+    <a class="f-img" href="{{ $first.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" fetchpriority="high"></a>
+    {{- end }}
+    <div class="f-body">
+      <span class="badge">terbaru</span>
+      <h2><a href="{{ $first.RelPermalink }}">{{ $first.Title }}</a></h2>
+      <p>{{ $first.Description | default $first.Summary | plainify | htmlUnescape | truncate 240 }}</p>
+      <div class="meta"><span>{{ $first.Date | time.Format ":date_long" }}</span>{{ with $first.GetTerms "authors" }}{{ with index . 0 }}<a class="tag" style="color:var(--text)" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}<span>{{ $first.ReadingTime }} menit baca</span></div>
+      <a class="btn btn-primary" href="{{ $first.RelPermalink }}">baca →</a>
+    </div>
+  </article>
+  {{- end }}
+
+  <div class="layout">
+    <div class="main-col">
+      <div class="sh"><h2>{{ if eq $pag.PageNumber 1 }}tulisan lainnya{{ else }}tulisan · page {{ $pag.PageNumber }}{{ end }}</h2><a class="more" href="{{ "archives/" | relURL }}">ls -l arsip/ →</a></div>
+      <div class="post-rows">{{ range $pag.Pages }}{{ partial "postrow.html" . }}{{ end }}</div>
+      {{ partial "pager.html" . }}
+    </div>
+    {{ partial "sidebar.html" (dict "page" . "toc" false) }}
+  </div>
+</div>
+{{ end }}

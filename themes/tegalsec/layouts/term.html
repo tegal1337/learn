@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{- $kind := index (dict "categories" "category" "tags" "tag" "authors" "author") .Data.Plural -}}
+<div class="wrap">
+  <header class="page-head">
+    <div class="path"><a class="faint" href="{{ "" | relURL }}">~/blog</a>/<a class="faint" href="{{ printf "%s/" $kind | relURL }}">{{ $kind }}</a>/<b>{{ path.Base (strings.TrimSuffix "/" .RelPermalink) }}</b></div>
+    <h1>{{ if eq $kind "tag" }}#{{ end }}{{ .Title }}</h1>
+    <p>{{ if eq $kind "author" }}penulis · {{ end }}{{ with .Description }}{{ . }} · {{ end }}{{ len .Pages }} tulisan{{ if eq $kind "author" }} · {{ (index (last 1 .Pages) 0).Date.Year }}–{{ (index .Pages 0).Date.Year }}{{ end }}</p>
+  </header>
+  <div class="layout"><div class="main-col">{{ partial "yearlog.html" .Pages }}</div>{{ partial "sidebar.html" (dict "page" . "toc" false) }}</div>
+</div>
+{{ end }}

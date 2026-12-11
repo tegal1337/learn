@@ -1,0 +1,8 @@
+{{- $p := .Paginator -}}
+{{- if gt $p.TotalPages 1 }}
+<nav class="pager" aria-label="Halaman">
+  {{- if $p.HasPrev }}<a class="btn" href="{{ $p.Prev.URL }}">← cd ..</a>{{ else }}<span class="btn" aria-disabled="true">←</span>{{ end }}
+  <span class="pos">{{ $p.PageNumber }}/{{ $p.TotalPages }}</span>
+  {{- if $p.HasNext }}<a class="btn" href="{{ $p.Next.URL }}">lebih lama →</a>{{ else }}<span class="btn" aria-disabled="true">→</span>{{ end }}
+</nav>
+{{- end }}

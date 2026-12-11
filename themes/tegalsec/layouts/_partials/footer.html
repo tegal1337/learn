@@ -1,0 +1,41 @@
+{{- $main := site.Params.mainSite -}}
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="{{ $main }}/">Tegal<span class="acc">Sec</span></a>
+        <p style="margin-top:8px;max-width:320px">Tegal IT Security Community. Komunitas keamanan siber non-profit, sejak 2018.</p>
+      </div>
+      <div>
+        <h4>blog</h4>
+        <ul>
+          <li><a href="{{ "archives/" | relURL }}">arsip</a></li>
+          <li><a href="{{ "category/" | relURL }}">kategori</a></li>
+          <li><a href="{{ "latest-docs/" | relURL }}">materi</a></li>
+          <li><a href="{{ "index.xml" | relURL }}">rss</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>halaman</h4>
+        <ul>
+          <li><a href="{{ $main }}/about.html">about</a></li>
+          <li><a href="{{ $main }}/event.html">event</a></li>
+          <li><a href="{{ $main }}/partner.html">partner</a></li>
+          <li><a href="https://github.com/tegal1337">github</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>kontak</h4>
+        <ul>
+          <li><a href="mailto:contact@tegalsec.org">contact@tegalsec.org</a></li>
+          <li><a href="https://www.instagram.com/tegalsec/">instagram</a></li>
+          <li><a href="https://discord.gg/cyKWK59aUC">discord</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>&copy; <span data-year>{{ now.Year }}</span> TegalSec</span>
+      <span>est. 2018</span>
+    </div>
+  </div>
+</footer>

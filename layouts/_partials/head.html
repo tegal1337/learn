@@ -1,0 +1,112 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{{- /* ---------- title ---------- */ -}}
+{{- $kind := .Data.Plural | default "" -}}
+{{- $base := "" -}}
+{{- if .IsHome -}}
+  {{- $base = printf "%s — %s" site.Title site.Params.tagline -}}
+{{- else if eq .Kind "term" -}}
+  {{- $label := index (dict "tags" "Tag" "categories" "Kategori" "authors" "Penulis") .Data.Plural | default "" -}}
+  {{- $base = printf "%s: %s — %s" $label .Title site.Title -}}
+{{- else -}}
+  {{- $base = printf "%s — %s" .Title site.Title -}}
+{{- end -}}
+{{- $pageNum := 1 -}}
+{{- $canon := .Permalink -}}
+{{- $title := cond (gt $pageNum 1) (printf "%s (Halaman %d)" $base $pageNum) $base -}}
+<title>{{ $title }}</title>
+
+{{- /* ---------- description ---------- */ -}}
+{{- $desc := "" -}}
+{{- if .IsPage -}}
+  {{- $desc = or .Description .Summary site.Params.description -}}
+{{- else if eq .Kind "term" -}}
+  {{- $n := len .Pages -}}
+  {{- if eq .Data.Plural "authors" -}}
+    {{- $desc = printf "%d tulisan oleh %s di %s: writeup, riset, dan catatan keamanan siber dari komunitas TegalSec." $n .Title site.Title -}}
+  {{- else if eq .Data.Plural "tags" -}}
+    {{- $desc = printf "Kumpulan %d tulisan bertag %s di %s: writeup, riset, dan catatan keamanan siber dari komunitas TegalSec." $n .Title site.Title -}}
+  {{- else -}}
+    {{- $desc = printf "Kumpulan %d tulisan kategori %s di %s: writeup, riset, dan catatan keamanan siber dari komunitas TegalSec." $n .Title site.Title -}}
+  {{- end -}}
+{{- else -}}
+  {{- $desc = or .Description site.Params.description -}}
+{{- end -}}
+{{- $desc = $desc | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 -}}
+<meta name="description" content="{{ $desc }}">
+
+{{- /* ---------- robots ---------- */ -}}
+{{- $noindex := or (eq .Layout "search") (eq .Kind "404") .Params.noindex -}}
+{{- if $noindex }}
+<meta name="robots" content="noindex, follow">
+{{- else }}
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+{{- end }}
+<link rel="canonical" href="{{ $canon }}">
+{{- with site.Params.googleSiteVerification }}
+<meta name="google-site-verification" content="{{ . }}">
+{{- end }}
+{{- with site.Params.bingSiteVerification }}
+<meta name="msvalidate.01" content="{{ . }}">
+{{- end }}
+
+{{- /* ---------- image (cover or default) ---------- */ -}}
+{{- $img := partial "cover.html" (dict "page" . "w" 1200) -}}
+{{- $imgURL := "" -}}{{- $imgW := 1200 -}}{{- $imgH := 630 -}}
+{{- if $img -}}
+  {{- $imgURL = $img.Permalink -}}{{- $imgW = $img.Width -}}{{- $imgH = $img.Height -}}
+{{- else -}}
+  {{- $imgURL = "og-default.png" | absURL -}}
+{{- end -}}
+{{- $imgAlt := .Title | default site.Title -}}
+{{- with .Params.cover -}}{{- with .alt -}}{{- $imgAlt = . -}}{{- end -}}{{- end -}}
+
+{{- /* ---------- Open Graph / Twitter ---------- */ -}}
+{{- $ogTitle := cond .IsHome site.Title .Title }}
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ cond (and .IsPage (eq .Section "posts")) "article" "website" }}">
+<meta property="og:title" content="{{ $ogTitle }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ $canon }}">
+<meta property="og:image" content="{{ $imgURL }}">
+<meta property="og:image:width" content="{{ $imgW }}">
+<meta property="og:image:height" content="{{ $imgH }}">
+<meta property="og:image:alt" content="{{ $imgAlt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $ogTitle }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $imgURL }}">
+<meta name="twitter:image:alt" content="{{ $imgAlt }}">
+{{- if and .IsPage (eq .Section "posts") }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- with .Params.author }}
+<meta property="article:author" content="{{ . }}">
+<meta name="author" content="{{ . }}">
+{{- end }}
+{{- with .Params.categories }}
+<meta property="article:section" content="{{ index . 0 }}">
+{{- end }}
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- end }}
+
+{{- /* ---------- icons, feeds ---------- */ -}}
+<meta name="theme-color" content="#0f1211">
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "assets/img/favicon/favicon-32.png" | relURL }}">
+<link rel="apple-touch-icon" href="{{ "assets/img/favicon/favicon-180.png" | relURL }}">
+<link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | absURL }}" title="{{ site.Title }}">
+{{- if and (not .IsHome) (not .IsPage) }}
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Title }} — {{ site.Title }}">
+{{- end }}
+{{- end }}
+
+{{- partial "schema.html" (dict "page" . "desc" $desc "img" $imgURL "imgW" $imgW "imgH" $imgH) }}
+
+<script>(function(){var t='dark';try{t=localStorage.getItem('ts-theme')==='light'?'light':'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
+{{- $css := slice (resources.Get "css/style.css") (resources.Get "css/blog.css") (resources.Get "css/chroma.css") (resources.Get "css/learn.css") | resources.Concat "assets/css/tegalsec.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

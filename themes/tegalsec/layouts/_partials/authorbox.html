@@ -1,0 +1,11 @@
+{{- with .GetTerms "authors" }}{{ with index . 0 }}
+{{- $n := len .Pages -}}
+<div class="author-box">
+  <span class="ab-av">{{ substr .Title 0 1 | upper }}</span>
+  <div>
+    <div class="faint" style="font-size:.76rem">// ditulis oleh</div>
+    <a class="ab-name" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <div class="dim" style="font-size:.8rem">{{ $n }} tulisan di blog ini · <a href="{{ .RelPermalink }}">lihat semua →</a></div>
+  </div>
+</div>
+{{- end }}{{ end }}

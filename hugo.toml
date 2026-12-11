@@ -1,0 +1,32 @@
+baseURL = "https://learn.tegalsec.org/"
+locale = "id"
+defaultContentLanguage = "id"
+title = "TegalSec Learn"
+theme = "tegalsec"
+timeZone = "Asia/Jakarta"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[outputs]
+  home = ["HTML", "RSS"]
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+
+[minify]
+  minifyOutput = true
+
+[params]
+  googleSiteVerification = ""
+  bingSiteVerification = ""
+  mainSite = "https://tegalsec.org"
+  blogSite = "https://blog.tegalsec.org"
+  repo = "tegal1337/learn"
+  tagline = "Learning Path Offensive Security"
+  description = "Learning path offensive security dari komunitas TegalSec: Fundamental, Web & API Pentest, Mobile/Android, dan Red Team. Resource gratis yang dikurasi praktisi, lengkap dengan lab dan checkpoint."
+
+  [params.community]
+    discordInvite = "cyKWK59aUC"
+    instagram = "tegalsec"
+    github = "tegal1337"

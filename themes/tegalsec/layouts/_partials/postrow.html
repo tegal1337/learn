@@ -1,0 +1,13 @@
+<article class="post-row">
+  {{- with partial "cover.html" (dict "page" . "w" 480) }}
+  <a class="pr-thumb" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" decoding="async"></a>
+  {{- else }}
+  <a class="pr-thumb noimg" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ path.Base (strings.TrimSuffix "/" .RelPermalink) | truncate 22 }}</a>
+  {{- end }}
+  <div class="pr-body">
+    <div class="meta pr-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ range first 2 (.GetTerms "categories") }}<a class="tag" href="{{ .RelPermalink }}">{{ .Title | urlize }}</a>{{ end }}</div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p class="clamp-2">{{ .Description | default .Summary | plainify | htmlUnescape | truncate 200 }}</p>
+    <div class="pr-foot">{{ with .GetTerms "authors" }}{{ with index . 0 }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }} · {{ .ReadingTime }} menit</div>
+  </div>
+</article>

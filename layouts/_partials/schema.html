@@ -1,0 +1,12 @@
+{{- $p := .page -}}
+{{- $org := dict "@type" "Organization" "@id" (printf "%s#org" site.Params.mainSite) "name" "TegalSec" "url" site.Params.mainSite "logo" ("logo.jpg" | absURL) -}}
+{{- $website := dict "@type" "WebSite" "@id" (printf "%s#website" site.BaseURL) "url" site.BaseURL "name" site.Title "description" site.Params.description "inLanguage" "id-ID" "publisher" (dict "@id" (printf "%s#org" site.Params.mainSite)) -}}
+{{- $graph := slice $org $website -}}
+{{- if not $p.IsHome -}}
+  {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" "Learn" "item" site.BaseURL) (dict "@type" "ListItem" "position" 2 "name" $p.Title "item" $p.Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $items) -}}
+{{- end -}}
+{{- if eq $p.Section "jalur" -}}
+  {{- $graph = $graph | append (dict "@type" "Course" "name" $p.Title "description" .desc "url" $p.Permalink "inLanguage" "id-ID" "isAccessibleForFree" true "provider" (dict "@id" (printf "%s#org" site.Params.mainSite))) -}}
+{{- end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

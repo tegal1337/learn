@@ -1,0 +1,41 @@
+{{- $main := site.Params.mainSite -}}
+{{- $blog := site.Params.blogSite -}}
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="{{ $main }}/">Tegal<span class="acc">Sec</span></a>
+        <p style="margin-top:8px;max-width:340px">Learning path offensive security dari komunitas TegalSec. Semua resource gratis, dikurasi praktisi.</p>
+      </div>
+      <div>
+        <h4>jalur</h4>
+        <ul>
+          {{- range sort hugo.Data.tracks "order" }}{{ with site.GetPage (printf "/jalur/%s" .slug) }}
+          <li><a href="{{ .RelPermalink }}">{{ lower .Params.short }}</a></li>
+          {{- end }}{{ end }}
+        </ul>
+      </div>
+      <div>
+        <h4>tegalsec</h4>
+        <ul>
+          <li><a href="{{ $main }}/">tegalsec.org</a></li>
+          <li><a href="{{ $blog }}/">blog</a></li>
+          <li><a href="https://github.com/tegal1337">github</a></li>
+          <li><a href="https://github.com/{{ site.Params.repo }}">sumber situs ini</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>kontak</h4>
+        <ul>
+          <li><a href="mailto:contact@tegalsec.org">contact@tegalsec.org</a></li>
+          <li><a href="https://www.instagram.com/tegalsec/">instagram</a></li>
+          <li><a href="https://discord.gg/cyKWK59aUC">discord</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>&copy; <span data-year>{{ now.Year }}</span> TegalSec</span>
+      <span>est. 2018</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,51 @@
+{{ define "main" }}
+{{- $page := . -}}
+{{- $n := 0 }}{{ range .Params.groups }}{{ $n = add $n (len .items) }}{{ end -}}
+<div class="wrap">
+  <header class="page-head docs-head">
+    <div class="path"><a class="faint" href="{{ "" | relURL }}">~/blog</a>/<b>materi</b></div>
+    <h1>materi</h1>
+    <p>{{ $n }} file dari {{ len .Params.groups }} kegiatan · gratis diunduh</p>
+  </header>
+  <div class="layout">
+    <div class="main-col">
+      <div class="docs-intro">{{ .Content }}</div>
+      <div class="docs-tools">
+        <div class="search-box"><input id="doc-q" type="search" placeholder="cari judul atau pembicara..." aria-label="Cari materi"></div>
+        <div class="filter" role="group" aria-label="Jenis file">
+          <button type="button" data-type="all" aria-pressed="true">semua</button>
+          <button type="button" data-type="pdf" aria-pressed="false">pdf</button>
+          <button type="button" data-type="pptx" aria-pressed="false">pptx</button>
+        </div>
+      </div>
+      <div class="doc-term">
+        <div class="term-bar"><i></i><i></i><i></i><span>ls -lh ./materi/</span></div>
+        <div class="doc-table" role="table" aria-label="Daftar materi">
+          <div class="doc-row doc-th" role="row"><span role="columnheader">jenis</span><span role="columnheader">materi</span><span role="columnheader" class="c-date">tanggal</span><span role="columnheader" class="c-size">ukuran</span><span role="columnheader" class="c-act"></span></div>
+          {{- range .Params.groups }}
+          <div class="doc-group" role="rowgroup">
+            <div class="doc-g" role="row"><span>{{ .name }}</span><span class="faint">{{ len .items }}</span></div>
+            {{- range sort .items "date" "desc" }}
+            {{- $r := $page.Resources.Get .file -}}
+            {{- $ext := strings.ToLower (strings.TrimPrefix "." (path.Ext .file)) -}}
+            <div class="doc-row doc" role="row" data-type="{{ $ext }}" data-q="{{ lower (printf "%s %s" .title .by) }}">
+              <span class="ft ft-{{ $ext }}">{{ $ext }}</span>
+              <span class="c-main">
+                <a class="doc-title" href="{{ with $r }}{{ .RelPermalink }}{{ end }}"{{ if ne $ext "pdf" }} download{{ end }}{{ if eq $ext "pdf" }} target="_blank" rel="noopener"{{ end }}>{{ .title }}</a>
+                <span class="doc-by">{{ with .by }}{{ . }}{{ else }}—{{ end }}{{ with .video }} · <a href="{{ . }}" rel="noopener" target="_blank">▶ video</a>{{ end }}</span>
+              </span>
+              <span class="c-date">{{ with .date }}<time datetime="{{ . }}">{{ (time .) | time.Format "Jan 2006" }}</time>{{ else }}—{{ end }}</span>
+              <span class="c-size">{{ with $r }}{{ $mb := div (float (len .Content)) 1048576 }}{{ if lt $mb 1.0 }}{{ math.Round (mul $mb 1024) }} KB{{ else }}{{ lang.FormatNumber 1 $mb }} MB{{ end }}{{ end }}</span>
+              <span class="c-act">{{ with $r }}<a class="sb sb-dl" href="{{ .RelPermalink }}" download aria-label="Unduh">↓ unduh</a>{{ end }}</span>
+            </div>
+            {{- end }}
+          </div>
+          {{- end }}
+          <p id="doc-empty" class="doc-empty" hidden>// tidak ada materi yang cocok</p>
+        </div>
+      </div>
+    </div>
+    {{ partial "sidebar.html" (dict "page" . "toc" false) }}
+  </div>
+</div>
+{{ end }}

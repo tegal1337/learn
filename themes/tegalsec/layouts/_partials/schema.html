@@ -1,0 +1,51 @@
+{{- /* JSON-LD structured data. input: dict page desc img imgW imgH */ -}}
+{{- $p := .page -}}
+{{- $logo := dict "@type" "ImageObject" "url" ("logo.jpg" | absURL) "width" 512 "height" 512 -}}
+{{- $org := dict "@type" "Organization" "@id" (printf "%s#org" site.Params.mainSite) "name" "TegalSec" "url" site.Params.mainSite "logo" $logo "sameAs" (slice (printf "https://github.com/%s" site.Params.community.github) (printf "https://www.instagram.com/%s/" site.Params.community.instagram) (printf "https://discord.gg/%s" site.Params.community.discordInvite)) -}}
+{{- $website := dict "@type" "WebSite" "@id" (printf "%s#website" site.BaseURL) "url" site.BaseURL "name" site.Title "description" site.Params.description "inLanguage" "id-ID" "publisher" (dict "@id" (printf "%s#org" site.Params.mainSite)) "potentialAction" (dict "@type" "SearchAction" "target" (dict "@type" "EntryPoint" "urlTemplate" (printf "%ssearch/?q={search_term_string}" site.BaseURL)) "query-input" "required name=search_term_string") -}}
+{{- $graph := slice $org $website -}}
+
+{{- if and $p.IsPage (eq $p.Section "posts") -}}
+  {{- $authorName := $p.Params.author | default "TegalSec" -}}
+  {{- $author := dict "@type" "Person" "name" $authorName -}}
+  {{- with $p.Params.authors -}}
+    {{- with site.GetPage (printf "/authors/%s" (index . 0)) -}}
+      {{- $author = merge $author (dict "url" .Permalink) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $article := dict
+      "@type" "BlogPosting"
+      "@id" (printf "%s#article" $p.Permalink)
+      "mainEntityOfPage" (dict "@type" "WebPage" "@id" $p.Permalink)
+      "headline" ($p.Title | truncate 110)
+      "description" .desc
+      "image" (dict "@type" "ImageObject" "url" .img "width" .imgW "height" .imgH)
+      "datePublished" ($p.Date.Format "2006-01-02T15:04:05Z07:00")
+      "dateModified" ($p.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+      "author" $author
+      "publisher" (dict "@id" (printf "%s#org" site.Params.mainSite))
+      "isPartOf" (dict "@id" (printf "%s#website" site.BaseURL))
+      "inLanguage" "id-ID"
+      "wordCount" $p.WordCount
+  -}}
+  {{- with $p.Params.tags -}}{{- $article = merge $article (dict "keywords" (delimit . ", ")) -}}{{- end -}}
+  {{- with $p.Params.categories -}}{{- $article = merge $article (dict "articleSection" (index . 0)) -}}{{- end -}}
+  {{- $graph = $graph | append $article -}}
+
+  {{- /* breadcrumb: Blog > Kategori > Artikel */ -}}
+  {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" "Blog" "item" site.BaseURL) -}}
+  {{- $pos := 2 -}}
+  {{- with $p.GetTerms "categories" -}}
+    {{- with index . 0 -}}
+      {{- $items = $items | append (dict "@type" "ListItem" "position" $pos "name" .LinkTitle "item" .Permalink) -}}
+      {{- $pos = add $pos 1 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" $pos "name" $p.Title "item" $p.Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $items) -}}
+{{- else if eq $p.Kind "term" -}}
+  {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" "Blog" "item" site.BaseURL) (dict "@type" "ListItem" "position" 2 "name" $p.Title "item" $p.Permalink) -}}
+  {{- $graph = $graph | append (dict "@type" "CollectionPage" "@id" $p.Permalink "url" $p.Permalink "name" $p.Title "description" .desc "isPartOf" (dict "@id" (printf "%s#website" site.BaseURL)) "inLanguage" "id-ID") -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $items) -}}
+{{- end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

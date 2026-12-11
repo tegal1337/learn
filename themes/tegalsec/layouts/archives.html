@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+<div class="wrap">
+  <header class="page-head">
+    <div class="path">~/blog/<b>archives</b></div>
+    <h1>arsip</h1>
+    <p>{{ len $posts }} tulisan, {{ (index (last 1 $posts) 0).Date.Year }}–{{ (index $posts 0).Date.Year }}</p>
+  </header>
+  <div class="layout"><div class="main-col">{{ partial "yearlog.html" $posts }}</div>{{ partial "sidebar.html" (dict "page" . "toc" false) }}</div>
+</div>
+{{ end }}
