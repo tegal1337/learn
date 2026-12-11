@@ -7,9 +7,9 @@
 <div class="wrap">
   <div class="lp-hero2">
     <div class="lp-hero-txt">
-      {{ partial "banner.html" . }}
-      <div class="lp-tag"><span class="acc">/learn</span> · learning path offensive security</div>
-      <p>Dari terminal pertama sampai AI hacking. Resource gratis yang dikurasi praktisi TegalSec, lengkap dengan lab, checkpoint, dan roadmap interaktif.</p>
+      <div class="path">~/<b>learn</b></div>
+      <h1>peta belajar<br><span class="acc">offensive security</span><span class="cursor"></span></h1>
+      <p>Dari terminal pertama sampai AI hacking. Resource gratis yang dikurasi praktisi TegalSec, lengkap dengan lab dan checkpoint di tiap tahap.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="{{ "mulai/" | relURL }}">mulai dari sini →</a>
         <a class="btn" href="{{ "roadmap/" | relURL }}">roadmap interaktif</a>
@@ -22,20 +22,7 @@
       </div>
     </div>
 
-    <div class="term lp-term" aria-label="Daftar jalur">
-      <div class="term-bar"><i></i><i></i><i></i><span>guest@tegalsec: ~/learn</span></div>
-      <div class="term-body" data-typer>
-        <div class="prompt" data-type>./learn --list</div>
-        {{- range $tracks }}{{ $t := . }}{{ with site.GetPage (printf "/jalur/%s" $t.slug) }}
-        <a class="lp-tl" href="{{ .RelPermalink }}" data-line><span class="lp-tl-code">[{{ $t.code }}]</span> <span class="lp-tl-name">{{ lower $t.short }}</span><span class="lp-tl-dots"></span><span class="lp-tl-n">{{ len $t.stages }} tahap</span></a>
-        {{- end }}{{ end }}
-        <div class="prompt" data-type>./learn --start fundamental<span class="cursor"></span></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="sh"><h2>peta jalur</h2><span class="more faint">klik untuk mulai</span></div>
-  <nav class="lp-map" aria-label="Peta jalur">
+    <nav class="lp-map" aria-label="Peta jalur">
       <span class="lp-map-label">mulai</span>
       {{ partial "lpnode.html" (index $get "fundamental") }}
       <span class="lp-link" aria-hidden="true"></span>
@@ -50,10 +37,11 @@
       <div class="lp-map-spec">
         {{- range where $tracks "group" "spesialisasi" }}
         {{- $t := . }}{{ with site.GetPage (printf "/jalur/%s" $t.slug) }}
-        <a href="{{ .RelPermalink }}" title="{{ $t.title }}">{{ partial "pix.html" $t.icon }}<span>{{ $t.short }}</span></a>
+        <a href="{{ .RelPermalink }}" style="--c:{{ index hugo.Data.mapcolors $t.slug }}" title="{{ $t.title }}"><span class="ic">{{ partial "licon.html" $t.icon }}</span><span>{{ $t.short }}</span></a>
         {{- end }}{{ end }}
       </div>
-  </nav>
+    </nav>
+  </div>
 
   {{- range $g := slice (dict "k" "inti" "h" "jalur inti" "sub" "pondasi, kerjakan berurutan") (dict "k" "spesialisasi" "h" "spesialisasi" "sub" "yang jarang dibahas, ambil setelah jalur inti") }}
   <div class="sh"><h2>{{ $g.h }}</h2><span class="more faint">{{ $g.sub }}</span></div>

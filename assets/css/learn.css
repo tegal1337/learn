@@ -313,7 +313,6 @@
 .lp-track:hover .pix .pf, .lp-node2:hover .pix .pf, .lp-map-spec a:hover .pix .pf, .rm-card:hover .pix .pf { transform: translate(-3px, -3px); }
 
 /* hero */
-.lp-hero2 { padding: 52px 0 44px; }
 .lp-hero-txt .banner { max-width: 380px; margin-bottom: 14px; }
 .lp-tag { font-size: .9rem; color: var(--dim); margin-bottom: 14px; }
 .lp-tag .acc { font-weight: 700; }
@@ -332,10 +331,6 @@
 /* kartu & node memakai pixel art */
 .lp-track-top { gap: 12px; }
 .lp-track-top .lp-pix { width: 52px; height: 52px; }
-.lp-node2 .lp-pix { width: 30px; height: 30px; }
-.lp-map { margin-bottom: 44px; }
-.lp-map-spec a { padding: 12px 4px 10px; }
-.lp-map-spec .pix { width: 34px; height: 34px; }
 .lp-head2 { gap: 26px; }
 .lp-head2 .path b, .rm-head .path b { color: var(--accent); }
 .rm-card { grid-template-columns: auto minmax(0, 1fr); }
@@ -344,8 +339,6 @@
 /* netralkan sisa warna per jalur */
 .lp-track::before { background: var(--accent); opacity: .7; }
 .lp-level { color: var(--accent); border-color: var(--line-2); background: transparent; }
-.lp-node2 { border-color: var(--line-2); }
-.lp-node2:hover { border-color: var(--accent); box-shadow: none; }
 .lp-track:hover { box-shadow: none; }
 
 /* sertifikasi */
