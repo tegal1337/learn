@@ -56,7 +56,7 @@
 {{- if $img -}}
   {{- $imgURL = $img.Permalink -}}{{- $imgW = $img.Width -}}{{- $imgH = $img.Height -}}
 {{- else -}}
-  {{- $imgURL = "og-default.png" | absURL -}}
+  {{- $imgURL = "og-learn.png" | absURL -}}
 {{- end -}}
 {{- $imgAlt := .Title | default site.Title -}}
 {{- with .Params.cover -}}{{- with .alt -}}{{- $imgAlt = . -}}{{- end -}}{{- end -}}
