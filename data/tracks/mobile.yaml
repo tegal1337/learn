@@ -19,12 +19,15 @@ stages:
   - name: Android Developers, Application fundamentals
     url: https://developer.android.com/guide/components/fundamentals
     note: Dokumentasi resmi komponen aplikasi.
+    type: docs
   - name: Android Security Overview
     url: https://source.android.com/docs/security/overview
     note: Model keamanan platform dari sisi sistem.
+    type: docs
   - name: OWASP MASTG, Android Platform Overview
     url: https://mas.owasp.org/MASTG/0x05a-Platform-Overview/
     note: Ringkasan platform dari sudut pandang penguji.
+    type: docs
   practice:
   - name: Android Studio Emulator
     url: https://developer.android.com/studio/run/emulator
@@ -47,15 +50,19 @@ stages:
   - name: jadx
     url: https://github.com/skylot/jadx
     note: Decompiler DEX ke Java yang paling sering dipakai.
+    type: tool
   - name: Apktool
     url: https://apktool.org/
     note: Decode dan rebuild APK, termasuk resource dan Smali.
+    type: tool
   - name: MobSF
     url: https://github.com/MobSF/Mobile-Security-Framework-MobSF
     note: Analisis otomatis untuk triase awal, tetap verifikasi manual.
+    type: tool
   - name: Android App Reverse Engineering 101
     url: https://www.ragingrock.com/AndroidAppRE/
     note: Workshop gratis RE Android dari dasar, lengkap dengan latihan.
+    type: course
   practice:
   - name: DIVA Android
     url: https://github.com/payatu/diva-android
@@ -80,12 +87,15 @@ stages:
   - name: Frida docs
     url: https://frida.re/docs/home/
     note: Mulai dari JavaScript API dan contoh Android.
+    type: tool
   - name: objection
     url: https://github.com/sensepost/objection
     note: Toolkit runtime berbasis Frida.
+    type: tool
   - name: Frida CodeShare
     url: https://codeshare.frida.re/
     note: Kumpulan script Frida dari komunitas. Baca dulu sebelum menjalankan.
+    type: tool
   practice:
   - name: InsecureBankv2
     url: https://github.com/dineshshetty/Android-InsecureBankv2
@@ -113,12 +123,15 @@ stages:
   - name: OWASP MASTG, Tampering and Reverse Engineering
     url: https://mas.owasp.org/MASTG/0x04c-Tampering-and-Reverse-Engineering/
     note: Teknik tampering dan RE dari panduan resmi.
+    type: docs
   - name: OWASP MAS Crackmes
     url: https://mas.owasp.org/crackmes/
     note: UnCrackable apps untuk latihan bypass dan RE.
+    type: lab
   - name: HTTP Toolkit, Android SSL pinning
     url: https://httptoolkit.com/blog/frida-certificate-pinning/
     note: Penjelasan cara kerja pinning dan bypass dengan Frida.
+    type: course
   practice:
   - name: OWASP UnCrackable Level 1 sampai 3
     url: https://mas.owasp.org/crackmes/Android/
@@ -140,12 +153,15 @@ stages:
   - name: OWASP MASVS
     url: https://mas.owasp.org/MASVS/
     note: Standar kontrol keamanan aplikasi mobile.
+    type: docs
   - name: OWASP MASTG
     url: https://mas.owasp.org/MASTG/
     note: Panduan pengujian lengkap yang memetakan ke MASVS.
+    type: docs
   - name: OWASP MASWE
     url: https://mas.owasp.org/MASWE/
     note: Daftar kelemahan mobile yang umum.
+    type: docs
   practice:
   - name: MASTG Apps
     url: https://mas.owasp.org/MASTG/apps/
@@ -154,3 +170,6 @@ stages:
   checkpoint:
   - Bisa menguji satu aplikasi dari awal sampai laporan memakai checklist MASVS
   - Paham kontrol mana yang memang bisa dan tidak bisa dicek dari sisi klien
+level: menengah
+color: '#a78bfa'
+icon: phone

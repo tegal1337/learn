@@ -1,128 +1,138 @@
 slug: hardware-iot
 order: 10
-code: "09"
+code: 09
 group: spesialisasi
 title: Hardware & IoT Hacking
 short: Hardware
 tagline: UART, SPI, JTAG, firmware, dan radio. Menguji perangkat, bukan cuma software.
-intro: >-
-  Router, kamera, printer, dan perangkat IoT sering memakai firmware lama dengan proteksi minim.
-  Jalur ini membawamu dari elektronika dasar, membaca interface debug di board, mengekstrak firmware,
-  sampai menganalisis dan mengemulasikannya. Sebagian latihan butuh alat fisik, tapi alat dasarnya murah
-  dan banyak latihan firmware bisa dilakukan tanpa perangkat sama sekali.
+intro: Router, kamera, printer, dan perangkat IoT sering memakai firmware lama dengan proteksi minim. Jalur ini membawamu dari elektronika dasar, membaca interface debug di board, mengekstrak firmware, sampai menganalisis dan mengemulasikannya. Sebagian latihan butuh alat fisik, tapi alat dasarnya murah dan banyak latihan firmware bisa dilakukan tanpa perangkat sama sekali.
 stages:
-  - id: electronics
-    title: Elektronika dasar dan alat
-    goal: Aman bekerja dengan board elektronik dan paham alat dasar.
-    topics:
-      - Tegangan, arus, ground, dan logic level (3.3V dan 5V)
-      - Multimeter, logic analyzer, dan USB-to-serial adapter
-      - Mengenali komponen di board (SoC, flash, header debug)
-      - Solder dasar dan keselamatan kerja
-    resources:
-      - name: SparkFun, How to Use a Multimeter
-        url: https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter
-        note: Tutorial gratis memakai multimeter.
-      - name: SparkFun, Logic Levels
-        url: https://learn.sparkfun.com/tutorials/logic-levels
-        note: Kenapa salah logic level bisa merusak perangkat.
-      - name: SparkFun, How to Solder
-        url: https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering
-        note: Dasar solder untuk memasang header.
-    practice:
-      - name: Bongkar router bekas milik sendiri dan identifikasi komponennya
-        url: https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter
-    blog: []
-    checkpoint:
-      - Bisa mengukur tegangan dan menemukan ground di board
-      - Bisa mengidentifikasi chip flash dan SoC dari datasheet
-
-  - id: interfaces
-    title: UART, SPI, I2C, dan JTAG
-    goal: Menemukan dan memakai interface debug untuk mendapatkan akses ke perangkat.
-    topics:
-      - UART, termasuk mencari pin TX/RX/GND, baud rate, dan akses shell
-      - SPI dan I2C untuk membaca chip flash dan EEPROM
-      - JTAG dan SWD untuk debugging dan dump memory
-      - Bypass bootloader (U-Boot) untuk mendapatkan akses root
-    resources:
-      - name: SparkFun, Serial Communication
-        url: https://learn.sparkfun.com/tutorials/serial-communication
-        note: Cara kerja UART dari dasar.
-      - name: SparkFun, Serial Peripheral Interface (SPI)
-        url: https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi
-        note: Protokol yang dipakai sebagian besar chip flash.
-      - name: SparkFun, I2C
-        url: https://learn.sparkfun.com/tutorials/i2c
-        note: Protokol untuk EEPROM dan sensor.
-      - name: flashrom
-        url: https://www.flashrom.org/
-        note: Membaca dan menulis chip flash lewat programmer SPI.
-    practice:
-      - name: Microcorruption (CTF embedded di browser)
-        url: https://microcorruption.com/
-    blog:
-      - pret-printer-exploitation-toolkit
-    checkpoint:
-      - Bisa mendapatkan shell lewat UART dari sebuah perangkat
-      - Bisa membaca isi chip flash SPI
-      - Menyelesaikan beberapa level Microcorruption
-
-  - id: firmware
-    title: Analisis firmware
-    goal: Mengekstrak, membedah, dan mengemulasikan firmware untuk mencari celah.
-    topics:
-      - Ekstraksi firmware dengan binwalk dan unblob
-      - File system embedded (SquashFS, JFFS2) dan isinya
-      - Mencari kredensial hardcoded, service, dan binary rentan
-      - Emulasi firmware dengan QEMU dan FirmAE
-    resources:
-      - name: OWASP Firmware Security Testing Methodology
-        url: https://github.com/scriptingxss/owasp-fstm
-        note: Metodologi lengkap pengujian firmware.
-      - name: binwalk
-        url: https://github.com/ReFirmLabs/binwalk
-        note: Analisis dan ekstraksi image firmware.
-      - name: unblob
-        url: https://unblob.org/
-        note: Ekstraktor firmware modern yang mendukung banyak format.
-      - name: EMBA
-        url: https://github.com/e-m-b-a/emba
-        note: Analisis firmware otomatis untuk triase awal.
-    practice:
-      - name: OWASP IoTGoat
-        url: https://github.com/OWASP/IoTGoat
-      - name: Damn Vulnerable Router Firmware
-        url: https://github.com/praetorian-inc/DVRF
-    blog: []
-    checkpoint:
-      - Bisa mengekstrak file system dari image firmware
-      - Bisa menemukan kredensial atau service rentan di dalamnya
-      - Bisa menjalankan web interface firmware lewat emulasi
-
-  - id: radio
-    title: Radio dan wireless
-    goal: Memahami komunikasi radio perangkat seperti remote, sensor, dan Bluetooth.
-    topics:
-      - Dasar Software Defined Radio (SDR)
-      - Menangkap dan memutar ulang sinyal sederhana (replay)
-      - Bluetooth Low Energy, mulai dari GATT, pairing, sampai sniffing
-      - Batas hukum frekuensi radio, yaitu hanya menerima dan memancar di perangkat milik sendiri
-    resources:
-      - name: Great Scott Gadgets, SDR course
-        url: https://greatscottgadgets.com/sdr/
-        note: Kursus video SDR gratis dari dasar.
-      - name: Universal Radio Hacker
-        url: https://github.com/jopohl/urh
-        note: Menganalisis protokol radio yang tidak dikenal.
-      - name: Bluetooth LE, nRF Connect
-        url: https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-mobile
-        note: Aplikasi gratis untuk eksplorasi perangkat BLE.
-    practice:
-      - name: Eksplorasi GATT perangkat BLE milik sendiri dengan nRF Connect
-        url: https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-mobile
-    blog:
-      - unveiling-cve-2023-45866-a-critical-bluetooth-vulnerability
-    checkpoint:
-      - Bisa menangkap sinyal remote milik sendiri dan menganalisis modulasinya
-      - Bisa membaca dan menulis characteristic BLE di perangkat milik sendiri
+- id: electronics
+  title: Elektronika dasar dan alat
+  goal: Aman bekerja dengan board elektronik dan paham alat dasar.
+  topics:
+  - Tegangan, arus, ground, dan logic level (3.3V dan 5V)
+  - Multimeter, logic analyzer, dan USB-to-serial adapter
+  - Mengenali komponen di board (SoC, flash, header debug)
+  - Solder dasar dan keselamatan kerja
+  resources:
+  - name: SparkFun, How to Use a Multimeter
+    url: https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter
+    note: Tutorial gratis memakai multimeter.
+    type: course
+  - name: SparkFun, Logic Levels
+    url: https://learn.sparkfun.com/tutorials/logic-levels
+    note: Kenapa salah logic level bisa merusak perangkat.
+    type: course
+  - name: SparkFun, How to Solder
+    url: https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering
+    note: Dasar solder untuk memasang header.
+    type: course
+  practice:
+  - name: Bongkar router bekas milik sendiri dan identifikasi komponennya
+    url: https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter
+  blog: []
+  checkpoint:
+  - Bisa mengukur tegangan dan menemukan ground di board
+  - Bisa mengidentifikasi chip flash dan SoC dari datasheet
+- id: interfaces
+  title: UART, SPI, I2C, dan JTAG
+  goal: Menemukan dan memakai interface debug untuk mendapatkan akses ke perangkat.
+  topics:
+  - UART, termasuk mencari pin TX/RX/GND, baud rate, dan akses shell
+  - SPI dan I2C untuk membaca chip flash dan EEPROM
+  - JTAG dan SWD untuk debugging dan dump memory
+  - Bypass bootloader (U-Boot) untuk mendapatkan akses root
+  resources:
+  - name: SparkFun, Serial Communication
+    url: https://learn.sparkfun.com/tutorials/serial-communication
+    note: Cara kerja UART dari dasar.
+    type: course
+  - name: SparkFun, Serial Peripheral Interface (SPI)
+    url: https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi
+    note: Protokol yang dipakai sebagian besar chip flash.
+    type: course
+  - name: SparkFun, I2C
+    url: https://learn.sparkfun.com/tutorials/i2c
+    note: Protokol untuk EEPROM dan sensor.
+    type: course
+  - name: flashrom
+    url: https://www.flashrom.org/
+    note: Membaca dan menulis chip flash lewat programmer SPI.
+    type: tool
+  practice:
+  - name: Microcorruption (CTF embedded di browser)
+    url: https://microcorruption.com/
+  blog:
+  - pret-printer-exploitation-toolkit
+  checkpoint:
+  - Bisa mendapatkan shell lewat UART dari sebuah perangkat
+  - Bisa membaca isi chip flash SPI
+  - Menyelesaikan beberapa level Microcorruption
+- id: firmware
+  title: Analisis firmware
+  goal: Mengekstrak, membedah, dan mengemulasikan firmware untuk mencari celah.
+  topics:
+  - Ekstraksi firmware dengan binwalk dan unblob
+  - File system embedded (SquashFS, JFFS2) dan isinya
+  - Mencari kredensial hardcoded, service, dan binary rentan
+  - Emulasi firmware dengan QEMU dan FirmAE
+  resources:
+  - name: OWASP Firmware Security Testing Methodology
+    url: https://github.com/scriptingxss/owasp-fstm
+    note: Metodologi lengkap pengujian firmware.
+    type: docs
+  - name: binwalk
+    url: https://github.com/ReFirmLabs/binwalk
+    note: Analisis dan ekstraksi image firmware.
+    type: tool
+  - name: unblob
+    url: https://unblob.org/
+    note: Ekstraktor firmware modern yang mendukung banyak format.
+    type: tool
+  - name: EMBA
+    url: https://github.com/e-m-b-a/emba
+    note: Analisis firmware otomatis untuk triase awal.
+    type: tool
+  practice:
+  - name: OWASP IoTGoat
+    url: https://github.com/OWASP/IoTGoat
+  - name: Damn Vulnerable Router Firmware
+    url: https://github.com/praetorian-inc/DVRF
+  blog: []
+  checkpoint:
+  - Bisa mengekstrak file system dari image firmware
+  - Bisa menemukan kredensial atau service rentan di dalamnya
+  - Bisa menjalankan web interface firmware lewat emulasi
+- id: radio
+  title: Radio dan wireless
+  goal: Memahami komunikasi radio perangkat seperti remote, sensor, dan Bluetooth.
+  topics:
+  - Dasar Software Defined Radio (SDR)
+  - Menangkap dan memutar ulang sinyal sederhana (replay)
+  - Bluetooth Low Energy, mulai dari GATT, pairing, sampai sniffing
+  - Batas hukum frekuensi radio, yaitu hanya menerima dan memancar di perangkat milik sendiri
+  resources:
+  - name: Great Scott Gadgets, SDR course
+    url: https://greatscottgadgets.com/sdr/
+    note: Kursus video SDR gratis dari dasar.
+    type: video
+  - name: Universal Radio Hacker
+    url: https://github.com/jopohl/urh
+    note: Menganalisis protokol radio yang tidak dikenal.
+    type: tool
+  - name: Bluetooth LE, nRF Connect
+    url: https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-mobile
+    note: Aplikasi gratis untuk eksplorasi perangkat BLE.
+    type: tool
+  practice:
+  - name: Eksplorasi GATT perangkat BLE milik sendiri dengan nRF Connect
+    url: https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-mobile
+  blog:
+  - unveiling-cve-2023-45866-a-critical-bluetooth-vulnerability
+  checkpoint:
+  - Bisa menangkap sinyal remote milik sendiri dan menganalisis modulasinya
+  - Bisa membaca dan menulis characteristic BLE di perangkat milik sendiri
+level: menengah
+color: '#d4b106'
+icon: chip

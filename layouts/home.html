@@ -1,45 +1,84 @@
 {{ define "main" }}
 {{- $tracks := sort hugo.Data.tracks "order" -}}
-{{- $nStage := 0 }}{{ $nRes := 0 -}}
-{{- range $tracks }}{{ $nStage = add $nStage (len .stages) }}{{ range .stages }}{{ $nRes = add $nRes (add (len .resources) (len .practice)) }}{{ end }}{{ end -}}
+{{- $nStage := 0 }}{{ $nRes := 0 }}{{ $nLab := 0 -}}
+{{- range $tracks }}{{ $nStage = add $nStage (len .stages) }}{{ range .stages }}{{ $nRes = add $nRes (len .resources) }}{{ $nLab = add $nLab (len .practice) }}{{ end }}{{ end -}}
+{{- $get := dict -}}
+{{- range $tracks }}{{ $get = merge $get (dict .slug .) }}{{ end -}}
 <div class="wrap">
-  <header class="page-head lp-hero">
-    <div class="path">~/<b>learn</b></div>
-    <h1>learning path offensive security<span class="cursor"></span></h1>
-    <p>Peta belajar dari komunitas TegalSec. {{ len $tracks }} jalur, {{ $nStage }} tahap, {{ $nRes }} resource dan lab, semuanya gratis. Dikurasi praktisi, disambungkan ke writeup di blog TegalSec, dan dilengkapi checkpoint supaya kamu tahu kapan boleh lanjut.</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="{{ "mulai/" | relURL }}">mulai dari sini →</a>
-      <a class="btn" href="{{ "platform/" | relURL }}">platform latihan gratis</a>
+  <section class="lp-hero2">
+    <div class="lp-hero-txt">
+      <div class="path">~/<b>learn</b></div>
+      <h1>peta belajar<br><span class="acc">offensive security</span><span class="cursor"></span></h1>
+      <p>Dari terminal pertama sampai AI hacking. Resource gratis yang dikurasi praktisi TegalSec, lengkap dengan lab dan checkpoint di tiap tahap.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{{ "mulai/" | relURL }}">mulai dari sini →</a>
+        <a class="btn" href="{{ "platform/" | relURL }}">platform latihan gratis</a>
+      </div>
+      <div class="lp-stats">
+        <div><b>{{ len $tracks }}</b><span>jalur</span></div>
+        <div><b>{{ $nStage }}</b><span>tahap</span></div>
+        <div><b>{{ $nRes }}</b><span>resource</span></div>
+        <div><b>{{ $nLab }}</b><span>lab &amp; latihan</span></div>
+      </div>
     </div>
-  </header>
 
-  {{- range $g := slice (dict "k" "inti" "h" "jalur inti" "sub" "pondasi offensive security") (dict "k" "spesialisasi" "h" "spesialisasi" "sub" "yang jarang dibahas, ambil setelah jalur inti") }}
+    <nav class="lp-map" aria-label="Peta jalur">
+      <span class="lp-map-label">mulai</span>
+      {{ partial "lpnode.html" (index $get "fundamental") }}
+      <span class="lp-link" aria-hidden="true"></span>
+      {{ partial "lpnode.html" (index $get "web-api") }}
+      <span class="lp-link lp-link-split" aria-hidden="true"></span>
+      <div class="lp-map-row">
+        {{ partial "lpnode.html" (index $get "mobile-android") }}
+        {{ partial "lpnode.html" (index $get "red-team") }}
+      </div>
+      <span class="lp-link" aria-hidden="true"></span>
+      <span class="lp-map-label">spesialisasi</span>
+      <div class="lp-map-spec">
+        {{- range where $tracks "group" "spesialisasi" }}
+        {{- $t := . }}{{ with site.GetPage (printf "/jalur/%s" $t.slug) }}
+        <a href="{{ .RelPermalink }}" style="--c:{{ $t.color }}" title="{{ $t.title }}"><span class="ic">{{ partial "licon.html" $t.icon }}</span><span>{{ $t.short }}</span></a>
+        {{- end }}{{ end }}
+      </div>
+    </nav>
+  </section>
+
+  {{- range $g := slice (dict "k" "inti" "h" "jalur inti" "sub" "pondasi, kerjakan berurutan") (dict "k" "spesialisasi" "h" "spesialisasi" "sub" "yang jarang dibahas, ambil setelah jalur inti") }}
   <div class="sh"><h2>{{ $g.h }}</h2><span class="more faint">{{ $g.sub }}</span></div>
   <div class="lp-tracks{{ if eq $g.k "spesialisasi" }} lp-tracks-3{{ end }}">
     {{- range where $tracks "group" $g.k }}
     {{- $t := . }}
+    {{- $r := 0 }}{{ $l := 0 }}{{ range $t.stages }}{{ $r = add $r (len .resources) }}{{ $l = add $l (len .practice) }}{{ end }}
     {{- with site.GetPage (printf "/jalur/%s" $t.slug) }}
-    <a class="lp-track" href="{{ .RelPermalink }}" data-track="{{ $t.slug }}" data-total="{{ len $t.stages }}">
-      <span class="lp-code">{{ $t.code }}</span>
+    <a class="lp-track" href="{{ .RelPermalink }}" style="--c:{{ $t.color }}" data-track="{{ $t.slug }}" data-total="{{ len $t.stages }}">
+      <div class="lp-track-top">
+        <span class="ic">{{ partial "licon.html" $t.icon }}</span>
+        <span class="lp-code">{{ $t.code }}</span>
+        <span class="lp-level">{{ $t.level }}</span>
+      </div>
       <h3>{{ $t.title }}</h3>
       <p>{{ $t.tagline }}</p>
-      <ol class="lp-mini">{{ range $t.stages }}<li>{{ .title }}</li>{{ end }}</ol>
-      <span class="lp-prog"><span class="bar"><i style="width:0"></i></span><span class="txt">0/{{ len $t.stages }} tahap</span></span>
+      <div class="lp-steps" aria-hidden="true">{{ range $t.stages }}<i data-step="{{ $t.slug }}/{{ .id }}" title="{{ .title }}"></i>{{ end }}</div>
+      <div class="lp-track-foot">
+        <span>{{ len $t.stages }} tahap</span><span>{{ $r }} resource</span><span>{{ $l }} lab</span>
+        <span class="lp-prog"><span class="txt">0/{{ len $t.stages }}</span></span>
+      </div>
     </a>
     {{- end }}
     {{- end }}
   </div>
   {{- end }}
 
-  <div class="lp-order callout">
-    <b>urutan yang disarankan:</b> mulai dari <em>Fundamental</em>, lalu <em>Web &amp; API</em>. Setelah itu pilih <em>Mobile</em> atau <em>Red Team</em>, lalu ambil spesialisasi sesuai minat. <em>Binary Exploitation</em> paling enak setelah tahap assembly di <em>Reverse Engineering</em>. Tidak harus selesai 100% sebelum pindah jalur, tapi checkpoint tiap tahap sebaiknya sudah bisa kamu jawab.
+  <div class="sh"><h2>latihan gratis di</h2><a class="more" href="{{ "platform/" | relURL }}">semua platform →</a></div>
+  <div class="lp-plat-strip">
+    {{- range hugo.Data.platforms }}<a href="{{ .url }}" rel="noopener" target="_blank">{{ .name }}</a>{{ end }}
   </div>
 
   <div class="sh"><h2>bacaan pembuka</h2><a class="more" href="{{ site.Params.blogSite }}/">blog ↗</a></div>
-  <ul class="lp-reads">
+  <div class="lp-reads2">
     {{- range slice "ai-hackbot-dan-tangga-karier" "hunting-as-a-craft-membangun-rasa-ingin-tahu-seorang-pentester" "bang-bisa-hack-balik" }}
-    <li><a href="{{ site.Params.blogSite }}/{{ . }}/">{{ index hugo.Data.blog . }}</a></li>
+    <a href="{{ site.Params.blogSite }}/{{ . }}/"><span class="ic">{{ partial "licon.html" "blog" }}</span><span>{{ index hugo.Data.blog . }}</span></a>
     {{- end }}
-  </ul>
+  </div>
 </div>
 {{ end }}

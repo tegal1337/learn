@@ -19,15 +19,19 @@ stages:
   - name: OpenSecurityTraining2
     url: https://ost2.fyi/
     note: Kursus gratis berkualitas tinggi, mulai dari Architecture 1001 x86-64 Assembly.
+    type: course
   - name: Reverse Engineering for Beginners (buku gratis)
     url: https://beginners.re/
     note: Buku RE lengkap yang membandingkan kode C dengan assembly dari banyak compiler.
+    type: book
   - name: Compiler Explorer
     url: https://godbolt.org/
     note: Tulis kode C, lihat assembly-nya langsung. Cara tercepat belajar pola compiler.
+    type: tool
   - name: Azeria Labs, ARM Assembly Basics
     url: https://azeria-labs.com/writing-arm-assembly-part-1/
     note: Seri tutorial ARM assembly gratis.
+    type: course
   practice:
   - name: pwn.college, modul assembly
     url: https://pwn.college/
@@ -49,12 +53,15 @@ stages:
   - name: IDA Free
     url: https://hex-rays.com/ida-free
     note: Versi gratis IDA untuk penggunaan non-komersial, cukup untuk belajar.
+    type: tool
   - name: Binary Ninja Free
     url: https://binary.ninja/free/
     note: Versi gratis Binary Ninja, ringan dan nyaman untuk pemula.
+    type: tool
   - name: Cutter (Rizin)
     url: https://cutter.re/
     note: GUI RE open source yang ringan, ada decompiler bawaan.
+    type: tool
   practice:
   - name: crackmes.one
     url: https://crackmes.one/
@@ -77,12 +84,15 @@ stages:
   - name: x64dbg
     url: https://x64dbg.com/
     note: Debugger open source untuk Windows.
+    type: tool
   - name: GEF untuk GDB
     url: https://hugsy.github.io/gef/
     note: Ekstensi GDB yang membuat debugging jauh lebih nyaman.
+    type: tool
   - name: Frida docs
     url: https://frida.re/docs/home/
     note: Instrumentasi dinamis, juga bisa dipakai di Windows dan Linux.
+    type: tool
   practice:
   - name: Flare-On (arsip challenge)
     url: https://flare-on.com/
@@ -103,18 +113,23 @@ stages:
   - name: FLARE-VM
     url: https://github.com/mandiant/flare-vm
     note: Script untuk menyiapkan VM Windows khusus analisis malware.
+    type: tool
   - name: REMnux
     url: https://remnux.org/
     note: Distro Linux khusus analisis malware.
+    type: tool
   - name: RE101 workshop
     url: https://malwareunicorn.org/workshops/re101.html
     note: Workshop gratis analisis malware dari dasar.
+    type: course
   - name: YARA docs
     url: https://yara.readthedocs.io/
     note: Menulis aturan deteksi berbasis pola.
+    type: tool
   - name: MalwareBazaar
     url: https://bazaar.abuse.ch/
     note: Sampel malware untuk latihan. Hanya buka di lab yang terisolasi.
+    type: tool
   practice:
   - name: Malware-Traffic-Analysis.net
     url: https://www.malware-traffic-analysis.net/training-exercises.html
@@ -126,3 +141,6 @@ stages:
   - Lab analisis malware sudah siap dan terisolasi dari jaringan utama
   - Bisa menjelaskan perilaku satu sampel malware dari awal sampai akhir
   - Bisa menulis aturan YARA yang mendeteksi sampel tersebut tanpa false positive berlebihan
+level: menengah–lanjut
+color: '#f08a5d'
+icon: code

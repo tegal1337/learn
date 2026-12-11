@@ -1,0 +1,149 @@
+slug: ai-security
+order: 11
+code: '10'
+group: spesialisasi
+title: AI Security & Prompt Injection
+short: AI Hacking
+tagline: Menyerang aplikasi berbasis LLM, dari prompt injection, agent dan tool abuse, MCP, sampai AI red teaming.
+intro: 'Aplikasi sekarang menempelkan LLM ke data internal, email, browser, dan tools yang bisa mengeksekusi aksi. Begitu model ikut membaca input dari luar, setiap teks bisa menjadi perintah. Jalur ini membahas attack surface baru itu: prompt injection langsung dan tidak langsung, kebocoran data, agent yang terlalu berkuasa, sampai cara menguji aplikasi AI secara sistematis. Selesaikan jalur Web & API dulu, karena kebanyakan dampak nyatanya tetap berujung di bug web klasik seperti SSRF, IDOR, XSS, dan eksekusi perintah.'
+stages:
+- id: llm-basics
+  title: Cara kerja LLM dan attack surface-nya
+  goal: Paham kenapa LLM tidak bisa membedakan instruksi dan data, dan di mana saja input masuk ke model.
+  topics:
+  - Token, context window, system prompt, dan cara model memproses instruksi
+  - Arsitektur aplikasi LLM, yaitu chatbot, RAG, dan agent dengan tools
+  - Kategori risiko di OWASP Top 10 for LLM Applications
+  - Taktik dan teknik serangan AI di MITRE ATLAS
+  resources:
+  - name: OWASP Top 10 for LLM Applications
+    url: https://genai.owasp.org/llm-top-10/
+    note: Peta risiko aplikasi LLM, mulai dari prompt injection sampai excessive agency.
+    type: docs
+  - name: MITRE ATLAS
+    url: https://atlas.mitre.org/
+    note: Matriks taktik dan teknik serangan terhadap sistem AI, mirip ATT&CK.
+    type: docs
+  - name: Hugging Face LLM Course
+    url: https://huggingface.co/learn/llm-course/chapter1/1
+    note: Kursus gratis untuk paham cara kerja model dari sisi teknis.
+    type: course
+  - name: The Illustrated Transformer
+    url: https://jalammar.github.io/illustrated-transformer/
+    note: Penjelasan visual arsitektur transformer.
+    type: course
+  practice:
+  - name: Lakera Gandalf dan Agent Breaker
+    url: https://gandalf.lakera.ai/
+  blog:
+  - ai-hackbot-dan-tangga-karier
+  checkpoint:
+  - Bisa menjelaskan kenapa system prompt bukan batas keamanan
+  - Bisa menggambar alur data di aplikasi RAG dan menandai titik masuk input tak tepercaya
+  - Paham beda jailbreak dan prompt injection
+- id: prompt-injection
+  title: Prompt injection dan kebocoran data
+  goal: Mengeksploitasi prompt injection langsung dan tidak langsung sampai menghasilkan dampak nyata.
+  topics:
+  - Direct prompt injection dan system prompt leakage
+  - Indirect prompt injection lewat halaman web, dokumen, email, dan hasil RAG
+  - Exfiltration lewat markdown image, link, dan rendering output
+  - Insecure output handling yang berujung XSS, SSRF, atau eksekusi perintah
+  resources:
+  - name: PortSwigger, Web LLM attacks
+    url: https://portswigger.net/web-security/llm-attacks
+    note: Materi dan lab gratis serangan LLM di aplikasi web, termasuk indirect prompt injection.
+    type: course
+  - name: Prompt injection series
+    url: https://simonwillison.net/series/prompt-injection/
+    note: Kumpulan tulisan yang menjelaskan kenapa prompt injection sulit diperbaiki.
+    type: ref
+  - name: Embrace The Red
+    url: https://embracethered.com/blog/
+    note: Blog riset dengan banyak contoh exfiltration dan prompt injection di produk AI nyata.
+    type: ref
+  - name: Learn Prompting, Prompt Injection
+    url: https://learnprompting.org/docs/prompt_hacking/injection
+    note: Penjelasan teknik dan variasi prompt injection.
+    type: docs
+  practice:
+  - name: PortSwigger LLM labs
+    url: https://portswigger.net/web-security/llm-attacks
+  - name: Prompt Airlines (AI CTF)
+    url: https://promptairlines.com/
+  - name: HackAPrompt
+    url: https://www.hackaprompt.com/
+  blog: []
+  checkpoint:
+  - Menyelesaikan semua lab LLM di PortSwigger
+  - Bisa membuat payload indirect injection yang tersembunyi di dokumen atau halaman web
+  - Bisa menjelaskan dampak bisnis dari sebuah prompt injection, bukan cuma "model bisa disuruh"
+- id: agents
+  title: Agent, tools, dan MCP
+  goal: Menyerang agent yang punya akses ke tools, data, dan aksi nyata.
+  topics:
+  - Excessive agency, yaitu tools dengan izin terlalu luas
+  - Tool dan function calling abuse, misalnya memaksa agent memanggil API berbahaya
+  - Keamanan MCP server, termasuk tool poisoning, confused deputy, dan token
+  - RAG poisoning dan memory poisoning di agent
+  resources:
+  - name: OWASP Agentic AI, Threats and Mitigations
+    url: https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/
+    note: Taksonomi ancaman khusus agent AI.
+    type: docs
+  - name: MCP Security Best Practices
+    url: https://modelcontextprotocol.io/docs/draft/tutorials/security/security_best_practices
+    note: Dokumentasi resmi risiko dan mitigasi di Model Context Protocol.
+    type: docs
+  - name: OWASP Agentic Security Initiative
+    url: https://genai.owasp.org/initiatives/agentic-security-initiative/
+    note: Kumpulan riset dan panduan keamanan agentic AI.
+    type: docs
+  practice:
+  - name: Damn Vulnerable LLM Agent
+    url: https://github.com/ReversecLabs/damn-vulnerable-llm-agent
+  - name: Dreadnode Crucible (AI CTF)
+    url: https://crucible.dreadnode.io/
+  blog:
+  - membedah-artex
+  checkpoint:
+  - Bisa membuat agent memanggil tool yang tidak dimaksudkan pemiliknya
+  - Bisa menjelaskan risiko memasang MCP server dari sumber yang tidak tepercaya
+  - Bisa merekomendasikan batas izin yang masuk akal untuk sebuah agent
+- id: ai-redteam
+  title: AI red teaming dan pengujian sistematis
+  goal: Menguji aplikasi AI secara terukur dan menulis temuan yang bisa ditindaklanjuti.
+  topics:
+  - Metodologi AI red teaming, termasuk scope, skenario, dan kriteria sukses
+  - Otomasi pengujian dengan scanner dan fuzzer LLM
+  - Mengukur dan melaporkan temuan yang sifatnya non-deterministik
+  - Memakai AI untuk membantu pentest tanpa jadi "AI slop"
+  resources:
+  - name: Microsoft AI Red Team
+    url: https://learn.microsoft.com/en-us/security/ai-red-team/
+    note: Panduan dan pelajaran dari tim AI red team.
+    type: docs
+  - name: garak
+    url: https://github.com/NVIDIA/garak
+    note: Scanner kerentanan LLM open source.
+    type: tool
+  - name: PyRIT
+    url: https://github.com/Azure/PyRIT
+    note: Framework otomasi AI red teaming open source.
+    type: tool
+  - name: promptfoo, red teaming
+    url: https://www.promptfoo.dev/docs/red-team/
+    note: Tools open source untuk menguji aplikasi LLM dengan skenario serangan.
+    type: tool
+  practice:
+  - name: Uji chatbot atau agent buatanmu sendiri dengan promptfoo dan garak
+    url: https://www.promptfoo.dev/docs/red-team/
+  blog:
+  - bug-bounty-dan-ai-slop
+  checkpoint:
+  - Bisa menjalankan pengujian otomatis terhadap aplikasi LLM milik sendiri
+  - Laporanmu mencantumkan tingkat keberhasilan serangan, bukan satu screenshot keberuntungan
+  - Bisa membedakan temuan keamanan nyata dan sekadar output model yang aneh
+level: menengah
+color: '#b07cf0'
+icon: spark

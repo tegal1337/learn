@@ -19,12 +19,15 @@ stages:
   - name: OverTheWire Bandit
     url: https://overthewire.org/wargames/bandit/
     note: Wargame berbasis SSH. Tiap level memaksa kamu memakai satu konsep baru.
+    type: lab
   - name: The Linux Command Line (buku gratis)
     url: https://linuxcommand.org/tlcl.php
     note: Buku lengkap dari nol sampai shell scripting, legal dan gratis.
+    type: book
   - name: explainshell
     url: https://explainshell.com/
     note: Tempel perintah yang tidak kamu pahami, lihat arti tiap flag-nya.
+    type: tool
   practice:
   - name: OverTheWire Bandit sampai level 20
     url: https://overthewire.org/wargames/bandit/
@@ -51,15 +54,19 @@ stages:
   - name: Professor Messer Network+ (video gratis)
     url: https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/
     note: Seri video lengkap materi jaringan dasar, gratis tanpa daftar.
+    type: course
   - name: Wireshark User's Guide
     url: https://www.wireshark.org/docs/wsug_html_chunked/
     note: Dokumentasi resmi. Fokus ke bab capture filter dan display filter.
+    type: docs
   - name: How DNS Works
     url: https://dnsimple.com/comics/how-dns-works/
     note: Komik singkat tentang alur resolusi DNS.
+    type: course
   - name: Nmap Reference Guide
     url: https://nmap.org/book/man.html
     note: Pahami tiap jenis scan, jangan cuma hafal -sV -sC.
+    type: docs
   practice:
   - name: Wireshark Sample Captures
     url: https://wiki.wireshark.org/SampleCaptures
@@ -83,12 +90,15 @@ stages:
   - name: MDN, An overview of HTTP
     url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
     note: Referensi paling rapi untuk HTTP, cookie, CORS, dan header keamanan.
+    type: docs
   - name: MDN, Same-origin policy
     url: https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy
     note: Konsep yang menjadi dasar XSS, CSRF, dan CORS misconfiguration.
+    type: docs
   - name: jwt.io Introduction
     url: https://www.jwt.io/introduction
     note: Struktur JWT, penting untuk paham serangan token nanti.
+    type: tool
   practice:
   - name: Burp Suite Community Edition
     url: https://portswigger.net/burp/communitydownload
@@ -110,15 +120,19 @@ stages:
   - name: Automate the Boring Stuff with Python
     url: https://automatetheboringstuff.com/
     note: Buku Python gratis yang langsung praktik, bukan teori.
+    type: course
   - name: BashGuide (Greg's Wiki)
     url: https://mywiki.wooledge.org/BashGuide
     note: Panduan Bash yang benar, termasuk kesalahan umum yang harus dihindari.
+    type: docs
   - name: Python Requests docs
     url: https://requests.readthedocs.io/en/latest/user/quickstart/
     note: Library yang akan kamu pakai di hampir semua script web.
+    type: docs
   - name: Pro Git (buku gratis)
     url: https://git-scm.com/book/en/v2
     note: Cukup bab 1 sampai 3 untuk mulai.
+    type: book
   practice:
   - name: picoCTF
     url: https://picoctf.org/
@@ -131,3 +145,6 @@ stages:
   - Bisa menulis script Python yang login ke web, mengambil data, lalu menyimpannya ke file
   - Bisa membaca PoC exploit di GitHub dan menjelaskan alurnya
   - Tools buatanmu sendiri ada di repo GitHub
+level: pemula
+color: '#06afa7'
+icon: terminal

@@ -3,7 +3,7 @@
 Learning path offensive security dari komunitas TegalSec, live di https://learn.tegalsec.org
 
 Jalur inti: Fundamental, Web & API Pentest, Mobile / Android, Red Team.
-Spesialisasi: Digital Forensics & Incident Response, Reverse Engineering & Malware Analysis, Binary Exploitation, Cloud Security, OSINT, Hardware & IoT Hacking.
+Spesialisasi: Digital Forensics & Incident Response, Reverse Engineering & Malware Analysis, Binary Exploitation, Cloud Security, OSINT, Hardware & IoT Hacking, AI Security & Prompt Injection.
 
 Daftar platform latihan gratis ada di `data/platforms.yaml`.
 

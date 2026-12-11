@@ -1,62 +1,79 @@
 {{ define "main" }}
 {{- $t := index (where (sort hugo.Data.tracks "order") "slug" .Params.track) 0 -}}
 {{- $blog := site.Params.blogSite -}}
-<div class="wrap">
-  <header class="page-head lp-head">
-    <div class="path"><a href="{{ "" | relURL }}">~/learn</a>/<b>{{ $t.slug }}</b></div>
-    <h1><span class="lp-code">{{ $t.code }}</span> {{ $t.title }}</h1>
-    <p>{{ $t.intro }}</p>
-    <span class="lp-prog lp-prog-lg" data-track="{{ $t.slug }}" data-total="{{ len $t.stages }}"><span class="bar"><i style="width:0"></i></span><span class="txt">0/{{ len $t.stages }} tahap selesai</span></span>
+{{- $r := 0 }}{{ $l := 0 }}{{ $b := 0 }}{{ range $t.stages }}{{ $r = add $r (len .resources) }}{{ $l = add $l (len .practice) }}{{ $b = add $b (len .blog) }}{{ end -}}
+{{- $label := dict "docs" "dokumentasi" "video" "video" "tool" "tools" "book" "buku" "course" "materi" "lab" "lab" "ref" "riset" -}}
+<div class="wrap lp-page" style="--c:{{ $t.color }}">
+  <header class="lp-head2">
+    <span class="lp-bigicon">{{ partial "licon.html" $t.icon }}</span>
+    <div>
+      <div class="path"><a href="{{ "" | relURL }}">~/learn</a>/<b>{{ $t.slug }}</b></div>
+      <h1><span class="lp-code">{{ $t.code }}</span> {{ $t.title }}</h1>
+      <div class="lp-chips">
+        <span class="lp-level">{{ $t.level }}</span>
+        <span>{{ len $t.stages }} tahap</span><span>{{ $r }} resource</span><span>{{ $l }} lab</span>{{ if $b }}<span>{{ $b }} artikel blog</span>{{ end }}
+      </div>
+    </div>
   </header>
+  <p class="lp-intro">{{ $t.intro }}</p>
+  <span class="lp-prog lp-prog-lg" data-track="{{ $t.slug }}" data-total="{{ len $t.stages }}"><span class="bar"><i style="width:0"></i></span><span class="txt">0/{{ len $t.stages }} tahap selesai</span></span>
 
-  <div class="lp-layout">
-    <nav class="lp-toc" aria-label="Tahap">
-      <h4>tahap</h4>
-      <ol>{{ range $i, $s := $t.stages }}<li><a href="#{{ $s.id }}" data-stage-link="{{ $t.slug }}/{{ $s.id }}">{{ $s.title }}</a></li>{{ end }}</ol>
-    </nav>
+  <nav class="lp-stepper" aria-label="Tahap">
+    {{- range $i, $s := $t.stages }}
+    <a href="#{{ $s.id }}" data-stage-link="{{ $t.slug }}/{{ $s.id }}"><b>{{ add $i 1 }}</b><span>{{ $s.title }}</span></a>
+    {{- end }}
+  </nav>
 
-    <ol class="lp-stages">
-      {{- range $i, $s := $t.stages }}
-      <li class="lp-stage" id="{{ $s.id }}" data-key="{{ $t.slug }}/{{ $s.id }}">
-        <div class="lp-node" aria-hidden="true">{{ add $i 1 }}</div>
-        <div class="lp-card">
-          <div class="lp-card-head">
-            <h2>{{ $s.title }}</h2>
-            <label class="lp-done"><input type="checkbox" data-done="{{ $t.slug }}/{{ $s.id }}"> selesai</label>
-          </div>
+  <ol class="lp-stages2">
+    {{- range $i, $s := $t.stages }}
+    <li class="lp-stage" id="{{ $s.id }}" data-key="{{ $t.slug }}/{{ $s.id }}">
+      <div class="lp-stage-head">
+        <span class="lp-num">{{ add $i 1 }}</span>
+        <div>
+          <h2>{{ $s.title }}</h2>
           <p class="lp-goal">{{ $s.goal }}</p>
+        </div>
+        <label class="lp-done"><input type="checkbox" data-done="{{ $t.slug }}/{{ $s.id }}"> selesai</label>
+      </div>
 
-          <h3>yang dipelajari</h3>
-          <ul class="lp-list">{{ range $s.topics }}<li>{{ . }}</li>{{ end }}</ul>
+      <div class="lp-block">
+        <h3>yang dipelajari</h3>
+        <ul class="lp-tags">{{ range $s.topics }}<li>{{ . }}</li>{{ end }}</ul>
+      </div>
 
-          <h3>resource</h3>
-          <ul class="lp-res">
-            {{- range $s.resources }}
-            <li><a href="{{ .url }}" rel="noopener" target="_blank">{{ .name }} ↗</a><span>{{ .note }}</span></li>
-            {{- end }}
-          </ul>
+      <div class="lp-block">
+        <h3>resource</h3>
+        <div class="lp-rgrid">
+          {{- range $s.resources }}
+          <a class="lp-r" href="{{ .url }}" rel="noopener" target="_blank">
+            <span class="ic">{{ partial "licon.html" .type }}</span>
+            <span class="body"><small>{{ index $label .type | default "riset" }}</small><b>{{ .name }}</b><span>{{ .note }}</span></span>
+          </a>
+          {{- end }}
+        </div>
+      </div>
 
+      <div class="lp-cols">
+        <div class="lp-block">
           <h3>latihan</h3>
-          <ul class="lp-res lp-lab">
-            {{- range $s.practice }}
-            <li><a href="{{ .url }}" rel="noopener" target="_blank">{{ .name }} ↗</a></li>
-            {{- end }}
-          </ul>
-
+          <div class="lp-labs">
+            {{- range $s.practice }}<a href="{{ .url }}" rel="noopener" target="_blank"><span class="ic">{{ partial "licon.html" "lab" }}</span><span>{{ .name }}</span></a>{{ end }}
+          </div>
           {{- with $s.blog }}
           <h3>dari blog tegalsec</h3>
-          <ul class="lp-res lp-blog">
-            {{- range . }}<li><a href="{{ $blog }}/{{ . }}/">{{ index hugo.Data.blog . | default . }}</a></li>{{ end }}
-          </ul>
+          <div class="lp-labs lp-blogs">
+            {{- range . }}<a href="{{ $blog }}/{{ . }}/"><span class="ic">{{ partial "licon.html" "blog" }}</span><span>{{ index hugo.Data.blog . | default . }}</span></a>{{ end }}
+          </div>
           {{- end }}
-
+        </div>
+        <div class="lp-block lp-checkbox">
           <h3>checkpoint</h3>
           <ul class="lp-check">{{ range $s.checkpoint }}<li>{{ . }}</li>{{ end }}</ul>
         </div>
-      </li>
-      {{- end }}
-    </ol>
-  </div>
+      </div>
+    </li>
+    {{- end }}
+  </ol>
 
   <nav class="lp-next">
     {{- with .NextInSection }}<a class="btn" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}

@@ -20,12 +20,15 @@ stages:
   - name: PortSwigger Web Security Academy
     url: https://portswigger.net/web-security
     note: Materi dan lab gratis terbaik untuk web security. Kerjakan level Apprentice dulu di tiap topik.
+    type: course
   - name: OWASP Top 10
     url: https://owasp.org/Top10/2025/
     note: Peta kategori risiko web. Baca untuk konteks, bukan untuk dihafal.
+    type: docs
   - name: PayloadsAllTheThings
     url: https://github.com/swisskyrepo/PayloadsAllTheThings
     note: Referensi payload per kelas bug. Pakai setelah paham konsepnya.
+    type: docs
   practice:
   - name: OWASP Juice Shop
     url: https://owasp.org/www-project-juice-shop/
@@ -56,12 +59,15 @@ stages:
   - name: OWASP Web Security Testing Guide
     url: https://owasp.org/www-project-web-security-testing-guide/
     note: Standar metodologi pengujian web. Jadikan checklist.
+    type: docs
   - name: HackTricks, Pentesting Web
     url: https://hacktricks.wiki/en/pentesting-web/web-vulnerabilities-methodology.html
     note: Catatan praktis per teknik, cocok untuk dibuka saat pengujian.
+    type: docs
   - name: ProjectDiscovery docs
     url: https://docs.projectdiscovery.io/
     note: subfinder, httpx, nuclei, dan katana untuk otomasi recon.
+    type: docs
   practice:
   - name: PortSwigger labs level Practitioner
     url: https://portswigger.net/web-security/all-labs
@@ -89,12 +95,15 @@ stages:
   - name: OWASP API Security Top 10
     url: https://owasp.org/API-Security/editions/2023/en/0x11-t10/
     note: Kategori risiko khusus API, beda dengan Top 10 web.
+    type: docs
   - name: PortSwigger, API testing
     url: https://portswigger.net/web-security/api-testing
     note: Materi dan lab API serta GraphQL dari Web Security Academy.
+    type: course
   - name: apisec University
     url: https://au.apisec.ai/
     note: Kursus dan lab khusus API security, banyak yang gratis setelah daftar.
+    type: course
   practice:
   - name: OWASP crAPI
     url: https://github.com/OWASP/crAPI
@@ -121,12 +130,15 @@ stages:
   - name: PortSwigger Research
     url: https://portswigger.net/research
     note: Riset teknik baru langsung dari sumbernya.
+    type: ref
   - name: HackerOne Hacktivity
     url: https://hackerone.com/hacktivity/overview
     note: Laporan publik. Pelajari cara orang lain menemukan dan menaikkan dampak bug.
+    type: ref
   - name: HackTricks
     url: https://hacktricks.wiki/
     note: Teknik per teknologi (Spring, Laravel, Node, dan lain-lain).
+    type: docs
   practice:
   - name: PortSwigger labs level Expert
     url: https://portswigger.net/web-security/all-labs
@@ -153,12 +165,15 @@ stages:
   - name: Bugcrowd Vulnerability Rating Taxonomy
     url: https://bugcrowd.com/vulnerability-rating-taxonomy
     note: Acuan severity yang dipakai banyak program.
+    type: docs
   - name: FIRST CVSS v4.0 Specification
     url: https://www.first.org/cvss/v4.0/specification-document
     note: Pahami tiap metrik, jangan asal pakai kalkulator.
+    type: docs
   - name: HackerOne Docs, Quality Reports
     url: https://docs.hackerone.com/en/articles/8475116-quality-reports
     note: Apa yang dicari triager dari sebuah laporan.
+    type: docs
   practice:
   - name: Program VDP publik di HackerOne
     url: https://hackerone.com/directory/programs
@@ -171,3 +186,6 @@ stages:
   - Punya template laporan sendiri
   - Satu laporan valid diterima di program publik atau VDP
   - Bisa menjelaskan dampak bug ke orang non-teknis
+level: pemula–menengah
+color: '#4f9cf9'
+icon: globe

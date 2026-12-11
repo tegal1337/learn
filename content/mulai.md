@@ -22,7 +22,7 @@ Centang **selesai** di setiap tahap untuk menandai progresmu. Progres disimpan d
 1. **Fundamental**: Linux, jaringan, cara kerja web, dan scripting.
 2. **Web & API Pentest**: pondasi paling luas untuk hampir semua bidang offensive security.
 3. Setelah itu pilih sesuai minat: **Mobile / Android** atau **Red Team**.
-4. Ambil **spesialisasi** yang jarang dibahas: Digital Forensics, Reverse Engineering, Binary Exploitation, Cloud Security, OSINT, atau Hardware & IoT. Untuk Binary Exploitation, selesaikan dulu tahap assembly di Reverse Engineering.
+4. Ambil **spesialisasi** yang jarang dibahas: Digital Forensics, Reverse Engineering, Binary Exploitation, Cloud Security, OSINT, Hardware & IoT, atau AI Security & Prompt Injection. Untuk Binary Exploitation, selesaikan dulu tahap assembly di Reverse Engineering.
 
 Tidak harus menamatkan satu jalur 100% sebelum pindah. Yang penting, checkpoint di tiap tahap sudah bisa kamu jawab dengan jujur.
 

@@ -19,12 +19,15 @@ stages:
   - name: pwn.college
     url: https://pwn.college/
     note: Kurikulum gratis yang paling terstruktur, berjalan di browser.
+    type: course
   - name: pwntools docs
     url: https://docs.pwntools.com/
     note: Library Python standar untuk menulis exploit.
+    type: tool
   - name: Nightmare
     url: https://guyinatuxedo.github.io/
     note: Kursus binary exploitation gratis berbasis challenge CTF.
+    type: course
   practice:
   - name: OverTheWire Narnia
     url: https://overthewire.org/wargames/narnia/
@@ -45,9 +48,11 @@ stages:
   - name: Exploit Education, Phoenix
     url: https://exploit.education/phoenix/
     note: VM latihan gratis untuk stack, format string, dan heap.
+    type: lab
   - name: LiveOverflow, binary exploitation (YouTube)
     url: https://www.youtube.com/playlist?list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN
     note: Seri video gratis yang membahas Protostar langkah demi langkah.
+    type: video
   practice:
   - name: picoCTF practice, kategori Binary Exploitation
     url: https://picoctf.org/
@@ -68,9 +73,11 @@ stages:
   - name: ROP Emporium
     url: https://ropemporium.com/
     note: Challenge ROP gratis yang disusun bertahap.
+    type: lab
   - name: ROPgadget
     url: https://github.com/JonathanSalwan/ROPgadget
     note: Mencari gadget ROP di binary.
+    type: tool
   practice:
   - name: ROP Emporium, semua challenge x86_64
     url: https://ropemporium.com/
@@ -90,9 +97,11 @@ stages:
   - name: how2heap
     url: https://github.com/shellphish/how2heap
     note: Contoh teknik heap exploitation per versi glibc.
+    type: tool
   - name: Nightmare, bagian heap
     url: https://guyinatuxedo.github.io/
     note: Challenge heap dari CTF yang dibahas satu per satu.
+    type: course
   practice:
   - name: pwn.college, modul dynamic allocator
     url: https://pwn.college/
@@ -101,3 +110,6 @@ stages:
   - Bisa menjelaskan alur malloc dan free di tcache
   - Bisa mengeksploitasi use-after-free sederhana
   - Menyelesaikan minimal satu challenge heap dari CTF
+level: lanjut
+color: '#ec6fae'
+icon: stack

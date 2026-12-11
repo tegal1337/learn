@@ -1,129 +1,138 @@
 slug: digital-forensics
 order: 5
-code: "04"
+code: '04'
 group: spesialisasi
 title: Digital Forensics & Incident Response
 short: Forensik
 tagline: Membaca jejak setelah serangan terjadi. Disk, memory, log, sampai merespons insiden.
-intro: >-
-  Offensive dan defensive saling membutuhkan. Penyerang yang paham forensik tahu jejak apa yang ditinggalkannya,
-  dan analis forensik yang paham serangan tahu harus mencari apa. Jalur ini mengajarkan cara mengumpulkan bukti
-  tanpa merusaknya, membaca artefak Windows dan Linux, menganalisis memory dump, dan menyusun timeline insiden.
-  Selesaikan Fundamental dulu, terutama bagian Linux dan jaringan.
+intro: Offensive dan defensive saling membutuhkan. Penyerang yang paham forensik tahu jejak apa yang ditinggalkannya, dan analis forensik yang paham serangan tahu harus mencari apa. Jalur ini mengajarkan cara mengumpulkan bukti tanpa merusaknya, membaca artefak Windows dan Linux, menganalisis memory dump, dan menyusun timeline insiden. Selesaikan Fundamental dulu, terutama bagian Linux dan jaringan.
 stages:
-  - id: dfir-foundations
-    title: Konsep dan akuisisi bukti
-    goal: Paham cara mengumpulkan bukti digital yang utuh dan bisa dipertanggungjawabkan.
-    topics:
-      - Order of volatility, yaitu bukti mana yang harus diambil duluan
-      - Chain of custody dan integritas bukti (hashing)
-      - Akuisisi disk image dan memory dengan aman
-      - Siklus incident response, dari persiapan, deteksi, containment, sampai pemulihan
-    resources:
-      - name: The Sleuth Kit dan Autopsy
-        url: https://www.autopsy.com/
-        note: Platform forensik disk open source untuk analisis image.
-      - name: Velociraptor docs
-        url: https://docs.velociraptor.app/
-        note: Tools open source untuk koleksi artefak dan respons insiden di banyak endpoint.
-      - name: The DFIR Report
-        url: https://thedfirreport.com/
-        note: Laporan insiden nyata yang dibedah langkah demi langkah. Bagus untuk memahami alur serangan dari sisi forensik.
-    practice:
-      - name: CyberDefenders, lab gratis
-        url: https://cyberdefenders.org/blueteam-ctf-challenges/
-      - name: TryHackMe, room gratis kategori forensik
-        url: https://tryhackme.com/free-rooms
-    blog: []
-    checkpoint:
-      - Bisa menjelaskan kenapa memory diambil sebelum disk
-      - Bisa membuat image disk dan memverifikasi hash-nya
-      - Paham tahap-tahap incident response dan peran tiap tahap
-
-  - id: disk-artifacts
-    title: Disk dan artefak sistem
-    goal: Membaca jejak aktivitas user dan penyerang dari file system dan artefak OS.
-    topics:
-      - File system NTFS dan ext4, termasuk MFT, timestamp, dan file yang dihapus
-      - Artefak Windows seperti Registry, Prefetch, Amcache, ShellBags, LNK, dan Jump Lists
-      - Artefak Linux seperti bash history, auth log, cron, dan systemd
-      - Membangun timeline (super timeline)
-    resources:
-      - name: Autopsy User Guide
-        url: https://sleuthkit.org/autopsy/docs/user-docs/latest/
-        note: Dokumentasi resmi, termasuk modul ingest dan timeline.
-      - name: EZ Tools
-        url: https://ericzimmerman.github.io/
-        note: Kumpulan parser artefak Windows gratis (MFTECmd, PECmd, RECmd, Timeline Explorer).
-      - name: Plaso (log2timeline)
-        url: https://plaso.readthedocs.io/
-        note: Membangun super timeline dari banyak sumber artefak sekaligus.
-    practice:
-      - name: Blue Team Labs Online, investigasi gratis
-        url: https://blueteamlabs.online/
-    blog: []
-    checkpoint:
-      - Bisa menemukan program apa saja yang pernah dijalankan dari Prefetch dan Amcache
-      - Bisa memulihkan file yang dihapus dari image disk
-      - Bisa menyusun timeline aktivitas dari beberapa artefak
-
-  - id: memory
-    title: Memory forensics
-    goal: Menemukan proses jahat, injeksi, dan koneksi tersembunyi dari memory dump.
-    topics:
-      - Struktur proses dan memory di Windows
-      - Analisis dengan Volatility 3, dari pslist, pstree, malfind, netscan, sampai cmdline
-      - Mendeteksi code injection dan proses yang menyamar
-      - Mengekstrak artefak (file, kredensial, command history) dari memory
-    resources:
-      - name: Volatility 3 docs
-        url: https://volatility3.readthedocs.io/
-        note: Framework memory forensics paling umum dipakai.
-      - name: MemLabs
-        url: https://github.com/stuxnet999/MemLabs
-        note: Rangkaian challenge memory forensics gratis dari mudah sampai sulit.
-      - name: 13Cubed (YouTube)
-        url: https://www.youtube.com/@13Cubed
-        note: Video DFIR gratis, banyak yang khusus membahas memory dan artefak Windows.
-    practice:
-      - name: MemLabs Lab 0 sampai 6
-        url: https://github.com/stuxnet999/MemLabs
-    blog:
-      - dumping-android-application-memory
-    checkpoint:
-      - Bisa menemukan proses mencurigakan dan parent process-nya dari memory dump
-      - Bisa mendeteksi injeksi dengan malfind dan memverifikasinya
-      - Menyelesaikan minimal tiga lab MemLabs
-
-  - id: logs-ir
-    title: Log, jaringan, dan respons insiden
-    goal: Merekonstruksi serangan dari log dan traffic, lalu menulis laporan insiden.
-    topics:
-      - Windows Event Log penting (logon, proses, service, PowerShell) dan Sysmon
-      - Analisis log dengan Hayabusa dan Chainsaw (aturan Sigma)
-      - Network forensics dengan Wireshark dan Zeek
-      - Menulis laporan insiden berisi timeline, dampak, akar masalah, dan rekomendasi
-    resources:
-      - name: Hayabusa
-        url: https://github.com/Yamato-Security/hayabusa
-        note: Analisis cepat Windows Event Log berbasis aturan Sigma.
-      - name: Chainsaw
-        url: https://github.com/WithSecureLabs/chainsaw
-        note: Hunting cepat di event log dan artefak Windows.
-      - name: Sigma rules
-        url: https://github.com/SigmaHQ/sigma
-        note: Format deteksi generik, berguna untuk paham pola serangan di log.
-      - name: Zeek docs
-        url: https://docs.zeek.org/
-        note: Mengubah traffic mentah jadi log yang bisa dianalisis.
-    practice:
-      - name: Malware-Traffic-Analysis.net, latihan PCAP
-        url: https://www.malware-traffic-analysis.net/training-exercises.html
-      - name: CyberDefenders, lab gratis
-        url: https://cyberdefenders.org/blueteam-ctf-challenges/
-    blog:
-      - investigasi-malware-dengan-yara-rules
-    checkpoint:
-      - Bisa menemukan logon mencurigakan dan lateral movement dari event log
-      - Bisa mengekstrak file dan indikator dari PCAP
-      - Bisa menulis laporan insiden yang bisa dipahami manajemen
+- id: dfir-foundations
+  title: Konsep dan akuisisi bukti
+  goal: Paham cara mengumpulkan bukti digital yang utuh dan bisa dipertanggungjawabkan.
+  topics:
+  - Order of volatility, yaitu bukti mana yang harus diambil duluan
+  - Chain of custody dan integritas bukti (hashing)
+  - Akuisisi disk image dan memory dengan aman
+  - Siklus incident response, dari persiapan, deteksi, containment, sampai pemulihan
+  resources:
+  - name: The Sleuth Kit dan Autopsy
+    url: https://www.autopsy.com/
+    note: Platform forensik disk open source untuk analisis image.
+    type: tool
+  - name: Velociraptor docs
+    url: https://docs.velociraptor.app/
+    note: Tools open source untuk koleksi artefak dan respons insiden di banyak endpoint.
+    type: tool
+  - name: The DFIR Report
+    url: https://thedfirreport.com/
+    note: Laporan insiden nyata yang dibedah langkah demi langkah. Bagus untuk memahami alur serangan dari sisi forensik.
+    type: ref
+  practice:
+  - name: CyberDefenders, lab gratis
+    url: https://cyberdefenders.org/blueteam-ctf-challenges/
+  - name: TryHackMe, room gratis kategori forensik
+    url: https://tryhackme.com/free-rooms
+  blog: []
+  checkpoint:
+  - Bisa menjelaskan kenapa memory diambil sebelum disk
+  - Bisa membuat image disk dan memverifikasi hash-nya
+  - Paham tahap-tahap incident response dan peran tiap tahap
+- id: disk-artifacts
+  title: Disk dan artefak sistem
+  goal: Membaca jejak aktivitas user dan penyerang dari file system dan artefak OS.
+  topics:
+  - File system NTFS dan ext4, termasuk MFT, timestamp, dan file yang dihapus
+  - Artefak Windows seperti Registry, Prefetch, Amcache, ShellBags, LNK, dan Jump Lists
+  - Artefak Linux seperti bash history, auth log, cron, dan systemd
+  - Membangun timeline (super timeline)
+  resources:
+  - name: Autopsy User Guide
+    url: https://sleuthkit.org/autopsy/docs/user-docs/latest/
+    note: Dokumentasi resmi, termasuk modul ingest dan timeline.
+    type: docs
+  - name: EZ Tools
+    url: https://ericzimmerman.github.io/
+    note: Kumpulan parser artefak Windows gratis (MFTECmd, PECmd, RECmd, Timeline Explorer).
+    type: tool
+  - name: Plaso (log2timeline)
+    url: https://plaso.readthedocs.io/
+    note: Membangun super timeline dari banyak sumber artefak sekaligus.
+    type: tool
+  practice:
+  - name: Blue Team Labs Online, investigasi gratis
+    url: https://blueteamlabs.online/
+  blog: []
+  checkpoint:
+  - Bisa menemukan program apa saja yang pernah dijalankan dari Prefetch dan Amcache
+  - Bisa memulihkan file yang dihapus dari image disk
+  - Bisa menyusun timeline aktivitas dari beberapa artefak
+- id: memory
+  title: Memory forensics
+  goal: Menemukan proses jahat, injeksi, dan koneksi tersembunyi dari memory dump.
+  topics:
+  - Struktur proses dan memory di Windows
+  - Analisis dengan Volatility 3, dari pslist, pstree, malfind, netscan, sampai cmdline
+  - Mendeteksi code injection dan proses yang menyamar
+  - Mengekstrak artefak (file, kredensial, command history) dari memory
+  resources:
+  - name: Volatility 3 docs
+    url: https://volatility3.readthedocs.io/
+    note: Framework memory forensics paling umum dipakai.
+    type: tool
+  - name: MemLabs
+    url: https://github.com/stuxnet999/MemLabs
+    note: Rangkaian challenge memory forensics gratis dari mudah sampai sulit.
+    type: lab
+  - name: 13Cubed (YouTube)
+    url: https://www.youtube.com/@13Cubed
+    note: Video DFIR gratis, banyak yang khusus membahas memory dan artefak Windows.
+    type: video
+  practice:
+  - name: MemLabs Lab 0 sampai 6
+    url: https://github.com/stuxnet999/MemLabs
+  blog:
+  - dumping-android-application-memory
+  checkpoint:
+  - Bisa menemukan proses mencurigakan dan parent process-nya dari memory dump
+  - Bisa mendeteksi injeksi dengan malfind dan memverifikasinya
+  - Menyelesaikan minimal tiga lab MemLabs
+- id: logs-ir
+  title: Log, jaringan, dan respons insiden
+  goal: Merekonstruksi serangan dari log dan traffic, lalu menulis laporan insiden.
+  topics:
+  - Windows Event Log penting (logon, proses, service, PowerShell) dan Sysmon
+  - Analisis log dengan Hayabusa dan Chainsaw (aturan Sigma)
+  - Network forensics dengan Wireshark dan Zeek
+  - Menulis laporan insiden berisi timeline, dampak, akar masalah, dan rekomendasi
+  resources:
+  - name: Hayabusa
+    url: https://github.com/Yamato-Security/hayabusa
+    note: Analisis cepat Windows Event Log berbasis aturan Sigma.
+    type: tool
+  - name: Chainsaw
+    url: https://github.com/WithSecureLabs/chainsaw
+    note: Hunting cepat di event log dan artefak Windows.
+    type: tool
+  - name: Sigma rules
+    url: https://github.com/SigmaHQ/sigma
+    note: Format deteksi generik, berguna untuk paham pola serangan di log.
+    type: tool
+  - name: Zeek docs
+    url: https://docs.zeek.org/
+    note: Mengubah traffic mentah jadi log yang bisa dianalisis.
+    type: tool
+  practice:
+  - name: Malware-Traffic-Analysis.net, latihan PCAP
+    url: https://www.malware-traffic-analysis.net/training-exercises.html
+  - name: CyberDefenders, lab gratis
+    url: https://cyberdefenders.org/blueteam-ctf-challenges/
+  blog:
+  - investigasi-malware-dengan-yara-rules
+  checkpoint:
+  - Bisa menemukan logon mencurigakan dan lateral movement dari event log
+  - Bisa mengekstrak file dan indikator dari PCAP
+  - Bisa menulis laporan insiden yang bisa dipahami manajemen
+level: menengah
+color: '#e5a84b'
+icon: search

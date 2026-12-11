@@ -27,7 +27,12 @@
       var bar = el.querySelector('.bar i');
       if (bar) bar.style.width = (total ? Math.round(n / total * 100) : 0) + '%';
       var txt = el.querySelector('.txt');
-      if (txt) txt.textContent = n + '/' + total + (el.classList.contains('lp-prog-lg') ? ' tahap selesai' : ' tahap');
+      if (txt) txt.textContent = n + '/' + total + (el.classList.contains('lp-prog-lg') ? ' tahap selesai' : '');
+      el.classList.toggle('is-done', total > 0 && n >= total);
+      el.classList.toggle('is-started', n > 0);
+    });
+    document.querySelectorAll('[data-step]').forEach(function (d) {
+      d.classList.toggle('on', has(d.getAttribute('data-step')));
     });
   };
 

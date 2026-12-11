@@ -19,12 +19,15 @@ stages:
   - name: AWS IAM User Guide
     url: https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html
     note: Dokumentasi resmi IAM. Pahami cara evaluasi policy.
+    type: docs
   - name: Hacking the Cloud
     url: https://hackingthe.cloud/
     note: Ensiklopedia teknik serangan cloud yang ditulis praktisi.
+    type: docs
   - name: HackTricks Cloud
     url: https://cloud.hacktricks.wiki/
     note: Catatan pentest per layanan AWS, Azure, dan GCP.
+    type: docs
   practice:
   - name: flAWS
     url: http://flaws.cloud/
@@ -46,12 +49,15 @@ stages:
   - name: Pacu
     url: https://github.com/RhinoSecurityLabs/pacu
     note: Framework eksploitasi AWS open source.
+    type: tool
   - name: CloudGoat
     url: https://github.com/RhinoSecurityLabs/cloudgoat
     note: Skenario AWS rentan yang dibangun di akunmu sendiri.
+    type: lab
   - name: Stratus Red Team
     url: https://stratus-red-team.cloud/
     note: Simulasi teknik serangan cloud, berguna untuk melihat jejaknya.
+    type: tool
   practice:
   - name: flAWS 2 (attacker dan defender)
     url: http://flaws2.cloud/
@@ -73,12 +79,15 @@ stages:
   - name: HackTricks Cloud, Azure
     url: https://cloud.hacktricks.wiki/en/pentesting-cloud/azure-security/index.html
     note: Teknik serangan Azure dan Entra ID.
+    type: docs
   - name: ROADtools
     url: https://github.com/dirkjanm/ROADtools
     note: Enumerasi dan eksplorasi Entra ID.
+    type: tool
   - name: AzureGoat
     url: https://github.com/ine-labs/AzureGoat
     note: Lingkungan Azure rentan untuk latihan.
+    type: lab
   practice:
   - name: AzureGoat
     url: https://github.com/ine-labs/AzureGoat
@@ -98,12 +107,15 @@ stages:
   - name: Kubernetes Goat
     url: https://madhuakula.com/kubernetes-goat/
     note: Cluster rentan dengan banyak skenario serangan.
+    type: lab
   - name: HackTricks Cloud, Kubernetes
     url: https://cloud.hacktricks.wiki/en/pentesting-cloud/kubernetes-security/index.html
     note: Teknik enumerasi dan eskalasi di Kubernetes.
+    type: docs
   - name: Kubernetes docs, RBAC
     url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
     note: Pahami RBAC dari dokumentasi resmi.
+    type: docs
   practice:
   - name: Kubernetes Goat
     url: https://madhuakula.com/kubernetes-goat/
@@ -113,3 +125,6 @@ stages:
   - Bisa keluar dari privileged container ke node
   - Bisa menyalahgunakan service account token dengan izin berlebih
   - Menyelesaikan sebagian besar skenario Kubernetes Goat
+level: menengah
+color: '#38b2e8'
+icon: cloud

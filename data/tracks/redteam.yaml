@@ -19,12 +19,15 @@ stages:
   - name: MITRE ATT&CK
     url: https://attack.mitre.org/
     note: Matriks taktik dan teknik penyerang. Dipakai red dan blue team.
+    type: docs
   - name: Red Team Guide
     url: https://redteam.guide/
     note: Template dan panduan engagement, termasuk rules of engagement.
+    type: docs
   - name: Atomic Red Team
     url: https://github.com/redcanaryco/atomic-red-team
     note: Tes kecil per teknik ATT&CK, bagus untuk memahami jejak tiap teknik.
+    type: tool
   practice:
   - name: MITRE ATT&CK Navigator
     url: https://mitre-attack.github.io/attack-navigator/
@@ -47,15 +50,19 @@ stages:
   - name: The Hacker Recipes, Active Directory
     url: https://www.thehacker.recipes/ad/recon/
     note: Catatan serangan AD yang terstruktur dan teknis.
+    type: docs
   - name: BloodHound docs
     url: https://bloodhound.specterops.io/
     note: Memetakan jalur serangan di AD.
+    type: tool
   - name: NetExec wiki
     url: https://www.netexec.wiki/
     note: Pisau serbaguna untuk enumerasi dan eksekusi di jaringan Windows.
+    type: tool
   - name: Impacket
     url: https://github.com/fortra/impacket
     note: Koleksi script protokol Windows (SMB, Kerberos, LDAP).
+    type: tool
   practice:
   - name: GOAD (Game of Active Directory)
     url: https://github.com/Orange-Cyberdefense/GOAD
@@ -82,12 +89,15 @@ stages:
   - name: Sliver
     url: https://sliver.sh/
     note: C2 open source yang aktif dikembangkan.
+    type: tool
   - name: C2 Matrix
     url: https://howto.thec2matrix.com/
     note: Perbandingan kemampuan berbagai C2.
+    type: tool
   - name: ired.team
     url: https://www.ired.team/
     note: Catatan teknik red team dan internal Windows.
+    type: docs
   practice:
   - name: Sliver di lab GOAD
     url: https://sliver.sh/docs
@@ -110,12 +120,15 @@ stages:
   - name: Pretexta
     url: https://github.com/dalpan/Pretexta
     note: Lab simulasi social engineering open source.
+    type: tool
   - name: Gophish
     url: https://getgophish.com/
     note: Framework simulasi phishing untuk engagement yang diizinkan.
+    type: tool
   - name: OSINT Framework
     url: https://osintframework.com/
     note: Peta sumber OSINT per kategori.
+    type: tool
   practice:
   - name: Pretexta
     url: https://github.com/dalpan/Pretexta
@@ -139,9 +152,11 @@ stages:
   - name: MITRE ATT&CK, Getting Started
     url: https://attack.mitre.org/resources/
     note: Cara memakai ATT&CK untuk laporan dan pemetaan deteksi.
+    type: docs
   - name: Atomic Red Team
     url: https://github.com/redcanaryco/atomic-red-team
     note: Dipakai untuk purple team, yaitu menguji ulang deteksi per teknik.
+    type: tool
   practice:
   - name: Replay teknik di lab dengan logging aktif (Sysmon)
     url: https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
@@ -149,3 +164,6 @@ stages:
   checkpoint:
   - Bisa menulis timeline serangan yang dipetakan ke ATT&CK
   - Bisa merekomendasikan deteksi untuk tiap teknik yang berhasil
+level: menengah–lanjut
+color: '#ef6b73'
+icon: target

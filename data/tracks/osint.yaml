@@ -19,12 +19,15 @@ stages:
   - name: Bellingcat Online Investigation Toolkit
     url: https://bellingcat.gitbook.io/toolkit
     note: Daftar tools investigasi yang dikurasi dan dijelaskan.
+    type: tool
   - name: OSINT Framework
     url: https://osintframework.com/
     note: Peta sumber OSINT per kategori.
+    type: tool
   - name: OSINT Dojo
     url: https://www.osintdojo.com/
     note: Materi dan jalur belajar OSINT gratis.
+    type: course
   practice:
   - name: TryHackMe, room gratis kategori OSINT
     url: https://tryhackme.com/free-rooms
@@ -47,12 +50,15 @@ stages:
   - name: Google Hacking Database
     url: https://www.exploit-db.com/google-hacking-database
     note: Kumpulan dork untuk menemukan file dan halaman sensitif.
+    type: tool
   - name: Wayback Machine
     url: https://web.archive.org/
     note: Melihat versi lama sebuah halaman, termasuk endpoint yang sudah dihapus.
+    type: tool
   - name: ExifTool
     url: https://exiftool.org/
     note: Membaca metadata dari foto dan dokumen.
+    type: tool
   practice:
   - name: Trace Labs, OSINT search party (event)
     url: https://www.tracelabs.org/
@@ -74,12 +80,15 @@ stages:
   - name: crt.sh
     url: https://crt.sh/
     note: Mencari sertifikat di Certificate Transparency log.
+    type: tool
   - name: Shodan (akun gratis)
     url: https://www.shodan.io/
     note: Pencarian dasar gratis setelah daftar akun.
+    type: tool
   - name: dnstwist
     url: https://github.com/elceef/dnstwist
     note: Mencari domain mirip yang sudah terdaftar.
+    type: tool
   practice:
   - name: Pemetaan aset domain milikmu sendiri atau organisasi yang memberi izin
     url: https://crt.sh/
@@ -102,9 +111,11 @@ stages:
   - name: Sherlock
     url: https://github.com/sherlock-project/sherlock
     note: Mencari username di banyak platform.
+    type: tool
   - name: Bellingcat, guides and resources
     url: https://www.bellingcat.com/category/resources/how-tos/
     note: Panduan investigasi termasuk geolokasi dan verifikasi.
+    type: ref
   practice:
   - name: Trace Labs Search Party
     url: https://www.tracelabs.org/
@@ -116,3 +127,6 @@ stages:
   - Bisa memetakan jaringan akun penipu tanpa berinteraksi dengan mereka
   - Bisa melakukan geolokasi foto dan menjelaskan buktinya
   - Laporanmu bisa diverifikasi ulang oleh orang lain
+level: pemula–menengah
+color: '#4cc38a'
+icon: eye
