@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{- $tracks := sort hugo.Data.tracks "order" -}}
+<div class="wrap">
+  <header class="page-head">
+    <div class="path"><a href="{{ "" | relURL }}">~/learn</a>/<b>roadmap</b></div>
+    <h1>roadmap interaktif</h1>
+    <p>{{ .Description }}</p>
+  </header>
+  {{- range $g := slice (dict "k" "inti" "h" "jalur inti") (dict "k" "spesialisasi" "h" "spesialisasi") }}
+  <div class="sh"><h2>{{ $g.h }}</h2></div>
+  <div class="rm-grid{{ if eq $g.k "inti" }} rm-grid-2{{ end }}">
+    {{- range where $tracks "group" $g.k }}
+    {{- $t := . }}{{ $n := 0 }}{{ range $t.stages }}{{ $n = add $n (len .topics) }}{{ end }}
+    <a class="rm-card" href="{{ "roadmap/" | relURL }}{{ $t.slug }}/" style="--c:{{ $t.color }}" data-rm-card="{{ $t.slug }}" data-rm-total="{{ $n }}">
+      <span class="ic">{{ partial "licon.html" $t.icon }}</span>
+      <span class="body"><b>{{ $t.title }}</b><small>{{ len $t.stages }} tahap · {{ $n }} topik</small></span>
+      <span class="lp-prog"><span class="bar"><i style="width:0"></i></span><span class="txt">0%</span></span>
+    </a>
+    {{- end }}
+  </div>
+  {{- end }}
+  <div style="height:56px"></div>
+</div>
+{{ end }}

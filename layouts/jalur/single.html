@@ -16,6 +16,9 @@
     </div>
   </header>
   <p class="lp-intro">{{ $t.intro }}</p>
+  <div class="lp-viewbar">
+    <a class="btn btn-primary" href="{{ "roadmap/" | relURL }}{{ $t.slug }}/">{{ partial "licon.html" "map" }} lihat sebagai roadmap</a>
+  </div>
   <span class="lp-prog lp-prog-lg" data-track="{{ $t.slug }}" data-total="{{ len $t.stages }}"><span class="bar"><i style="width:0"></i></span><span class="txt">0/{{ len $t.stages }} tahap selesai</span></span>
 
   <nav class="lp-stepper" aria-label="Tahap">

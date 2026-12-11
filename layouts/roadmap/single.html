@@ -1,0 +1,59 @@
+{{ define "main" }}
+{{- $t := index (where (sort hugo.Data.tracks "order") "slug" .Params.track) 0 -}}
+{{- $nTopic := 0 }}{{ range $t.stages }}{{ $nTopic = add $nTopic (len .topics) }}{{ end -}}
+{{- $track := site.GetPage (printf "/jalur/%s" $t.slug) -}}
+{{- $payload := dict "slug" $t.slug "blog" site.Params.blogSite "titles" hugo.Data.blog "stages" $t.stages -}}
+<div class="wrap rm-page" style="--c:{{ $t.color }}">
+  <header class="rm-head">
+    <div class="path"><a href="{{ "" | relURL }}">~/learn</a>/<a href="{{ "roadmap/" | relURL }}">roadmap</a>/<b>{{ $t.slug }}</b></div>
+    <div class="rm-title">
+      <span class="lp-bigicon">{{ partial "licon.html" $t.icon }}</span>
+      <div>
+        <h1>{{ $t.title }}</h1>
+        <p>Klik node untuk melihat resource. Klik kanan, atau tombol status di panel, untuk menandai progres.</p>
+      </div>
+    </div>
+    <div class="rm-bar">
+      <span class="lp-prog lp-prog-lg rm-prog" data-rm-total="{{ $nTopic }}"><span class="bar"><i style="width:0"></i></span><span class="txt">0/{{ $nTopic }} topik</span></span>
+      <div class="rm-legend">
+        <span><i class="st st-done"></i>selesai</span><span><i class="st st-doing"></i>sedang dipelajari</span><span><i class="st st-skip"></i>dilewati</span>
+      </div>
+      <div class="rm-actions">
+        {{ with $track }}<a class="btn" href="{{ .RelPermalink }}">tampilan daftar</a>{{ end }}
+        <button class="btn" type="button" data-rm-reset>reset progres</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="rm-canvas" data-rm="{{ $t.slug }}">
+    <svg class="rm-lines" aria-hidden="true"></svg>
+    <div class="rm-start"><span>{{ $t.title }}</span></div>
+    {{- range $i, $s := $t.stages }}
+    {{- $n := len $s.topics }}{{ $half := div (add $n 1) 2 }}
+    <div class="rm-row" id="{{ $s.id }}">
+      <div class="rm-side rm-left">
+        {{- range $j, $tp := first $half $s.topics }}
+        <button type="button" class="rm-topic" data-node="{{ $t.slug }}/{{ $s.id }}/{{ $j }}" data-stage="{{ $i }}" data-topic="{{ $j }}" data-parent="{{ $t.slug }}/{{ $s.id }}">{{ $tp }}</button>
+        {{- end }}
+      </div>
+      <button type="button" class="rm-stage" data-node="{{ $t.slug }}/{{ $s.id }}" data-stage="{{ $i }}" data-stage-key="{{ $t.slug }}/{{ $s.id }}"><small>{{ printf "%02d" (add $i 1) }}</small>{{ $s.title }}</button>
+      <div class="rm-side rm-right">
+        {{- range $j, $tp := after $half $s.topics }}
+        <button type="button" class="rm-topic" data-node="{{ $t.slug }}/{{ $s.id }}/{{ add $j $half }}" data-stage="{{ $i }}" data-topic="{{ add $j $half }}" data-parent="{{ $t.slug }}/{{ $s.id }}">{{ $tp }}</button>
+        {{- end }}
+      </div>
+    </div>
+    {{- end }}
+    <div class="rm-end">
+      {{- with $track }}{{ with .PrevInSection }}<a href="{{ "roadmap/" | relURL }}{{ .Params.track }}/">selesai? lanjut ke {{ .Title }} →</a>{{ else }}<a href="{{ "roadmap/" | relURL }}">selesai! pilih roadmap lain →</a>{{ end }}{{ end -}}
+    </div>
+  </div>
+
+  <aside class="rm-drawer" aria-hidden="true" aria-label="Detail node">
+    <button type="button" class="rm-close" aria-label="Tutup">×</button>
+    <div class="rm-drawer-body"></div>
+  </aside>
+  <div class="rm-scrim" hidden></div>
+  <script type="application/json" id="rm-data">{{ $payload | jsonify | safeJS }}</script>
+</div>
+{{ end }}
