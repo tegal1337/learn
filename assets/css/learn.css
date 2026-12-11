@@ -87,3 +87,17 @@
   .lp-stages::before, .lp-node { display: none; }
   .lp-card { padding: 18px; }
 }
+
+.lp-tracks-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lp-tracks-3 .lp-track p { font-size: .84rem; }
+
+/* ---------- halaman platform ---------- */
+.lp-plat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-bottom: 64px; }
+.lp-plat-card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.lp-plat-card h3 { margin: 0; font-size: 1rem; }
+.lp-plat-card .free { color: var(--strong); font-size: .86rem; }
+.lp-plat-card .free::before { content: "gratis: "; color: var(--accent); }
+.lp-plat-card .note { color: var(--dim); font-size: .82rem; }
+.lp-plat-card .tags { margin-top: auto; font-size: .74rem; color: var(--faint); }
+@media (max-width: 1100px) { .lp-tracks-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .lp-tracks-3, .lp-plat { grid-template-columns: 1fr; } }

@@ -1,0 +1,70 @@
+- name: TryHackMe
+  url: https://tryhackme.com/free-rooms
+  free: Ratusan room gratis dari level pemula sampai lanjut, cukup daftar akun gratis.
+  note: Room berlabel premium dilewati saja. Koneksi OpenVPN ke lab tetap gratis.
+  tags: [fundamental, web, red team, forensik]
+- name: Hack The Box Labs
+  url: https://www.hackthebox.com/individuals/beginners
+  free: Mesin dan challenge yang sedang aktif, plus mesin gratis di Starting Point.
+  note: Mesin retired dan writeup resmi butuh VIP, jadi fokus ke mesin aktif dan Starting Point.
+  tags: [fundamental, web, red team, reverse engineering]
+- name: HTB Academy
+  url: https://academy.hackthebox.com/
+  free: Modul gratis (Tier 0 dan modul free lain), termasuk Linux, jaringan, Windows, dan web dasar.
+  note: Modul Tier I ke atas butuh Cubes berbayar. Pakai modul gratisnya saja.
+  tags: [fundamental]
+- name: PortSwigger Web Security Academy
+  url: https://portswigger.net/web-security
+  free: Semua materi dan lab gratis.
+  note: Cukup pakai Burp Suite Community.
+  tags: [web]
+- name: Hacker101
+  url: https://www.hacker101.com/
+  free: Video materi dan CTF gratis.
+  note: Materi web security dari dasar, cocok dipakai bareng jalur Web & API.
+  tags: [web]
+- name: picoCTF
+  url: https://picoctf.org/
+  free: Semua challenge dan practice gym gratis.
+  note: Cocok untuk pemula di semua kategori, dari web dan crypto sampai forensik dan binary.
+  tags: [fundamental, forensik, binary]
+- name: OverTheWire
+  url: https://overthewire.org/wargames/
+  free: Semua wargame gratis.
+  note: Mulai dari Bandit, lalu Natas (web) dan Narnia (binary).
+  tags: [fundamental, web, binary]
+- name: pwn.college
+  url: https://pwn.college/
+  free: Semua modul dan lab gratis, berjalan di browser.
+  note: Materi binary exploitation dan sistem yang paling terstruktur.
+  tags: [binary, reverse engineering]
+- name: Root Me
+  url: https://www.root-me.org/
+  free: Banyak challenge gratis lintas kategori.
+  note: Ada kategori web server, web client, forensik, cracking, dan app-system.
+  tags: [web, forensik, reverse engineering]
+- name: VulnHub
+  url: https://www.vulnhub.com/
+  free: Mesin rentan yang bisa diunduh dan dijalankan offline.
+  note: Cocok untuk latihan tanpa koneksi internet.
+  tags: [fundamental, red team]
+- name: CyberDefenders
+  url: https://cyberdefenders.org/blueteam-ctf-challenges/
+  free: Sebagian lab investigasi gratis.
+  note: Filter lab yang gratis. Isinya kasus forensik, log, dan memory dump.
+  tags: [forensik]
+- name: Blue Team Labs Online
+  url: https://blueteamlabs.online/
+  free: Investigasi dan challenge gratis untuk akun free.
+  note: Fokus ke DFIR, analisis log, dan phishing analysis.
+  tags: [forensik]
+- name: crackmes.one
+  url: https://crackmes.one/
+  free: Semua crackme gratis.
+  note: Latihan reverse engineering dari yang paling mudah sampai sulit.
+  tags: [reverse engineering]
+- name: CTFtime
+  url: https://ctftime.org/
+  free: Kalender CTF online dari seluruh dunia, banyak yang gratis untuk diikuti.
+  note: Ikut CTF bareng tim komunitas adalah cara tercepat naik level.
+  tags: [semua]

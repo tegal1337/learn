@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="page-head">
+    <div class="path"><a href="{{ "" | relURL }}">~/learn</a>/<b>platform</b></div>
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Description }}</p>
+  </header>
+  <div class="content lp-prose" style="padding-bottom:24px">{{ .Content }}</div>
+  <div class="lp-plat">
+    {{- range hugo.Data.platforms }}
+    <div class="lp-plat-card">
+      <h3><a href="{{ .url }}" rel="noopener" target="_blank">{{ .name }} ↗</a></h3>
+      <span class="free">{{ .free }}</span>
+      <span class="note">{{ .note }}</span>
+      <span class="tags">{{ delimit .tags " · " }}</span>
+    </div>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

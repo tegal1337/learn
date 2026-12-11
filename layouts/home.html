@@ -6,16 +6,17 @@
   <header class="page-head lp-hero">
     <div class="path">~/<b>learn</b></div>
     <h1>learning path offensive security<span class="cursor"></span></h1>
-    <p>Peta belajar dari komunitas TegalSec. Empat jalur, {{ $nStage }} tahap, {{ $nRes }} resource dan lab, semuanya gratis. Dikurasi praktisi, disambungkan ke writeup di blog TegalSec, dan dilengkapi checkpoint supaya kamu tahu kapan boleh lanjut.</p>
+    <p>Peta belajar dari komunitas TegalSec. {{ len $tracks }} jalur, {{ $nStage }} tahap, {{ $nRes }} resource dan lab, semuanya gratis. Dikurasi praktisi, disambungkan ke writeup di blog TegalSec, dan dilengkapi checkpoint supaya kamu tahu kapan boleh lanjut.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="{{ "mulai/" | relURL }}">mulai dari sini →</a>
-      <a class="btn" href="{{ with site.GetPage "/jalur/fundamental" }}{{ .RelPermalink }}{{ end }}">langsung ke fundamental</a>
+      <a class="btn" href="{{ "platform/" | relURL }}">platform latihan gratis</a>
     </div>
   </header>
 
-  <div class="sh"><h2>pilih jalur</h2><span class="more faint">progres tersimpan di browser kamu</span></div>
-  <div class="lp-tracks">
-    {{- range $tracks }}
+  {{- range $g := slice (dict "k" "inti" "h" "jalur inti" "sub" "pondasi offensive security") (dict "k" "spesialisasi" "h" "spesialisasi" "sub" "yang jarang dibahas, ambil setelah jalur inti") }}
+  <div class="sh"><h2>{{ $g.h }}</h2><span class="more faint">{{ $g.sub }}</span></div>
+  <div class="lp-tracks{{ if eq $g.k "spesialisasi" }} lp-tracks-3{{ end }}">
+    {{- range where $tracks "group" $g.k }}
     {{- $t := . }}
     {{- with site.GetPage (printf "/jalur/%s" $t.slug) }}
     <a class="lp-track" href="{{ .RelPermalink }}" data-track="{{ $t.slug }}" data-total="{{ len $t.stages }}">
@@ -28,9 +29,10 @@
     {{- end }}
     {{- end }}
   </div>
+  {{- end }}
 
   <div class="lp-order callout">
-    <b>urutan yang disarankan:</b> mulai dari <em>Fundamental</em>, lalu <em>Web &amp; API</em>. Setelah itu pilih <em>Mobile</em> atau <em>Red Team</em> sesuai minat. Tidak harus selesai 100% sebelum pindah jalur, tapi checkpoint tiap tahap sebaiknya sudah bisa kamu jawab.
+    <b>urutan yang disarankan:</b> mulai dari <em>Fundamental</em>, lalu <em>Web &amp; API</em>. Setelah itu pilih <em>Mobile</em> atau <em>Red Team</em>, lalu ambil spesialisasi sesuai minat. <em>Binary Exploitation</em> paling enak setelah tahap assembly di <em>Reverse Engineering</em>. Tidak harus selesai 100% sebelum pindah jalur, tapi checkpoint tiap tahap sebaiknya sudah bisa kamu jawab.
   </div>
 
   <div class="sh"><h2>bacaan pembuka</h2><a class="more" href="{{ site.Params.blogSite }}/">blog ↗</a></div>

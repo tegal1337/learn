@@ -1,0 +1,118 @@
+slug: osint
+order: 9
+code: 08
+group: spesialisasi
+title: OSINT
+short: OSINT
+tagline: Mengumpulkan informasi dari sumber terbuka dengan metodologi, verifikasi, dan etika.
+intro: 'OSINT dipakai di recon pentest, red team, threat intelligence, sampai investigasi penipuan. Kemampuan utamanya bukan menghafal tools, tapi bertanya dengan tepat, memverifikasi temuan, dan mendokumentasikannya. Jalur ini juga menekankan batas etika: mencari informasi untuk pekerjaan yang sah berbeda dengan doxing atau menguntit orang.'
+stages:
+- id: osint-method
+  title: Metodologi, etika, dan OPSEC
+  goal: Punya alur investigasi yang rapi dan aman untuk dirimu sendiri.
+  topics:
+  - Siklus intelijen, dari kebutuhan, koleksi, analisis, sampai laporan
+  - Verifikasi silang dan menilai keandalan sumber
+  - OPSEC investigator, misalnya akun riset terpisah dan browser terisolasi
+  - Batas etika dan hukum, termasuk kenapa doxing tidak boleh dilakukan
+  resources:
+  - name: Bellingcat Online Investigation Toolkit
+    url: https://bellingcat.gitbook.io/toolkit
+    note: Daftar tools investigasi yang dikurasi dan dijelaskan.
+  - name: OSINT Framework
+    url: https://osintframework.com/
+    note: Peta sumber OSINT per kategori.
+  - name: OSINT Dojo
+    url: https://www.osintdojo.com/
+    note: Materi dan jalur belajar OSINT gratis.
+  practice:
+  - name: TryHackMe, room gratis kategori OSINT
+    url: https://tryhackme.com/free-rooms
+  blog:
+  - bang-bisa-hack-balik
+  - metode-pelacakan-osint
+  checkpoint:
+  - Punya lingkungan riset yang terpisah dari identitas pribadi
+  - Bisa menjelaskan beda OSINT yang sah dan doxing
+  - Selalu mencatat sumber dan waktu untuk setiap temuan
+- id: search
+  title: Search dan arsip web
+  goal: Menemukan informasi yang tersembunyi di mesin pencari dan arsip.
+  topics:
+  - Search operator Google dan Bing
+  - Arsip web (Wayback Machine, archive.today)
+  - Pencarian gambar terbalik dan metadata file
+  - Pencarian kode dan file sensitif di repositori publik
+  resources:
+  - name: Google Hacking Database
+    url: https://www.exploit-db.com/google-hacking-database
+    note: Kumpulan dork untuk menemukan file dan halaman sensitif.
+  - name: Wayback Machine
+    url: https://web.archive.org/
+    note: Melihat versi lama sebuah halaman, termasuk endpoint yang sudah dihapus.
+  - name: ExifTool
+    url: https://exiftool.org/
+    note: Membaca metadata dari foto dan dokumen.
+  practice:
+  - name: Trace Labs, OSINT search party (event)
+    url: https://www.tracelabs.org/
+  blog:
+  - menggunakan-google-search-operator-untuk-mencari-informasi-yang-spesifik
+  checkpoint:
+  - Bisa menemukan dokumen publik milik sebuah organisasi dengan dork
+  - Bisa menemukan endpoint lama dari arsip web
+  - Bisa mengekstrak metadata dari dokumen dan foto
+- id: infra
+  title: Infrastruktur dan domain
+  goal: Memetakan aset internet sebuah organisasi dari luar.
+  topics:
+  - DNS, WHOIS, dan riwayat DNS
+  - Certificate Transparency untuk menemukan subdomain
+  - Mesin pencari perangkat (Shodan, Censys) dengan akun gratis
+  - Mengenali lookalike domain dan infrastruktur phishing
+  resources:
+  - name: crt.sh
+    url: https://crt.sh/
+    note: Mencari sertifikat di Certificate Transparency log.
+  - name: Shodan (akun gratis)
+    url: https://www.shodan.io/
+    note: Pencarian dasar gratis setelah daftar akun.
+  - name: dnstwist
+    url: https://github.com/elceef/dnstwist
+    note: Mencari domain mirip yang sudah terdaftar.
+  practice:
+  - name: Pemetaan aset domain milikmu sendiri atau organisasi yang memberi izin
+    url: https://crt.sh/
+  blog:
+  - idn-homograph-attack
+  - shodan-mesin-pencari-para-hacker-yang-paling-mengerikan
+  - deep-dive-into-subdomain-takeover
+  checkpoint:
+  - Bisa membuat daftar subdomain sebuah domain tanpa scanning aktif
+  - Bisa menemukan domain lookalike dari sebuah brand
+- id: people-social
+  title: Akun dan jejak media sosial
+  goal: Menganalisis jejak digital untuk keperluan yang sah, seperti investigasi penipuan dan pretext red team yang diizinkan.
+  topics:
+  - Pencarian username lintas platform
+  - Analisis akun palsu dan jaringan akun penipu
+  - Geolokasi dan kronolokasi foto
+  - Menulis laporan investigasi yang bisa diverifikasi orang lain
+  resources:
+  - name: Sherlock
+    url: https://github.com/sherlock-project/sherlock
+    note: Mencari username di banyak platform.
+  - name: Bellingcat, guides and resources
+    url: https://www.bellingcat.com/category/resources/how-tos/
+    note: Panduan investigasi termasuk geolokasi dan verifikasi.
+  practice:
+  - name: Trace Labs Search Party
+    url: https://www.tracelabs.org/
+  blog:
+  - from-follow-to-phishing-real-time-social-engineering-via-fake-cs-accounts
+  - multi-stage-social-engineering-attack-pada-korban-penipuan
+  - writeup-redmask-ctf-chall-osint-a-way-to-move-on
+  checkpoint:
+  - Bisa memetakan jaringan akun penipu tanpa berinteraksi dengan mereka
+  - Bisa melakukan geolokasi foto dan menjelaskan buktinya
+  - Laporanmu bisa diverifikasi ulang oleh orang lain

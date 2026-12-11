@@ -1,153 +1,151 @@
 slug: red-team
 order: 4
-code: "03"
+code: '03'
+group: inti
 title: Red Team
+short: Red Team
 tagline: Active Directory, C2, OPSEC, dan social engineering. Menguji organisasi, bukan cuma aplikasi.
-intro: >-
-  Red team bukan pentest yang lebih keren. Tujuannya beda: menguji apakah organisasi bisa mendeteksi
-  dan merespons penyerang yang nyata, dengan objektif dan aturan main yang jelas.
-  Jalur ini paling cocok setelah Fundamental selesai dan kamu nyaman dengan Windows serta jaringan.
-  Semua latihan di sini dilakukan di lab sendiri. Menguji sistem orang lain tanpa izin tertulis bukan red team, tapi kejahatan.
+intro: 'Red team bukan pentest yang lebih keren. Tujuannya beda: menguji apakah organisasi bisa mendeteksi dan merespons penyerang yang nyata, dengan objektif dan aturan main yang jelas. Jalur ini paling cocok setelah Fundamental selesai dan kamu nyaman dengan Windows serta jaringan. Semua latihan di sini dilakukan di lab sendiri. Menguji sistem orang lain tanpa izin tertulis bukan red team, tapi kejahatan.'
 stages:
-  - id: rt-foundations
-    title: Konsep dan aturan main
-    goal: Paham apa itu red team, beda dengan pentest, dan bagaimana engagement diatur.
-    topics:
-      - Red team, pentest, purple team, dan adversary emulation
-      - Rules of engagement, scope, dan izin tertulis
-      - MITRE ATT&CK sebagai bahasa bersama antara offense dan defense
-      - Siklus serangan, dari recon sampai objektif
-    resources:
-      - name: MITRE ATT&CK
-        url: https://attack.mitre.org/
-        note: Matriks taktik dan teknik penyerang. Dipakai red dan blue team.
-      - name: Red Team Guide
-        url: https://redteam.guide/
-        note: Template dan panduan engagement, termasuk rules of engagement.
-      - name: Atomic Red Team
-        url: https://github.com/redcanaryco/atomic-red-team
-        note: Tes kecil per teknik ATT&CK, bagus untuk memahami jejak tiap teknik.
-    practice:
-      - name: MITRE ATT&CK Navigator
-        url: https://mitre-attack.github.io/attack-navigator/
-    blog:
-      - apa-itu-privilege-escalation-dan-bagaimana-contoh-serangannya
-    checkpoint:
-      - Bisa menjelaskan beda red team dan pentest ke klien
-      - Bisa memetakan satu skenario serangan ke teknik ATT&CK
-      - Paham isi minimum sebuah rules of engagement
-
-  - id: active-directory
-    title: Active Directory
-    goal: Paham cara kerja AD dan serangan yang paling sering berhasil di jaringan Windows perusahaan.
-    topics:
-      - Struktur AD, mulai dari domain, forest, OU, GPO, sampai trust
-      - Kerberos dan NTLM, termasuk alur autentikasinya
-      - Enumerasi dengan BloodHound dan LDAP
-      - Kerberoasting, AS-REP roasting, delegation abuse, ADCS
-      - Credential dumping dan lateral movement
-    resources:
-      - name: The Hacker Recipes, Active Directory
-        url: https://www.thehacker.recipes/ad/recon/
-        note: Catatan serangan AD yang terstruktur dan teknis.
-      - name: BloodHound docs
-        url: https://bloodhound.specterops.io/
-        note: Memetakan jalur serangan di AD.
-      - name: NetExec wiki
-        url: https://www.netexec.wiki/
-        note: Pisau serbaguna untuk enumerasi dan eksekusi di jaringan Windows.
-      - name: Impacket
-        url: https://github.com/fortra/impacket
-        note: Koleksi script protokol Windows (SMB, Kerberos, LDAP).
-    practice:
-      - name: GOAD (Game of Active Directory)
-        url: https://github.com/Orange-Cyberdefense/GOAD
-      - name: Vulnerable-AD
-        url: https://github.com/safebuffer/vulnerable-AD
-    blog: []
-    checkpoint:
-      - Lab AD sendiri sudah berjalan (GOAD atau buatan sendiri)
-      - Bisa membaca graph BloodHound dan memilih jalur ke Domain Admin
-      - Paham kenapa Kerberoasting berhasil dan cara mencegahnya
-
-  - id: c2-opsec
-    title: C2, payload, dan OPSEC
-    goal: Mengoperasikan C2 di lab dan paham jejak apa yang ditinggalkan setiap aksi.
-    topics:
-      - Konsep C2, mulai dari listener, implant, beacon, sampai redirector
-      - Infrastruktur serangan dan pemisahannya
-      - Dasar evasion (AMSI, ETW, EDR) dari sisi konsep
-      - OPSEC, artinya tahu log dan alert apa yang kamu picu
-    resources:
-      - name: Sliver
-        url: https://sliver.sh/
-        note: C2 open source yang aktif dikembangkan.
-      - name: C2 Matrix
-        url: https://howto.thec2matrix.com/
-        note: Perbandingan kemampuan berbagai C2.
-      - name: ired.team
-        url: https://www.ired.team/
-        note: Catatan teknik red team dan internal Windows.
-    practice:
-      - name: Sliver di lab GOAD
-        url: https://sliver.sh/docs
-    blog:
-      - membedah-artex
-      - investigasi-malware-dengan-yara-rules
-    checkpoint:
-      - Bisa menjalankan C2 di lab, mendapatkan beacon, lalu bergerak ke host lain
-      - Tahu event log apa yang muncul dari aksi yang kamu lakukan
-      - Infrastruktur lab dipisah antara C2, redirector, dan target
-
-  - id: social-engineering
-    title: Social engineering dan initial access
-    goal: Memahami manusia sebagai pintu masuk, dengan etika dan izin yang jelas.
-    topics:
-      - Pretexting, phishing, vishing, dan psikologi di baliknya
-      - OSINT untuk membangun pretext
-      - Simulasi phishing yang aman dan terukur
-      - Etika dan batasan engagement social engineering
-    resources:
-      - name: Pretexta
-        url: https://github.com/dalpan/Pretexta
-        note: Lab simulasi social engineering open source.
-      - name: Gophish
-        url: https://getgophish.com/
-        note: Framework simulasi phishing untuk engagement yang diizinkan.
-      - name: OSINT Framework
-        url: https://osintframework.com/
-        note: Peta sumber OSINT per kategori.
-    practice:
-      - name: Pretexta
-        url: https://github.com/dalpan/Pretexta
-    blog:
-      - pretexta-hacker-notes-tidak-sepenuhnya-teknis
-      - multi-stage-social-engineering-attack-pada-korban-penipuan
-      - qrljacking-a-new-social-engineering-attack-vector
-      - metode-pelacakan-osint
-    checkpoint:
-      - Bisa merancang skenario pretext lengkap dengan batas etisnya
-      - Bisa menjalankan simulasi phishing di lab dan mengukur hasilnya
-      - Paham kenapa social engineering butuh izin eksplisit di rules of engagement
-
-  - id: reporting-rt
-    title: Laporan dan kolaborasi dengan blue team
-    goal: Mengubah hasil serangan menjadi perbaikan deteksi dan proses, karena itu nilai utama red team.
-    topics:
-      - Laporan naratif berupa timeline serangan dan titik deteksi yang terlewat
-      - Purple teaming dan replay teknik bersama blue team
-      - Rekomendasi yang bisa ditindaklanjuti, bukan cuma "patch semua"
-    resources:
-      - name: MITRE ATT&CK, Getting Started
-        url: https://attack.mitre.org/resources/
-        note: Cara memakai ATT&CK untuk laporan dan pemetaan deteksi.
-      - name: Atomic Red Team
-        url: https://github.com/redcanaryco/atomic-red-team
-        note: Dipakai untuk purple team, yaitu menguji ulang deteksi per teknik.
-    practice:
-      - name: Replay teknik di lab dengan logging aktif (Sysmon)
-        url: https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
-    blog: []
-    checkpoint:
-      - Bisa menulis timeline serangan yang dipetakan ke ATT&CK
-      - Bisa merekomendasikan deteksi untuk tiap teknik yang berhasil
+- id: rt-foundations
+  title: Konsep dan aturan main
+  goal: Paham apa itu red team, beda dengan pentest, dan bagaimana engagement diatur.
+  topics:
+  - Red team, pentest, purple team, dan adversary emulation
+  - Rules of engagement, scope, dan izin tertulis
+  - MITRE ATT&CK sebagai bahasa bersama antara offense dan defense
+  - Siklus serangan, dari recon sampai objektif
+  resources:
+  - name: MITRE ATT&CK
+    url: https://attack.mitre.org/
+    note: Matriks taktik dan teknik penyerang. Dipakai red dan blue team.
+  - name: Red Team Guide
+    url: https://redteam.guide/
+    note: Template dan panduan engagement, termasuk rules of engagement.
+  - name: Atomic Red Team
+    url: https://github.com/redcanaryco/atomic-red-team
+    note: Tes kecil per teknik ATT&CK, bagus untuk memahami jejak tiap teknik.
+  practice:
+  - name: MITRE ATT&CK Navigator
+    url: https://mitre-attack.github.io/attack-navigator/
+  blog:
+  - apa-itu-privilege-escalation-dan-bagaimana-contoh-serangannya
+  checkpoint:
+  - Bisa menjelaskan beda red team dan pentest ke klien
+  - Bisa memetakan satu skenario serangan ke teknik ATT&CK
+  - Paham isi minimum sebuah rules of engagement
+- id: active-directory
+  title: Active Directory
+  goal: Paham cara kerja AD dan serangan yang paling sering berhasil di jaringan Windows perusahaan.
+  topics:
+  - Struktur AD, mulai dari domain, forest, OU, GPO, sampai trust
+  - Kerberos dan NTLM, termasuk alur autentikasinya
+  - Enumerasi dengan BloodHound dan LDAP
+  - Kerberoasting, AS-REP roasting, delegation abuse, ADCS
+  - Credential dumping dan lateral movement
+  resources:
+  - name: The Hacker Recipes, Active Directory
+    url: https://www.thehacker.recipes/ad/recon/
+    note: Catatan serangan AD yang terstruktur dan teknis.
+  - name: BloodHound docs
+    url: https://bloodhound.specterops.io/
+    note: Memetakan jalur serangan di AD.
+  - name: NetExec wiki
+    url: https://www.netexec.wiki/
+    note: Pisau serbaguna untuk enumerasi dan eksekusi di jaringan Windows.
+  - name: Impacket
+    url: https://github.com/fortra/impacket
+    note: Koleksi script protokol Windows (SMB, Kerberos, LDAP).
+  practice:
+  - name: GOAD (Game of Active Directory)
+    url: https://github.com/Orange-Cyberdefense/GOAD
+  - name: Vulnerable-AD
+    url: https://github.com/safebuffer/vulnerable-AD
+  - name: Hack The Box, mesin Windows aktif (akun gratis)
+    url: https://www.hackthebox.com/individuals/beginners
+  - name: TryHackMe, room gratis Active Directory
+    url: https://tryhackme.com/free-rooms
+  blog: []
+  checkpoint:
+  - Lab AD sendiri sudah berjalan (GOAD atau buatan sendiri)
+  - Bisa membaca graph BloodHound dan memilih jalur ke Domain Admin
+  - Paham kenapa Kerberoasting berhasil dan cara mencegahnya
+- id: c2-opsec
+  title: C2, payload, dan OPSEC
+  goal: Mengoperasikan C2 di lab dan paham jejak apa yang ditinggalkan setiap aksi.
+  topics:
+  - Konsep C2, mulai dari listener, implant, beacon, sampai redirector
+  - Infrastruktur serangan dan pemisahannya
+  - Dasar evasion (AMSI, ETW, EDR) dari sisi konsep
+  - OPSEC, artinya tahu log dan alert apa yang kamu picu
+  resources:
+  - name: Sliver
+    url: https://sliver.sh/
+    note: C2 open source yang aktif dikembangkan.
+  - name: C2 Matrix
+    url: https://howto.thec2matrix.com/
+    note: Perbandingan kemampuan berbagai C2.
+  - name: ired.team
+    url: https://www.ired.team/
+    note: Catatan teknik red team dan internal Windows.
+  practice:
+  - name: Sliver di lab GOAD
+    url: https://sliver.sh/docs
+  blog:
+  - membedah-artex
+  - investigasi-malware-dengan-yara-rules
+  checkpoint:
+  - Bisa menjalankan C2 di lab, mendapatkan beacon, lalu bergerak ke host lain
+  - Tahu event log apa yang muncul dari aksi yang kamu lakukan
+  - Infrastruktur lab dipisah antara C2, redirector, dan target
+- id: social-engineering
+  title: Social engineering dan initial access
+  goal: Memahami manusia sebagai pintu masuk, dengan etika dan izin yang jelas.
+  topics:
+  - Pretexting, phishing, vishing, dan psikologi di baliknya
+  - OSINT untuk membangun pretext
+  - Simulasi phishing yang aman dan terukur
+  - Etika dan batasan engagement social engineering
+  resources:
+  - name: Pretexta
+    url: https://github.com/dalpan/Pretexta
+    note: Lab simulasi social engineering open source.
+  - name: Gophish
+    url: https://getgophish.com/
+    note: Framework simulasi phishing untuk engagement yang diizinkan.
+  - name: OSINT Framework
+    url: https://osintframework.com/
+    note: Peta sumber OSINT per kategori.
+  practice:
+  - name: Pretexta
+    url: https://github.com/dalpan/Pretexta
+  blog:
+  - pretexta-hacker-notes-tidak-sepenuhnya-teknis
+  - multi-stage-social-engineering-attack-pada-korban-penipuan
+  - qrljacking-a-new-social-engineering-attack-vector
+  - metode-pelacakan-osint
+  checkpoint:
+  - Bisa merancang skenario pretext lengkap dengan batas etisnya
+  - Bisa menjalankan simulasi phishing di lab dan mengukur hasilnya
+  - Paham kenapa social engineering butuh izin eksplisit di rules of engagement
+- id: reporting-rt
+  title: Laporan dan kolaborasi dengan blue team
+  goal: Mengubah hasil serangan menjadi perbaikan deteksi dan proses, karena itu nilai utama red team.
+  topics:
+  - Laporan naratif berupa timeline serangan dan titik deteksi yang terlewat
+  - Purple teaming dan replay teknik bersama blue team
+  - Rekomendasi yang bisa ditindaklanjuti, bukan cuma "patch semua"
+  resources:
+  - name: MITRE ATT&CK, Getting Started
+    url: https://attack.mitre.org/resources/
+    note: Cara memakai ATT&CK untuk laporan dan pemetaan deteksi.
+  - name: Atomic Red Team
+    url: https://github.com/redcanaryco/atomic-red-team
+    note: Dipakai untuk purple team, yaitu menguji ulang deteksi per teknik.
+  practice:
+  - name: Replay teknik di lab dengan logging aktif (Sysmon)
+    url: https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+  blog: []
+  checkpoint:
+  - Bisa menulis timeline serangan yang dipetakan ke ATT&CK
+  - Bisa merekomendasikan deteksi untuk tiap teknik yang berhasil

@@ -1,0 +1,115 @@
+slug: cloud-security
+order: 8
+code: '07'
+group: spesialisasi
+title: Cloud Security
+short: Cloud
+tagline: IAM, misconfiguration, dan serangan di AWS, Azure, serta Kubernetes.
+intro: Banyak aplikasi sekarang berjalan di cloud, dan celah paling umum di sana bukan bug software, tapi konfigurasi yang salah. Jalur ini mengajarkan model keamanan cloud, cara menyerang IAM, storage, dan metadata service, sampai keamanan container dan Kubernetes. Semua latihan memakai lab gratis atau akun cloud milikmu sendiri. Matikan resource setelah selesai supaya tidak muncul tagihan.
+stages:
+- id: cloud-basics
+  title: Konsep dan IAM
+  goal: Paham shared responsibility dan cara kerja identitas serta izin di cloud.
+  topics:
+  - Shared responsibility model
+  - IAM, termasuk user, role, policy, dan trust relationship
+  - Metadata service dan kredensial sementara
+  - Storage publik (S3, Blob) dan risikonya
+  resources:
+  - name: AWS IAM User Guide
+    url: https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html
+    note: Dokumentasi resmi IAM. Pahami cara evaluasi policy.
+  - name: Hacking the Cloud
+    url: https://hackingthe.cloud/
+    note: Ensiklopedia teknik serangan cloud yang ditulis praktisi.
+  - name: HackTricks Cloud
+    url: https://cloud.hacktricks.wiki/
+    note: Catatan pentest per layanan AWS, Azure, dan GCP.
+  practice:
+  - name: flAWS
+    url: http://flaws.cloud/
+  blog:
+  - wu-spring-boot-actuator-heapdump
+  checkpoint:
+  - Menyelesaikan semua level flAWS
+  - Bisa membaca IAM policy dan menentukan aksi apa yang diizinkan
+  - Paham kenapa SSRF ke metadata service berbahaya
+- id: aws-attack
+  title: Menyerang AWS
+  goal: Enumerasi, privilege escalation, dan persistence di lingkungan AWS.
+  topics:
+  - Enumerasi dengan kredensial yang bocor
+  - IAM privilege escalation
+  - Lambda, EC2, dan layanan lain sebagai jalur serangan
+  - Jejak serangan di CloudTrail
+  resources:
+  - name: Pacu
+    url: https://github.com/RhinoSecurityLabs/pacu
+    note: Framework eksploitasi AWS open source.
+  - name: CloudGoat
+    url: https://github.com/RhinoSecurityLabs/cloudgoat
+    note: Skenario AWS rentan yang dibangun di akunmu sendiri.
+  - name: Stratus Red Team
+    url: https://stratus-red-team.cloud/
+    note: Simulasi teknik serangan cloud, berguna untuk melihat jejaknya.
+  practice:
+  - name: flAWS 2 (attacker dan defender)
+    url: http://flaws2.cloud/
+  blog:
+  - persistent-threats-from-persistent-secrets
+  checkpoint:
+  - Menyelesaikan beberapa skenario CloudGoat
+  - Bisa melakukan privilege escalation dari user dengan izin terbatas
+  - Tahu event CloudTrail apa yang muncul dari aksi yang kamu lakukan
+- id: azure
+  title: Azure dan Entra ID
+  goal: Paham serangan identitas di Microsoft cloud yang banyak dipakai perusahaan.
+  topics:
+  - Entra ID (Azure AD), mulai dari tenant, app registration, service principal, sampai role
+  - Enumerasi tenant dan user
+  - Token abuse dan consent phishing
+  - Hubungan AD on-premise dengan Entra ID (hybrid)
+  resources:
+  - name: HackTricks Cloud, Azure
+    url: https://cloud.hacktricks.wiki/en/pentesting-cloud/azure-security/index.html
+    note: Teknik serangan Azure dan Entra ID.
+  - name: ROADtools
+    url: https://github.com/dirkjanm/ROADtools
+    note: Enumerasi dan eksplorasi Entra ID.
+  - name: AzureGoat
+    url: https://github.com/ine-labs/AzureGoat
+    note: Lingkungan Azure rentan untuk latihan.
+  practice:
+  - name: AzureGoat
+    url: https://github.com/ine-labs/AzureGoat
+  blog: []
+  checkpoint:
+  - Paham beda user, service principal, dan managed identity
+  - Bisa mengenumerasi tenant dengan akses user biasa
+- id: k8s
+  title: Container dan Kubernetes
+  goal: Menyerang dan mengamankan container serta cluster Kubernetes.
+  topics:
+  - Container escape (privileged container, mount, capability)
+  - RBAC Kubernetes dan service account token
+  - Secret, network policy, dan API server yang terbuka
+  - Supply chain image container
+  resources:
+  - name: Kubernetes Goat
+    url: https://madhuakula.com/kubernetes-goat/
+    note: Cluster rentan dengan banyak skenario serangan.
+  - name: HackTricks Cloud, Kubernetes
+    url: https://cloud.hacktricks.wiki/en/pentesting-cloud/kubernetes-security/index.html
+    note: Teknik enumerasi dan eskalasi di Kubernetes.
+  - name: Kubernetes docs, RBAC
+    url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+    note: Pahami RBAC dari dokumentasi resmi.
+  practice:
+  - name: Kubernetes Goat
+    url: https://madhuakula.com/kubernetes-goat/
+  blog:
+  - subdomain-takeover-at-scale-ancaman-sistemik-pada-ekosistem-saas
+  checkpoint:
+  - Bisa keluar dari privileged container ke node
+  - Bisa menyalahgunakan service account token dengan izin berlebih
+  - Menyelesaikan sebagian besar skenario Kubernetes Goat

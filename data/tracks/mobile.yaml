@@ -1,158 +1,156 @@
 slug: mobile-android
 order: 3
-code: "02"
+code: '02'
+group: inti
 title: Mobile / Android
+short: Mobile
 tagline: Reverse engineering APK, Frida, bypass proteksi, dan API yang sering terlupakan di balik aplikasi.
-intro: >-
-  Aplikasi mobile adalah klien yang bisa kamu bongkar sepenuhnya. Kodenya ada di tanganmu,
-  dan API-nya sering lebih longgar daripada versi web. Jalur ini dimulai dari cara kerja Android,
-  lalu static dan dynamic analysis, sampai bypass proteksi. Selesaikan jalur Web & API minimal sampai tahap API dulu,
-  karena di ujungnya kamu tetap akan menyerang backend.
+intro: Aplikasi mobile adalah klien yang bisa kamu bongkar sepenuhnya. Kodenya ada di tanganmu, dan API-nya sering lebih longgar daripada versi web. Jalur ini dimulai dari cara kerja Android, lalu static dan dynamic analysis, sampai bypass proteksi. Selesaikan jalur Web & API minimal sampai tahap API dulu, karena di ujungnya kamu tetap akan menyerang backend.
 stages:
-  - id: android-basics
-    title: Cara kerja Android
-    goal: Paham komponen aplikasi Android dan model keamanannya sebelum membongkarnya.
-    topics:
-      - Struktur APK, AndroidManifest, permission
-      - Activity, Service, Broadcast Receiver, Content Provider, Intent
-      - Sandbox aplikasi, UID, dan penyimpanan data
-      - Setup lab, mulai dari emulator, rooted device, adb, sampai proxy ke Burp
-    resources:
-      - name: Android Developers, Application fundamentals
-        url: https://developer.android.com/guide/components/fundamentals
-        note: Dokumentasi resmi komponen aplikasi.
-      - name: Android Security Overview
-        url: https://source.android.com/docs/security/overview
-        note: Model keamanan platform dari sisi sistem.
-      - name: OWASP MASTG, Android Platform Overview
-        url: https://mas.owasp.org/MASTG/0x05a-Platform-Overview/
-        note: Ringkasan platform dari sudut pandang penguji.
-    practice:
-      - name: Android Studio Emulator
-        url: https://developer.android.com/studio/run/emulator
-    blog:
-      - android-deep-link-exploitation
-      - security-and-exploitation-of-broadcast-receivers-in-android
-    checkpoint:
-      - Emulator rooted dengan traffic HTTPS sudah masuk ke Burp
-      - Bisa menjelaskan komponen yang exported dan risikonya
-      - Paham alur Intent antar aplikasi
-
-  - id: static
-    title: Static analysis
-    goal: Membaca isi APK tanpa menjalankannya, mencari secret, endpoint, dan logika sensitif.
-    topics:
-      - Decompile dengan jadx dan apktool
-      - Membaca Smali dasar
-      - Mencari hardcoded secret, API key, dan endpoint tersembunyi
-      - Analisis komponen exported dan deep link dari manifest
-    resources:
-      - name: jadx
-        url: https://github.com/skylot/jadx
-        note: Decompiler DEX ke Java yang paling sering dipakai.
-      - name: Apktool
-        url: https://apktool.org/
-        note: Decode dan rebuild APK, termasuk resource dan Smali.
-      - name: MobSF
-        url: https://github.com/MobSF/Mobile-Security-Framework-MobSF
-        note: Analisis otomatis untuk triase awal, tetap verifikasi manual.
-      - name: Android App Reverse Engineering 101
-        url: https://www.ragingrock.com/AndroidAppRE/
-        note: Workshop gratis RE Android dari dasar, lengkap dengan latihan.
-    practice:
-      - name: DIVA Android
-        url: https://github.com/payatu/diva-android
-    blog:
-      - hacking-risks-in-android-content-providers
-      - insecure-data-storage-vulnerabilities-android
-    checkpoint:
-      - Bisa menemukan semua endpoint API dari sebuah APK
-      - Bisa memodifikasi Smali, rebuild, dan sign ulang APK
-      - Bisa membaca alur login dari kode hasil decompile
-
-  - id: dynamic
-    title: Dynamic analysis dan Frida
-    goal: Mengamati dan mengubah perilaku aplikasi saat berjalan.
-    topics:
-      - Instrumentasi dengan Frida, mulai dari hook method, mengubah return value, sampai trace
-      - objection untuk eksplorasi cepat
-      - Memeriksa penyimpanan lokal (SharedPreferences, SQLite, file)
-      - WebView dan JavaScript interface
-    resources:
-      - name: Frida docs
-        url: https://frida.re/docs/home/
-        note: Mulai dari JavaScript API dan contoh Android.
-      - name: objection
-        url: https://github.com/sensepost/objection
-        note: Toolkit runtime berbasis Frida.
-      - name: Frida CodeShare
-        url: https://codeshare.frida.re/
-        note: Kumpulan script Frida dari komunitas. Baca dulu sebelum menjalankan.
-    practice:
-      - name: InsecureBankv2
-        url: https://github.com/dineshshetty/Android-InsecureBankv2
-      - name: InjuredAndroid
-        url: https://github.com/B3nac/InjuredAndroid
-    blog:
-      - dumping-android-application-memory
-      - exposing-android-webview-security-risks
-      - mobile-hacking-lab-food-store-local-sql-injection
-    checkpoint:
-      - Bisa menulis hook Frida sendiri, bukan cuma menyalin
-      - Bisa membaca data sensitif dari penyimpanan lokal aplikasi
-      - Menyelesaikan InsecureBankv2
-
-  - id: bypass
-    title: Bypass proteksi
-    goal: Menembus SSL pinning, root detection, dan obfuscation yang menghalangi pengujian.
-    topics:
-      - SSL pinning bypass (OkHttp, network security config, pinning custom)
-      - Root dan emulator detection bypass
-      - Anti-tampering dan integrity check
-      - Obfuscation (ProGuard/R8, string encryption) dan cara membacanya
-    resources:
-      - name: OWASP MASTG, Tampering and Reverse Engineering
-        url: https://mas.owasp.org/MASTG/0x04c-Tampering-and-Reverse-Engineering/
-        note: Teknik tampering dan RE dari panduan resmi.
-      - name: OWASP MAS Crackmes
-        url: https://mas.owasp.org/crackmes/
-        note: UnCrackable apps untuk latihan bypass dan RE.
-      - name: HTTP Toolkit, Android SSL pinning
-        url: https://httptoolkit.com/blog/frida-certificate-pinning/
-        note: Penjelasan cara kerja pinning dan bypass dengan Frida.
-    practice:
-      - name: OWASP UnCrackable Level 1 sampai 3
-        url: https://mas.owasp.org/crackmes/Android/
-    blog:
-      - keamanan-qris-mpm-cpm
-    checkpoint:
-      - Bisa bypass SSL pinning pada aplikasi yang tidak memakai library standar
-      - Menyelesaikan UnCrackable Level 1 dan 2
-      - Paham kenapa client-side protection tidak bisa jadi satu-satunya pertahanan
-
-  - id: mobile-methodology
-    title: Metodologi dan backend
-    goal: Menguji aplikasi mobile secara menyeluruh sesuai standar, termasuk API di belakangnya.
-    topics:
-      - OWASP MASVS sebagai acuan kontrol
-      - Pengujian authentication, session, dan biometrik di sisi aplikasi
-      - API di balik aplikasi (lihat jalur Web & API)
-      - Menulis laporan pentest mobile
-    resources:
-      - name: OWASP MASVS
-        url: https://mas.owasp.org/MASVS/
-        note: Standar kontrol keamanan aplikasi mobile.
-      - name: OWASP MASTG
-        url: https://mas.owasp.org/MASTG/
-        note: Panduan pengujian lengkap yang memetakan ke MASVS.
-      - name: OWASP MASWE
-        url: https://mas.owasp.org/MASWE/
-        note: Daftar kelemahan mobile yang umum.
-    practice:
-      - name: MASTG Apps
-        url: https://mas.owasp.org/MASTG/apps/
-    blog:
-      - cross-platform-api-reuse-in-mobile-apps-hidden-attack-surface-in-shared-backends
-    checkpoint:
-      - Bisa menguji satu aplikasi dari awal sampai laporan memakai checklist MASVS
-      - Paham kontrol mana yang memang bisa dan tidak bisa dicek dari sisi klien
+- id: android-basics
+  title: Cara kerja Android
+  goal: Paham komponen aplikasi Android dan model keamanannya sebelum membongkarnya.
+  topics:
+  - Struktur APK, AndroidManifest, permission
+  - Activity, Service, Broadcast Receiver, Content Provider, Intent
+  - Sandbox aplikasi, UID, dan penyimpanan data
+  - Setup lab, mulai dari emulator, rooted device, adb, sampai proxy ke Burp
+  resources:
+  - name: Android Developers, Application fundamentals
+    url: https://developer.android.com/guide/components/fundamentals
+    note: Dokumentasi resmi komponen aplikasi.
+  - name: Android Security Overview
+    url: https://source.android.com/docs/security/overview
+    note: Model keamanan platform dari sisi sistem.
+  - name: OWASP MASTG, Android Platform Overview
+    url: https://mas.owasp.org/MASTG/0x05a-Platform-Overview/
+    note: Ringkasan platform dari sudut pandang penguji.
+  practice:
+  - name: Android Studio Emulator
+    url: https://developer.android.com/studio/run/emulator
+  blog:
+  - android-deep-link-exploitation
+  - security-and-exploitation-of-broadcast-receivers-in-android
+  checkpoint:
+  - Emulator rooted dengan traffic HTTPS sudah masuk ke Burp
+  - Bisa menjelaskan komponen yang exported dan risikonya
+  - Paham alur Intent antar aplikasi
+- id: static
+  title: Static analysis
+  goal: Membaca isi APK tanpa menjalankannya, mencari secret, endpoint, dan logika sensitif.
+  topics:
+  - Decompile dengan jadx dan apktool
+  - Membaca Smali dasar
+  - Mencari hardcoded secret, API key, dan endpoint tersembunyi
+  - Analisis komponen exported dan deep link dari manifest
+  resources:
+  - name: jadx
+    url: https://github.com/skylot/jadx
+    note: Decompiler DEX ke Java yang paling sering dipakai.
+  - name: Apktool
+    url: https://apktool.org/
+    note: Decode dan rebuild APK, termasuk resource dan Smali.
+  - name: MobSF
+    url: https://github.com/MobSF/Mobile-Security-Framework-MobSF
+    note: Analisis otomatis untuk triase awal, tetap verifikasi manual.
+  - name: Android App Reverse Engineering 101
+    url: https://www.ragingrock.com/AndroidAppRE/
+    note: Workshop gratis RE Android dari dasar, lengkap dengan latihan.
+  practice:
+  - name: DIVA Android
+    url: https://github.com/payatu/diva-android
+  - name: Mobile Hacking Lab, Android Application Security (kursus gratis)
+    url: https://academy.mobilehackinglab.com/course/free-android-application-security-course
+  blog:
+  - hacking-risks-in-android-content-providers
+  - insecure-data-storage-vulnerabilities-android
+  checkpoint:
+  - Bisa menemukan semua endpoint API dari sebuah APK
+  - Bisa memodifikasi Smali, rebuild, dan sign ulang APK
+  - Bisa membaca alur login dari kode hasil decompile
+- id: dynamic
+  title: Dynamic analysis dan Frida
+  goal: Mengamati dan mengubah perilaku aplikasi saat berjalan.
+  topics:
+  - Instrumentasi dengan Frida, mulai dari hook method, mengubah return value, sampai trace
+  - objection untuk eksplorasi cepat
+  - Memeriksa penyimpanan lokal (SharedPreferences, SQLite, file)
+  - WebView dan JavaScript interface
+  resources:
+  - name: Frida docs
+    url: https://frida.re/docs/home/
+    note: Mulai dari JavaScript API dan contoh Android.
+  - name: objection
+    url: https://github.com/sensepost/objection
+    note: Toolkit runtime berbasis Frida.
+  - name: Frida CodeShare
+    url: https://codeshare.frida.re/
+    note: Kumpulan script Frida dari komunitas. Baca dulu sebelum menjalankan.
+  practice:
+  - name: InsecureBankv2
+    url: https://github.com/dineshshetty/Android-InsecureBankv2
+  - name: InjuredAndroid
+    url: https://github.com/B3nac/InjuredAndroid
+  - name: Hack The Box, challenge aktif kategori Mobile (akun gratis)
+    url: https://www.hackthebox.com/individuals/beginners
+  blog:
+  - dumping-android-application-memory
+  - exposing-android-webview-security-risks
+  - mobile-hacking-lab-food-store-local-sql-injection
+  checkpoint:
+  - Bisa menulis hook Frida sendiri, bukan cuma menyalin
+  - Bisa membaca data sensitif dari penyimpanan lokal aplikasi
+  - Menyelesaikan InsecureBankv2
+- id: bypass
+  title: Bypass proteksi
+  goal: Menembus SSL pinning, root detection, dan obfuscation yang menghalangi pengujian.
+  topics:
+  - SSL pinning bypass (OkHttp, network security config, pinning custom)
+  - Root dan emulator detection bypass
+  - Anti-tampering dan integrity check
+  - Obfuscation (ProGuard/R8, string encryption) dan cara membacanya
+  resources:
+  - name: OWASP MASTG, Tampering and Reverse Engineering
+    url: https://mas.owasp.org/MASTG/0x04c-Tampering-and-Reverse-Engineering/
+    note: Teknik tampering dan RE dari panduan resmi.
+  - name: OWASP MAS Crackmes
+    url: https://mas.owasp.org/crackmes/
+    note: UnCrackable apps untuk latihan bypass dan RE.
+  - name: HTTP Toolkit, Android SSL pinning
+    url: https://httptoolkit.com/blog/frida-certificate-pinning/
+    note: Penjelasan cara kerja pinning dan bypass dengan Frida.
+  practice:
+  - name: OWASP UnCrackable Level 1 sampai 3
+    url: https://mas.owasp.org/crackmes/Android/
+  blog:
+  - keamanan-qris-mpm-cpm
+  checkpoint:
+  - Bisa bypass SSL pinning pada aplikasi yang tidak memakai library standar
+  - Menyelesaikan UnCrackable Level 1 dan 2
+  - Paham kenapa client-side protection tidak bisa jadi satu-satunya pertahanan
+- id: mobile-methodology
+  title: Metodologi dan backend
+  goal: Menguji aplikasi mobile secara menyeluruh sesuai standar, termasuk API di belakangnya.
+  topics:
+  - OWASP MASVS sebagai acuan kontrol
+  - Pengujian authentication, session, dan biometrik di sisi aplikasi
+  - API di balik aplikasi (lihat jalur Web & API)
+  - Menulis laporan pentest mobile
+  resources:
+  - name: OWASP MASVS
+    url: https://mas.owasp.org/MASVS/
+    note: Standar kontrol keamanan aplikasi mobile.
+  - name: OWASP MASTG
+    url: https://mas.owasp.org/MASTG/
+    note: Panduan pengujian lengkap yang memetakan ke MASVS.
+  - name: OWASP MASWE
+    url: https://mas.owasp.org/MASWE/
+    note: Daftar kelemahan mobile yang umum.
+  practice:
+  - name: MASTG Apps
+    url: https://mas.owasp.org/MASTG/apps/
+  blog:
+  - cross-platform-api-reuse-in-mobile-apps-hidden-attack-surface-in-shared-backends
+  checkpoint:
+  - Bisa menguji satu aplikasi dari awal sampai laporan memakai checklist MASVS
+  - Paham kontrol mana yang memang bisa dan tidak bisa dicek dari sisi klien

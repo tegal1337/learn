@@ -1,0 +1,103 @@
+slug: binary-exploitation
+order: 7
+code: '06'
+group: spesialisasi
+title: Binary Exploitation
+short: Binary
+tagline: Memory corruption dari stack overflow sampai heap. Kategori "pwn" di CTF.
+intro: Binary exploitation mengajarkan cara kerja program sampai level memory, dan kenapa satu kesalahan kecil di C bisa berubah menjadi eksekusi kode. Jalur ini paling cocok setelah tahap assembly di jalur Reverse Engineering. Hampir semua latihan memakai Linux, jadi pastikan kamu nyaman di terminal dan GDB.
+stages:
+- id: memory-c
+  title: C, memory, dan cara program dimuat
+  goal: Paham layout memory proses dan sumber bug memory corruption di C.
+  topics:
+  - Stack, heap, segment, dan virtual memory
+  - Pointer, buffer, dan fungsi tidak aman (gets, strcpy, sprintf)
+  - Format ELF, PLT/GOT, dan dynamic linking
+  - pwntools untuk scripting exploit
+  resources:
+  - name: pwn.college
+    url: https://pwn.college/
+    note: Kurikulum gratis yang paling terstruktur, berjalan di browser.
+  - name: pwntools docs
+    url: https://docs.pwntools.com/
+    note: Library Python standar untuk menulis exploit.
+  - name: Nightmare
+    url: https://guyinatuxedo.github.io/
+    note: Kursus binary exploitation gratis berbasis challenge CTF.
+  practice:
+  - name: OverTheWire Narnia
+    url: https://overthewire.org/wargames/narnia/
+  blog: []
+  checkpoint:
+  - Bisa menggambar layout stack frame saat sebuah fungsi dipanggil
+  - Paham kenapa gets() berbahaya
+  - Bisa menulis script pwntools untuk berinteraksi dengan binary lokal dan remote
+- id: stack
+  title: Stack overflow dan shellcode
+  goal: Mengeksploitasi stack buffer overflow klasik dan memahami mitigasinya.
+  topics:
+  - Overwrite return address
+  - Shellcode dan NOP sled
+  - Format string vulnerability
+  - Mitigasi seperti stack canary, NX, ASLR, dan PIE
+  resources:
+  - name: Exploit Education, Phoenix
+    url: https://exploit.education/phoenix/
+    note: VM latihan gratis untuk stack, format string, dan heap.
+  - name: LiveOverflow, binary exploitation (YouTube)
+    url: https://www.youtube.com/playlist?list=PLhixgUqwRTjxglIswKp9mpkfPNfHkzyeN
+    note: Seri video gratis yang membahas Protostar langkah demi langkah.
+  practice:
+  - name: picoCTF practice, kategori Binary Exploitation
+    url: https://picoctf.org/
+  blog: []
+  checkpoint:
+  - Bisa mengeksploitasi stack overflow tanpa mitigasi
+  - Bisa membocorkan nilai dari stack dengan format string
+  - Paham mitigasi mana yang menghentikan teknik yang mana
+- id: rop
+  title: ROP dan bypass mitigasi
+  goal: Mengeksekusi kode saat NX dan ASLR aktif dengan return-oriented programming.
+  topics:
+  - Return-oriented programming dan mencari gadget
+  - ret2libc dan ret2plt
+  - Leak alamat untuk bypass ASLR dan PIE
+  - Bypass stack canary
+  resources:
+  - name: ROP Emporium
+    url: https://ropemporium.com/
+    note: Challenge ROP gratis yang disusun bertahap.
+  - name: ROPgadget
+    url: https://github.com/JonathanSalwan/ROPgadget
+    note: Mencari gadget ROP di binary.
+  practice:
+  - name: ROP Emporium, semua challenge x86_64
+    url: https://ropemporium.com/
+  blog: []
+  checkpoint:
+  - Menyelesaikan challenge ROP Emporium sampai ret2csu
+  - Bisa membocorkan alamat libc lalu memanggil system("/bin/sh")
+- id: heap
+  title: Heap exploitation
+  goal: Paham cara kerja allocator glibc dan teknik eksploitasi heap modern.
+  topics:
+  - Struktur chunk dan bin di glibc malloc (tcache, fastbin, unsorted bin)
+  - Use-after-free, double free, dan heap overflow
+  - Teknik klasik seperti tcache poisoning dan fastbin dup
+  - Mitigasi heap di glibc versi baru
+  resources:
+  - name: how2heap
+    url: https://github.com/shellphish/how2heap
+    note: Contoh teknik heap exploitation per versi glibc.
+  - name: Nightmare, bagian heap
+    url: https://guyinatuxedo.github.io/
+    note: Challenge heap dari CTF yang dibahas satu per satu.
+  practice:
+  - name: pwn.college, modul dynamic allocator
+    url: https://pwn.college/
+  blog: []
+  checkpoint:
+  - Bisa menjelaskan alur malloc dan free di tcache
+  - Bisa mengeksploitasi use-after-free sederhana
+  - Menyelesaikan minimal satu challenge heap dari CTF

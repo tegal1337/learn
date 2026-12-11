@@ -1,0 +1,128 @@
+slug: reverse-engineering
+order: 6
+code: '05'
+group: spesialisasi
+title: Reverse Engineering & Malware Analysis
+short: Reversing
+tagline: Membaca program tanpa source code. Assembly, decompiler, debugger, sampai membedah malware.
+intro: 'Reverse engineering adalah kemampuan yang dipakai di banyak bidang: membedah malware, mencari bug di software closed-source, membongkar proteksi aplikasi, sampai menganalisis firmware. Jalur ini dimulai dari assembly, lalu analisis statis dan dinamis, dan berakhir di analisis malware dengan aman. Kemampuan scripting di jalur Fundamental akan sangat membantu.'
+stages:
+- id: asm
+  title: Assembly dan cara program berjalan
+  goal: Bisa membaca assembly x86/x64 dan paham hubungannya dengan kode C.
+  topics:
+  - Register, stack, calling convention, dan instruksi dasar x86/x64
+  - Hubungan kode C dan assembly hasil compiler
+  - Format executable PE (Windows) dan ELF (Linux)
+  - Dasar ARM untuk mobile dan IoT
+  resources:
+  - name: OpenSecurityTraining2
+    url: https://ost2.fyi/
+    note: Kursus gratis berkualitas tinggi, mulai dari Architecture 1001 x86-64 Assembly.
+  - name: Reverse Engineering for Beginners (buku gratis)
+    url: https://beginners.re/
+    note: Buku RE lengkap yang membandingkan kode C dengan assembly dari banyak compiler.
+  - name: Compiler Explorer
+    url: https://godbolt.org/
+    note: Tulis kode C, lihat assembly-nya langsung. Cara tercepat belajar pola compiler.
+  - name: Azeria Labs, ARM Assembly Basics
+    url: https://azeria-labs.com/writing-arm-assembly-part-1/
+    note: Seri tutorial ARM assembly gratis.
+  practice:
+  - name: pwn.college, modul assembly
+    url: https://pwn.college/
+  blog:
+  - objdump-tutorial-reverse-engineering
+  checkpoint:
+  - Bisa membaca fungsi sederhana di assembly dan menulis ulang versi C-nya
+  - Paham calling convention dan isi stack frame
+  - Bisa menjelaskan struktur dasar file PE dan ELF
+- id: static-re
+  title: Analisis statis
+  goal: Memahami logika program dari disassembly dan decompiler tanpa menjalankannya.
+  topics:
+  - Disassembler dan decompiler, yaitu IDA Free, Binary Ninja Free, dan Cutter
+  - Mencari string, import, dan fungsi penting
+  - Mengenali pola umum seperti loop, switch, struct, dan enkripsi sederhana
+  - Memberi nama dan tipe untuk merapikan hasil decompile
+  resources:
+  - name: IDA Free
+    url: https://hex-rays.com/ida-free
+    note: Versi gratis IDA untuk penggunaan non-komersial, cukup untuk belajar.
+  - name: Binary Ninja Free
+    url: https://binary.ninja/free/
+    note: Versi gratis Binary Ninja, ringan dan nyaman untuk pemula.
+  - name: Cutter (Rizin)
+    url: https://cutter.re/
+    note: GUI RE open source yang ringan, ada decompiler bawaan.
+  practice:
+  - name: crackmes.one
+    url: https://crackmes.one/
+  - name: Root Me, kategori Cracking
+    url: https://www.root-me.org/en/Challenges/Cracking/
+  blog: []
+  checkpoint:
+  - Bisa menemukan logika validasi serial dari sebuah crackme
+  - Bisa merapikan hasil decompile sampai mudah dibaca
+  - Menyelesaikan beberapa crackme level 1 dan 2 di crackmes.one
+- id: dynamic-re
+  title: Analisis dinamis dan debugging
+  goal: Mengamati program saat berjalan untuk memahami perilaku yang sulit dibaca secara statis.
+  topics:
+  - Debugger, yaitu x64dbg untuk Windows dan GDB untuk Linux
+  - Breakpoint, stepping, dan memodifikasi register serta memory
+  - Anti-debugging dan cara mengatasinya
+  - Instrumentasi dengan Frida di desktop
+  resources:
+  - name: x64dbg
+    url: https://x64dbg.com/
+    note: Debugger open source untuk Windows.
+  - name: GEF untuk GDB
+    url: https://hugsy.github.io/gef/
+    note: Ekstensi GDB yang membuat debugging jauh lebih nyaman.
+  - name: Frida docs
+    url: https://frida.re/docs/home/
+    note: Instrumentasi dinamis, juga bisa dipakai di Windows dan Linux.
+  practice:
+  - name: Flare-On (arsip challenge)
+    url: https://flare-on.com/
+  blog: []
+  checkpoint:
+  - Bisa melewati pengecekan anti-debug sederhana
+  - Bisa mengambil kunci yang didekripsi saat runtime dengan debugger
+  - Pernah mencoba minimal satu challenge Flare-On
+- id: malware
+  title: Analisis malware
+  goal: Membedah malware dengan aman, menemukan cara kerjanya, dan menulis indikator deteksi.
+  topics:
+  - Lab analisis yang terisolasi (FLARE-VM, REMnux, jaringan host-only)
+  - Triase awal, yaitu hash, string, import, dan packer
+  - Analisis perilaku, termasuk proses, file, registry, dan jaringan
+  - Menulis aturan YARA dan indikator kompromi
+  resources:
+  - name: FLARE-VM
+    url: https://github.com/mandiant/flare-vm
+    note: Script untuk menyiapkan VM Windows khusus analisis malware.
+  - name: REMnux
+    url: https://remnux.org/
+    note: Distro Linux khusus analisis malware.
+  - name: RE101 workshop
+    url: https://malwareunicorn.org/workshops/re101.html
+    note: Workshop gratis analisis malware dari dasar.
+  - name: YARA docs
+    url: https://yara.readthedocs.io/
+    note: Menulis aturan deteksi berbasis pola.
+  - name: MalwareBazaar
+    url: https://bazaar.abuse.ch/
+    note: Sampel malware untuk latihan. Hanya buka di lab yang terisolasi.
+  practice:
+  - name: Malware-Traffic-Analysis.net
+    url: https://www.malware-traffic-analysis.net/training-exercises.html
+  blog:
+  - investigasi-malware-dengan-yara-rules
+  - membongkar-modus-serangan-malware-yang-mengaku-sebagai-kurir-ekspedisi
+  - apa-itu-rootkit-beserta-contohnya-tegal1337
+  checkpoint:
+  - Lab analisis malware sudah siap dan terisolasi dari jaringan utama
+  - Bisa menjelaskan perilaku satu sampel malware dari awal sampai akhir
+  - Bisa menulis aturan YARA yang mendeteksi sampel tersebut tanpa false positive berlebihan

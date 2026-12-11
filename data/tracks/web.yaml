@@ -1,172 +1,173 @@
 slug: web-api
 order: 2
-code: "01"
+code: '01'
+group: inti
 title: Web & API Pentest
+short: Web & API
 tagline: Dari kelas kerentanan dan metodologi sampai API, chaining, dan laporan bug bounty.
-intro: >-
-  Jalur ini membawamu dari mengenal kelas kerentanan web, ke metodologi pengujian yang rapi,
-  lalu ke API, sampai menulis laporan yang diterima triager. Kuncinya bukan menghafal payload,
-  tapi paham kenapa sebuah bug terjadi. Payload bisa dicari, intuisi harus dilatih.
+intro: Jalur ini membawamu dari mengenal kelas kerentanan web, ke metodologi pengujian yang rapi, lalu ke API, sampai menulis laporan yang diterima triager. Kuncinya bukan menghafal payload, tapi paham kenapa sebuah bug terjadi. Payload bisa dicari, intuisi harus dilatih.
 stages:
-  - id: vuln-classes
-    title: Kelas kerentanan web
-    goal: Paham akar masalah tiap kelas bug, bukan cuma payload-nya.
-    topics:
-      - Injection (SQLi, command injection, SSTI)
-      - XSS (reflected, stored, DOM) dan CSRF
-      - Broken access control dan IDOR
-      - SSRF, path traversal, file upload, deserialization
-      - Authentication dan session flaws
-    resources:
-      - name: PortSwigger Web Security Academy
-        url: https://portswigger.net/web-security
-        note: Materi dan lab gratis terbaik untuk web security. Kerjakan level Apprentice dulu di tiap topik.
-      - name: OWASP Top 10
-        url: https://owasp.org/Top10/2025/
-        note: Peta kategori risiko web. Baca untuk konteks, bukan untuk dihafal.
-      - name: PayloadsAllTheThings
-        url: https://github.com/swisskyrepo/PayloadsAllTheThings
-        note: Referensi payload per kelas bug. Pakai setelah paham konsepnya.
-    practice:
-      - name: OWASP Juice Shop
-        url: https://owasp.org/www-project-juice-shop/
-      - name: DVWA
-        url: https://github.com/digininja/DVWA
-    blog:
-      - memahami-arah-baru-owasp-top-10-2025
-      - mengenal-xss-cross-site-scripting-tegal1337
-      - sql-injection-form-login-bypass
-      - owasp-top-10-series-a02-cryptographic-failures
-    checkpoint:
-      - Menyelesaikan semua lab Apprentice di Web Security Academy
-      - Bisa menjelaskan beda IDOR dan privilege escalation dengan contoh
-      - Bisa mengeksploitasi SQLi secara manual tanpa sqlmap
-
-  - id: methodology
-    title: Metodologi dan recon
-    goal: Punya alur pengujian yang konsisten, supaya tidak ada fitur yang terlewat.
-    topics:
-      - Recon, mulai dari subdomain, endpoint, parameter, sampai JS file
-      - Mapping fitur dan peran user sebelum menyerang
-      - Testing checklist per fitur (auth, upload, payment, dan lain-lain)
-      - Memakai Burp Suite secara efektif (Repeater, Intruder, Logger)
-    resources:
-      - name: OWASP Web Security Testing Guide
-        url: https://owasp.org/www-project-web-security-testing-guide/
-        note: Standar metodologi pengujian web. Jadikan checklist.
-      - name: HackTricks, Pentesting Web
-        url: https://hacktricks.wiki/en/pentesting-web/web-vulnerabilities-methodology.html
-        note: Catatan praktis per teknik, cocok untuk dibuka saat pengujian.
-      - name: ProjectDiscovery docs
-        url: https://docs.projectdiscovery.io/
-        note: subfinder, httpx, nuclei, dan katana untuk otomasi recon.
-    practice:
-      - name: PortSwigger labs level Practitioner
-        url: https://portswigger.net/web-security/all-labs
-    blog:
-      - deep-dive-into-subdomain-takeover
-      - reducing-the-manual-process-of-looking-for-xss-with-dursgo-dalfox-nuclei
-      - hunting-as-a-craft-membangun-rasa-ingin-tahu-seorang-pentester
-      - menggunakan-google-search-operator-untuk-mencari-informasi-yang-spesifik
-    checkpoint:
-      - Punya checklist pengujian sendiri yang selalu dipakai
-      - Bisa membuat pipeline recon sederhana dari domain sampai daftar endpoint hidup
-      - Tahu kapan otomasi berguna dan kapan harus manual
-
-  - id: api
-    title: API security
-    goal: Menguji REST dan GraphQL API, area yang sering lebih rawan daripada tampilan web-nya.
-    topics:
-      - BOLA/IDOR dan broken function level authorization
-      - Mass assignment dan excessive data exposure
-      - JWT attack (alg none, weak secret, kid injection)
-      - GraphQL introspection, batching, dan authorization
-      - Rate limit dan business logic
-    resources:
-      - name: OWASP API Security Top 10
-        url: https://owasp.org/API-Security/editions/2023/en/0x11-t10/
-        note: Kategori risiko khusus API, beda dengan Top 10 web.
-      - name: PortSwigger, API testing
-        url: https://portswigger.net/web-security/api-testing
-        note: Materi dan lab API serta GraphQL dari Web Security Academy.
-      - name: apisec University
-        url: https://au.apisec.ai/
-        note: Kursus dan lab khusus API security, banyak yang gratis setelah daftar.
-    practice:
-      - name: OWASP crAPI
-        url: https://github.com/OWASP/crAPI
-      - name: vAPI
-        url: https://github.com/roottusk/vapi
-    blog:
-      - bug-bounty-get-max-impact-idor-leads-to-account-takeover
-      - perjalanan-menemukan-celah-jenis-idor-pada-mozilla-monitor
-      - cross-platform-api-reuse-in-mobile-apps-hidden-attack-surface-in-shared-backends
-      - semarang-jakarta-hanya-10-ribu-parameter-tampering-vulnerability
-    checkpoint:
-      - Menyelesaikan semua challenge crAPI
-      - Bisa memalsukan JWT dengan secret lemah
-      - Bisa memetakan skema GraphQL dan mencari query yang tidak diproteksi
-
-  - id: advanced
-    title: Chaining dan teknik lanjutan
-    goal: Menggabungkan bug kecil menjadi dampak besar. Di sini pentester biasa dan yang dicari mulai terlihat bedanya.
-    topics:
-      - Bug chaining, misalnya SSRF ke cloud metadata atau XSS ke account takeover
-      - Misconfiguration (actuator, debug endpoint, secret di JS)
-      - Request smuggling, cache poisoning, race condition
-      - WAF bypass dan encoding
-    resources:
-      - name: PortSwigger Research
-        url: https://portswigger.net/research
-        note: Riset teknik baru langsung dari sumbernya.
-      - name: HackerOne Hacktivity
-        url: https://hackerone.com/hacktivity/overview
-        note: Laporan publik. Pelajari cara orang lain menemukan dan menaikkan dampak bug.
-      - name: HackTricks
-        url: https://hacktricks.wiki/
-        note: Teknik per teknologi (Spring, Laravel, Node, dan lain-lain).
-    practice:
-      - name: PortSwigger labs level Expert
-        url: https://portswigger.net/web-security/all-labs
-    blog:
-      - wu-spring-boot-actuator-heapdump
-      - escalation-ssrf-to-rce
-      - reflected-xss-bypass-waf-page-notfound
-      - glitch-in-the-ui-exploiting-hidden-frontend-elements-for-unauthorized-access
-      - persistent-threats-from-persistent-secrets
-      - bug-bounty-unrestricted-file-upload
-    checkpoint:
-      - Pernah merangkai minimal dua bug menjadi satu dampak yang lebih tinggi
-      - Bisa mengenali endpoint debug dan misconfig dari framework populer
-      - Menyelesaikan beberapa lab Expert
-
-  - id: reporting
-    title: Laporan dan bug bounty
-    goal: Menulis laporan yang jelas, bisa direproduksi, dan dampaknya masuk akal. Bug yang bagus tapi laporannya buruk tetap kalah.
-    topics:
-      - Struktur laporan dari ringkasan, langkah reproduksi, dampak, sampai rekomendasi
-      - Menilai severity secara jujur (CVSS dan konteks bisnis)
-      - Etika, scope, dan aturan program
-      - Menghindari laporan "AI slop" dan duplikat
-    resources:
-      - name: Bugcrowd Vulnerability Rating Taxonomy
-        url: https://bugcrowd.com/vulnerability-rating-taxonomy
-        note: Acuan severity yang dipakai banyak program.
-      - name: FIRST CVSS v4.0 Specification
-        url: https://www.first.org/cvss/v4.0/specification-document
-        note: Pahami tiap metrik, jangan asal pakai kalkulator.
-      - name: HackerOne Docs, Quality Reports
-        url: https://docs.hackerone.com/en/articles/8475116-quality-reports
-        note: Apa yang dicari triager dari sebuah laporan.
-    practice:
-      - name: Program VDP publik di HackerOne
-        url: https://hackerone.com/directory/programs
-    blog:
-      - beyond-the-cvss-score-memahami-risiko-nyata-di-dunia-bug-bounty
-      - bug-bounty-dan-ai-slop
-      - the-ethics-of-frustration-ketika-responsible-disclosure-berhadapan-dengan-birokrasi
-      - from-curiosity-to-credibility-the-researchers-journey-in-a-noisy-world
-    checkpoint:
-      - Punya template laporan sendiri
-      - Satu laporan valid diterima di program publik atau VDP
-      - Bisa menjelaskan dampak bug ke orang non-teknis
+- id: vuln-classes
+  title: Kelas kerentanan web
+  goal: Paham akar masalah tiap kelas bug, bukan cuma payload-nya.
+  topics:
+  - Injection (SQLi, command injection, SSTI)
+  - XSS (reflected, stored, DOM) dan CSRF
+  - Broken access control dan IDOR
+  - SSRF, path traversal, file upload, deserialization
+  - Authentication dan session flaws
+  resources:
+  - name: PortSwigger Web Security Academy
+    url: https://portswigger.net/web-security
+    note: Materi dan lab gratis terbaik untuk web security. Kerjakan level Apprentice dulu di tiap topik.
+  - name: OWASP Top 10
+    url: https://owasp.org/Top10/2025/
+    note: Peta kategori risiko web. Baca untuk konteks, bukan untuk dihafal.
+  - name: PayloadsAllTheThings
+    url: https://github.com/swisskyrepo/PayloadsAllTheThings
+    note: Referensi payload per kelas bug. Pakai setelah paham konsepnya.
+  practice:
+  - name: OWASP Juice Shop
+    url: https://owasp.org/www-project-juice-shop/
+  - name: DVWA
+    url: https://github.com/digininja/DVWA
+  - name: Hacker101 CTF
+    url: https://ctf.hacker101.com/
+  - name: Root Me, kategori Web Server
+    url: https://www.root-me.org/en/Challenges/Web-Server/
+  blog:
+  - memahami-arah-baru-owasp-top-10-2025
+  - mengenal-xss-cross-site-scripting-tegal1337
+  - sql-injection-form-login-bypass
+  - owasp-top-10-series-a02-cryptographic-failures
+  checkpoint:
+  - Menyelesaikan semua lab Apprentice di Web Security Academy
+  - Bisa menjelaskan beda IDOR dan privilege escalation dengan contoh
+  - Bisa mengeksploitasi SQLi secara manual tanpa sqlmap
+- id: methodology
+  title: Metodologi dan recon
+  goal: Punya alur pengujian yang konsisten, supaya tidak ada fitur yang terlewat.
+  topics:
+  - Recon, mulai dari subdomain, endpoint, parameter, sampai JS file
+  - Mapping fitur dan peran user sebelum menyerang
+  - Testing checklist per fitur (auth, upload, payment, dan lain-lain)
+  - Memakai Burp Suite secara efektif (Repeater, Intruder, Logger)
+  resources:
+  - name: OWASP Web Security Testing Guide
+    url: https://owasp.org/www-project-web-security-testing-guide/
+    note: Standar metodologi pengujian web. Jadikan checklist.
+  - name: HackTricks, Pentesting Web
+    url: https://hacktricks.wiki/en/pentesting-web/web-vulnerabilities-methodology.html
+    note: Catatan praktis per teknik, cocok untuk dibuka saat pengujian.
+  - name: ProjectDiscovery docs
+    url: https://docs.projectdiscovery.io/
+    note: subfinder, httpx, nuclei, dan katana untuk otomasi recon.
+  practice:
+  - name: PortSwigger labs level Practitioner
+    url: https://portswigger.net/web-security/all-labs
+  - name: Hack The Box, mesin aktif kategori web (akun gratis)
+    url: https://www.hackthebox.com/individuals/beginners
+  blog:
+  - deep-dive-into-subdomain-takeover
+  - reducing-the-manual-process-of-looking-for-xss-with-dursgo-dalfox-nuclei
+  - hunting-as-a-craft-membangun-rasa-ingin-tahu-seorang-pentester
+  - menggunakan-google-search-operator-untuk-mencari-informasi-yang-spesifik
+  checkpoint:
+  - Punya checklist pengujian sendiri yang selalu dipakai
+  - Bisa membuat pipeline recon sederhana dari domain sampai daftar endpoint hidup
+  - Tahu kapan otomasi berguna dan kapan harus manual
+- id: api
+  title: API security
+  goal: Menguji REST dan GraphQL API, area yang sering lebih rawan daripada tampilan web-nya.
+  topics:
+  - BOLA/IDOR dan broken function level authorization
+  - Mass assignment dan excessive data exposure
+  - JWT attack (alg none, weak secret, kid injection)
+  - GraphQL introspection, batching, dan authorization
+  - Rate limit dan business logic
+  resources:
+  - name: OWASP API Security Top 10
+    url: https://owasp.org/API-Security/editions/2023/en/0x11-t10/
+    note: Kategori risiko khusus API, beda dengan Top 10 web.
+  - name: PortSwigger, API testing
+    url: https://portswigger.net/web-security/api-testing
+    note: Materi dan lab API serta GraphQL dari Web Security Academy.
+  - name: apisec University
+    url: https://au.apisec.ai/
+    note: Kursus dan lab khusus API security, banyak yang gratis setelah daftar.
+  practice:
+  - name: OWASP crAPI
+    url: https://github.com/OWASP/crAPI
+  - name: vAPI
+    url: https://github.com/roottusk/vapi
+  blog:
+  - bug-bounty-get-max-impact-idor-leads-to-account-takeover
+  - perjalanan-menemukan-celah-jenis-idor-pada-mozilla-monitor
+  - cross-platform-api-reuse-in-mobile-apps-hidden-attack-surface-in-shared-backends
+  - semarang-jakarta-hanya-10-ribu-parameter-tampering-vulnerability
+  checkpoint:
+  - Menyelesaikan semua challenge crAPI
+  - Bisa memalsukan JWT dengan secret lemah
+  - Bisa memetakan skema GraphQL dan mencari query yang tidak diproteksi
+- id: advanced
+  title: Chaining dan teknik lanjutan
+  goal: Menggabungkan bug kecil menjadi dampak besar. Di sini pentester biasa dan yang dicari mulai terlihat bedanya.
+  topics:
+  - Bug chaining, misalnya SSRF ke cloud metadata atau XSS ke account takeover
+  - Misconfiguration (actuator, debug endpoint, secret di JS)
+  - Request smuggling, cache poisoning, race condition
+  - WAF bypass dan encoding
+  resources:
+  - name: PortSwigger Research
+    url: https://portswigger.net/research
+    note: Riset teknik baru langsung dari sumbernya.
+  - name: HackerOne Hacktivity
+    url: https://hackerone.com/hacktivity/overview
+    note: Laporan publik. Pelajari cara orang lain menemukan dan menaikkan dampak bug.
+  - name: HackTricks
+    url: https://hacktricks.wiki/
+    note: Teknik per teknologi (Spring, Laravel, Node, dan lain-lain).
+  practice:
+  - name: PortSwigger labs level Expert
+    url: https://portswigger.net/web-security/all-labs
+  blog:
+  - wu-spring-boot-actuator-heapdump
+  - escalation-ssrf-to-rce
+  - reflected-xss-bypass-waf-page-notfound
+  - glitch-in-the-ui-exploiting-hidden-frontend-elements-for-unauthorized-access
+  - persistent-threats-from-persistent-secrets
+  - bug-bounty-unrestricted-file-upload
+  checkpoint:
+  - Pernah merangkai minimal dua bug menjadi satu dampak yang lebih tinggi
+  - Bisa mengenali endpoint debug dan misconfig dari framework populer
+  - Menyelesaikan beberapa lab Expert
+- id: reporting
+  title: Laporan dan bug bounty
+  goal: Menulis laporan yang jelas, bisa direproduksi, dan dampaknya masuk akal. Bug yang bagus tapi laporannya buruk tetap kalah.
+  topics:
+  - Struktur laporan dari ringkasan, langkah reproduksi, dampak, sampai rekomendasi
+  - Menilai severity secara jujur (CVSS dan konteks bisnis)
+  - Etika, scope, dan aturan program
+  - Menghindari laporan "AI slop" dan duplikat
+  resources:
+  - name: Bugcrowd Vulnerability Rating Taxonomy
+    url: https://bugcrowd.com/vulnerability-rating-taxonomy
+    note: Acuan severity yang dipakai banyak program.
+  - name: FIRST CVSS v4.0 Specification
+    url: https://www.first.org/cvss/v4.0/specification-document
+    note: Pahami tiap metrik, jangan asal pakai kalkulator.
+  - name: HackerOne Docs, Quality Reports
+    url: https://docs.hackerone.com/en/articles/8475116-quality-reports
+    note: Apa yang dicari triager dari sebuah laporan.
+  practice:
+  - name: Program VDP publik di HackerOne
+    url: https://hackerone.com/directory/programs
+  blog:
+  - beyond-the-cvss-score-memahami-risiko-nyata-di-dunia-bug-bounty
+  - bug-bounty-dan-ai-slop
+  - the-ethics-of-frustration-ketika-responsible-disclosure-berhadapan-dengan-birokrasi
+  - from-curiosity-to-credibility-the-researchers-journey-in-a-noisy-world
+  checkpoint:
+  - Punya template laporan sendiri
+  - Satu laporan valid diterima di program publik atau VDP
+  - Bisa menjelaskan dampak bug ke orang non-teknis
