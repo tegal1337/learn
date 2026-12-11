@@ -40,7 +40,7 @@
 
   /* reveal saat scroll */
   if (!reduce && 'IntersectionObserver' in window) {
-    var els = document.querySelectorAll('.lp-track, .lp-stage, .rm-row, .ct-card, .lp-node2, .lp-map-spec a, .lp-r');
+    var els = document.querySelectorAll('.lp-track, .lp-stage, .rm-row, .ct-card, .lp-r');
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { var t = e.target; t.classList.add('in'); io.unobserve(t); setTimeout(function () { t.style.transitionDelay = ''; }, 900); } });
     }, { rootMargin: '0px 0px -8% 0px' });

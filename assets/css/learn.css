@@ -305,8 +305,8 @@
    ====================================================== */
 :root { --c: var(--accent); }
 .pix { display: block; width: 100%; height: 100%; overflow: visible; }
-.pix .pf rect { fill: var(--accent); }
-.pix .ps rect { fill: var(--accent); opacity: .22; }
+.pix .pf rect { fill: var(--c, var(--accent)); }
+.pix .ps rect { fill: var(--c, var(--accent)); opacity: .22; }
 .pix .pf { transition: transform .18s ease; }
 .lp-pix { display: inline-block; flex: none; width: 46px; height: 46px; }
 .lp-bigpix { display: block; flex: none; width: 96px; height: 96px; }
@@ -359,3 +359,9 @@
   .lp-tl-n { display: none; }
   .lp-bigpix { width: 72px; height: 72px; }
 }
+
+/* peta jalur: ikon pixel di dalam tile */
+.lp-node2 .ic { width: 44px; height: 44px; }
+.lp-node2 .ic .pix { width: 30px; height: 30px; }
+.lp-map-spec .ic { width: 44px; height: 44px; }
+.lp-map-spec .ic .pix { width: 30px; height: 30px; }

@@ -37,7 +37,7 @@
       <div class="lp-map-spec">
         {{- range where $tracks "group" "spesialisasi" }}
         {{- $t := . }}{{ with site.GetPage (printf "/jalur/%s" $t.slug) }}
-        <a href="{{ .RelPermalink }}" style="--c:{{ index hugo.Data.mapcolors $t.slug }}" title="{{ $t.title }}"><span class="ic">{{ partial "licon.html" $t.icon }}</span><span>{{ $t.short }}</span></a>
+        <a href="{{ .RelPermalink }}" style="--c:{{ index hugo.Data.mapcolors $t.slug }}" title="{{ $t.title }}"><span class="ic">{{ partial "pix.html" $t.icon }}</span><span>{{ $t.short }}</span></a>
         {{- end }}{{ end }}
       </div>
     </nav>
