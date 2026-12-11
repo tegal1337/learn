@@ -1,0 +1,61 @@
+- id: entry
+  title: Entry level
+  desc: Pembuktian dasar untuk yang baru mulai.
+  tracks:
+  - fundamental
+- id: pentest
+  title: Pentest umum (network & Active Directory)
+  desc: 'Pentest end-to-end: enumerasi jaringan, eksploitasi host, privilege escalation, dan Active Directory. Web hanya sebagian kecil.'
+  tracks:
+  - red-team
+- id: web
+  title: Web & API
+  desc: Khusus pengujian aplikasi web dan API.
+  tracks:
+  - web-api
+- id: mobile
+  title: Mobile
+  desc: Pengujian aplikasi Android dan iOS.
+  tracks:
+  - mobile-android
+- id: redteam
+  title: Red team & Active Directory lanjut
+  desc: Operasi red team, C2, dan serangan AD tingkat lanjut.
+  tracks:
+  - red-team
+- id: cloud
+  title: Cloud & container
+  desc: AWS, Azure, dan Kubernetes.
+  tracks:
+  - cloud-security
+- id: blue
+  title: Blue team & DFIR
+  desc: Investigasi, forensik, dan respons insiden.
+  tracks:
+  - digital-forensics
+- id: malware
+  title: Reverse engineering & malware
+  desc: Analisis dan reverse engineering malware.
+  tracks:
+  - reverse-engineering
+- id: exploitdev
+  title: Exploit development
+  desc: Menulis exploit dan bypass mitigasi memori.
+  tracks:
+  - binary-exploitation
+  - reverse-engineering
+- id: osint
+  title: OSINT
+  desc: Investigasi sumber terbuka.
+  tracks:
+  - osint
+- id: wireless
+  title: Wireless
+  desc: Serangan jaringan nirkabel.
+  tracks:
+  - hardware-iot
+- id: ai
+  title: AI security
+  desc: Red teaming sistem AI dan LLM.
+  tracks:
+  - ai-security

@@ -134,5 +134,4 @@ stages:
   - Bisa menangkap sinyal remote milik sendiri dan menganalisis modulasinya
   - Bisa membaca dan menulis characteristic BLE di perangkat milik sendiri
 level: menengah
-color: '#d4b106'
 icon: chip

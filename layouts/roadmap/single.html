@@ -3,11 +3,11 @@
 {{- $nTopic := 0 }}{{ range $t.stages }}{{ $nTopic = add $nTopic (len .topics) }}{{ end -}}
 {{- $track := site.GetPage (printf "/jalur/%s" $t.slug) -}}
 {{- $payload := dict "slug" $t.slug "blog" site.Params.blogSite "titles" hugo.Data.blog "stages" $t.stages -}}
-<div class="wrap rm-page" style="--c:{{ $t.color }}">
+<div class="wrap rm-page">
   <header class="rm-head">
     <div class="path"><a href="{{ "" | relURL }}">~/learn</a>/<a href="{{ "roadmap/" | relURL }}">roadmap</a>/<b>{{ $t.slug }}</b></div>
     <div class="rm-title">
-      <span class="lp-bigicon">{{ partial "licon.html" $t.icon }}</span>
+      <span class="lp-bigpix">{{ partial "pix.html" $t.icon }}</span>
       <div>
         <h1>{{ $t.title }}</h1>
         <p>Klik node untuk melihat resource. Klik kanan, atau tombol status di panel, untuk menandai progres.</p>

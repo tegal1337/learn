@@ -134,5 +134,4 @@ stages:
   - Bisa mengekstrak file dan indikator dari PCAP
   - Bisa menulis laporan insiden yang bisa dipahami manajemen
 level: menengah
-color: '#e5a84b'
 icon: search

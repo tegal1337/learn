@@ -1,5 +1,4 @@
 {{ define "main" }}
-{{- $tracks := sort hugo.Data.tracks "order" -}}
 <div class="wrap">
   <header class="page-head">
     <div class="path"><a href="{{ "" | relURL }}">~/learn</a>/<b>sertifikasi</b></div>
@@ -10,17 +9,15 @@
     <b>semua sertifikasi di halaman ini berbayar.</b> Ini bukan syarat untuk menyelesaikan learning path. Semua materi di tiap jalur tetap gratis. Sertifikasi berguna untuk membuktikan kemampuan ke perekrut atau klien, tapi writeup, laporan, dan tools buatanmu sendiri sama pentingnya. Cek harga dan syarat terbaru langsung di situs penerbitnya.
   </div>
   <nav class="ct-jump">
-    {{- range $tracks }}{{ $t := . }}{{ if where hugo.Data.certs "tracks" "intersect" (slice $t.slug) }}<a href="#{{ $t.slug }}" style="--c:{{ $t.color }}"><span class="ic">{{ partial "licon.html" $t.icon }}</span>{{ $t.short }}</a>{{ end }}{{ end }}
+    {{- range hugo.Data.certcats }}<a href="#{{ .id }}">{{ .title }}</a>{{ end }}
   </nav>
-  {{- range $tracks }}
-  {{- $t := . }}
-  {{- $cs := where hugo.Data.certs "tracks" "intersect" (slice $t.slug) }}
-  {{- with $cs }}
-  <section class="ct-group" id="{{ $t.slug }}" style="--c:{{ $t.color }}">
-    <div class="sh"><h2>{{ $t.title }}</h2><a class="more" href="{{ "jalur/" | relURL }}{{ $t.slug }}/">lihat jalur →</a></div>
-    <div class="ct-grid">{{ range . }}{{ partial "certcard.html" . }}{{ end }}</div>
-  </section>
-  {{- end }}
+  {{- range hugo.Data.certcats }}
+  {{- $c := . }}
+  <div class="ct-group" id="{{ $c.id }}">
+    <div class="sh"><h2>{{ $c.title }}</h2></div>
+    <p class="ct-desc">{{ $c.desc }}{{ with $c.tracks }} Jalur terkait: {{ range $i, $s := . }}{{ if $i }}, {{ end }}{{ with site.GetPage (printf "/jalur/%s" $s) }}<a href="{{ .RelPermalink }}">{{ .Params.short }}</a>{{ end }}{{ end }}.{{ end }}</p>
+    <div class="ct-grid">{{ range where hugo.Data.certs "category" $c.id }}{{ partial "certcard.html" . }}{{ end }}</div>
+  </div>
   {{- end }}
   <div style="height:48px"></div>
 </div>

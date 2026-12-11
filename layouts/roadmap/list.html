@@ -11,8 +11,8 @@
   <div class="rm-grid{{ if eq $g.k "inti" }} rm-grid-2{{ end }}">
     {{- range where $tracks "group" $g.k }}
     {{- $t := . }}{{ $n := 0 }}{{ range $t.stages }}{{ $n = add $n (len .topics) }}{{ end }}
-    <a class="rm-card" href="{{ "roadmap/" | relURL }}{{ $t.slug }}/" style="--c:{{ $t.color }}" data-rm-card="{{ $t.slug }}" data-rm-total="{{ $n }}">
-      <span class="ic">{{ partial "licon.html" $t.icon }}</span>
+    <a class="rm-card" href="{{ "roadmap/" | relURL }}{{ $t.slug }}/" data-rm-card="{{ $t.slug }}" data-rm-total="{{ $n }}">
+      <span class="lp-pix">{{ partial "pix.html" $t.icon }}</span>
       <span class="body"><b>{{ $t.title }}</b><small>{{ len $t.stages }} tahap · {{ $n }} topik</small></span>
       <span class="lp-prog"><span class="bar"><i style="width:0"></i></span><span class="txt">0%</span></span>
     </a>

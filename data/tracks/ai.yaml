@@ -145,5 +145,4 @@ stages:
   - Laporanmu mencantumkan tingkat keberhasilan serangan, bukan satu screenshot keberuntungan
   - Bisa membedakan temuan keamanan nyata dan sekadar output model yang aneh
 level: menengah
-color: '#b07cf0'
 icon: spark

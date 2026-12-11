@@ -3,9 +3,9 @@
 {{- $blog := site.Params.blogSite -}}
 {{- $r := 0 }}{{ $l := 0 }}{{ $b := 0 }}{{ range $t.stages }}{{ $r = add $r (len .resources) }}{{ $l = add $l (len .practice) }}{{ $b = add $b (len .blog) }}{{ end -}}
 {{- $label := dict "docs" "dokumentasi" "video" "video" "tool" "tools" "book" "buku" "course" "materi" "lab" "lab" "ref" "riset" -}}
-<div class="wrap lp-page" style="--c:{{ $t.color }}">
+<div class="wrap lp-page">
   <header class="lp-head2">
-    <span class="lp-bigicon">{{ partial "licon.html" $t.icon }}</span>
+    <span class="lp-bigpix">{{ partial "pix.html" $t.icon }}</span>
     <div>
       <div class="path"><a href="{{ "" | relURL }}">~/learn</a>/<b>{{ $t.slug }}</b></div>
       <h1><span class="lp-code">{{ $t.code }}</span> {{ $t.title }}</h1>
@@ -80,11 +80,15 @@
   </ol>
   </div>
 
-  {{- with where hugo.Data.certs "tracks" "intersect" (slice $t.slug) }}
+  {{- $cats := slice }}{{ range hugo.Data.certcats }}{{ if in .tracks $t.slug }}{{ $cats = $cats | append . }}{{ end }}{{ end }}
+  {{- with $cats }}
   <div class="lp-certs">
     <div class="sh"><h2>sertifikasi terkait</h2><a class="more" href="{{ "sertifikasi/" | relURL }}">semua sertifikasi →</a></div>
     <p class="faint" style="font-size:.8rem;margin:-6px 0 14px">Berbayar dan opsional. Materi jalur ini tetap bisa diselesaikan tanpa sertifikasi.</p>
-    <div class="ct-grid">{{ range . }}{{ partial "certcard.html" . }}{{ end }}</div>
+    {{- range . }}
+    <h3 class="ct-sub">{{ .title }}</h3>
+    <div class="ct-grid">{{ range where hugo.Data.certs "category" .id }}{{ partial "certcard.html" . }}{{ end }}</div>
+    {{- end }}
   </div>
   {{- end }}
 

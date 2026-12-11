@@ -299,3 +299,70 @@
 .ct-exam.ct-praktik { color: var(--strong); }
 .ct-note { color: var(--dim); font-size: .78rem; line-height: 1.55; }
 .lp-certs { margin: 10px 0 30px; }
+
+/* ======================================================
+   identitas TegalSec: satu warna aksen, pixel art, terminal
+   ====================================================== */
+:root { --c: var(--accent); }
+.pix { display: block; width: 100%; height: 100%; overflow: visible; }
+.pix .pf rect { fill: var(--accent); }
+.pix .ps rect { fill: var(--accent); opacity: .22; }
+.pix .pf { transition: transform .18s ease; }
+.lp-pix { display: inline-block; flex: none; width: 46px; height: 46px; }
+.lp-bigpix { display: block; flex: none; width: 96px; height: 96px; }
+.lp-track:hover .pix .pf, .lp-node2:hover .pix .pf, .lp-map-spec a:hover .pix .pf, .rm-card:hover .pix .pf { transform: translate(-3px, -3px); }
+
+/* hero */
+.lp-hero2 { padding: 52px 0 44px; }
+.lp-hero-txt .banner { max-width: 380px; margin-bottom: 14px; }
+.lp-tag { font-size: .9rem; color: var(--dim); margin-bottom: 14px; }
+.lp-tag .acc { font-weight: 700; }
+.lp-term { box-shadow: 0 24px 60px -36px rgba(0,0,0,.7); }
+.lp-term .term-body { font-size: .84rem; line-height: 1.75; min-height: 380px; }
+.lp-term .prompt { color: var(--text); }
+.lp-tl { display: flex; align-items: baseline; gap: 8px; color: var(--dim); }
+.lp-tl:hover { color: var(--strong); text-decoration: none; }
+.lp-tl:hover .lp-tl-name { color: var(--accent); }
+.lp-tl-code { color: var(--faint); }
+.lp-tl-name { color: var(--text); }
+.lp-tl-dots { flex: 1; border-bottom: 1px dotted var(--line-2); transform: translateY(-4px); }
+.lp-tl-n { color: var(--faint); font-size: .78rem; }
+.tw-hide { visibility: hidden; }
+
+/* kartu & node memakai pixel art */
+.lp-track-top { gap: 12px; }
+.lp-track-top .lp-pix { width: 52px; height: 52px; }
+.lp-node2 .lp-pix { width: 30px; height: 30px; }
+.lp-map { margin-bottom: 44px; }
+.lp-map-spec a { padding: 12px 4px 10px; }
+.lp-map-spec .pix { width: 34px; height: 34px; }
+.lp-head2 { gap: 26px; }
+.lp-head2 .path b, .rm-head .path b { color: var(--accent); }
+.rm-card { grid-template-columns: auto minmax(0, 1fr); }
+.rm-card .lp-pix { width: 44px; height: 44px; }
+
+/* netralkan sisa warna per jalur */
+.lp-track::before { background: var(--accent); opacity: .7; }
+.lp-level { color: var(--accent); border-color: var(--line-2); background: transparent; }
+.lp-node2 { border-color: var(--line-2); }
+.lp-node2:hover { border-color: var(--accent); box-shadow: none; }
+.lp-track:hover { box-shadow: none; }
+
+/* sertifikasi */
+.ct-desc { color: var(--dim); font-size: .84rem; margin: -6px 0 14px; max-width: 860px; }
+.ct-sub { font-size: .78rem; font-weight: 400; color: var(--faint); text-transform: uppercase; letter-spacing: .08em; margin: 18px 0 10px; }
+.ct-jump a { padding: 5px 12px; }
+
+/* reveal */
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease, border-color .2s, box-shadow .2s; }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; }
+  .pix .pf { transition: none; }
+}
+@media (max-width: 760px) {
+  .lp-hero-txt .banner { max-width: 260px; }
+  .lp-term .term-body { min-height: 0; font-size: .78rem; padding: 16px; }
+  .lp-tl-n { display: none; }
+  .lp-bigpix { width: 72px; height: 72px; }
+}

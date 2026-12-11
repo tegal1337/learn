@@ -64,7 +64,24 @@
       });
     }
     svg.innerHTML = paths.join('');
+    if (!drawn && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      drawn = true;
+      svg.querySelectorAll('path').forEach(function (p, i) {
+        var len = p.getTotalLength();
+        p.style.strokeDasharray = p.classList.contains('spine') ? len : '5 5';
+        if (p.classList.contains('spine')) {
+          p.style.strokeDashoffset = len;
+          p.getBoundingClientRect();
+          p.style.transition = 'stroke-dashoffset ' + (0.5 + Math.min(len / 900, 0.8)) + 's ease ' + (i * 0.12) + 's';
+          p.style.strokeDashoffset = '0';
+        } else {
+          p.style.opacity = '0'; p.style.transition = 'opacity .5s ease ' + (0.4 + i * 0.03) + 's';
+          p.getBoundingClientRect(); p.style.opacity = '';
+        }
+      });
+    }
   };
+  var drawn = false;
 
   /* ---------- render status & progres ---------- */
   var nodes = canvas.querySelectorAll('[data-node]');

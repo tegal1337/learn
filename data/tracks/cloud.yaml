@@ -126,5 +126,4 @@ stages:
   - Bisa menyalahgunakan service account token dengan izin berlebih
   - Menyelesaikan sebagian besar skenario Kubernetes Goat
 level: menengah
-color: '#38b2e8'
 icon: cloud

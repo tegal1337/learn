@@ -111,5 +111,4 @@ stages:
   - Bisa mengeksploitasi use-after-free sederhana
   - Menyelesaikan minimal satu challenge heap dari CTF
 level: lanjut
-color: '#ec6fae'
 icon: stack

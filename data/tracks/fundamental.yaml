@@ -54,7 +54,7 @@ stages:
   - name: Professor Messer Network+ (video gratis)
     url: https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/
     note: Seri video lengkap materi jaringan dasar, gratis tanpa daftar.
-    type: course
+    type: video
   - name: Wireshark User's Guide
     url: https://www.wireshark.org/docs/wsug_html_chunked/
     note: Dokumentasi resmi. Fokus ke bab capture filter dan display filter.
@@ -98,7 +98,7 @@ stages:
   - name: jwt.io Introduction
     url: https://www.jwt.io/introduction
     note: Struktur JWT, penting untuk paham serangan token nanti.
-    type: tool
+    type: docs
   practice:
   - name: Burp Suite Community Edition
     url: https://portswigger.net/burp/communitydownload
@@ -146,5 +146,4 @@ stages:
   - Bisa membaca PoC exploit di GitHub dan menjelaskan alurnya
   - Tools buatanmu sendiri ada di repo GitHub
 level: pemula
-color: '#06afa7'
 icon: terminal

@@ -129,7 +129,7 @@ stages:
   - name: MalwareBazaar
     url: https://bazaar.abuse.ch/
     note: Sampel malware untuk latihan. Hanya buka di lab yang terisolasi.
-    type: tool
+    type: ref
   practice:
   - name: Malware-Traffic-Analysis.net
     url: https://www.malware-traffic-analysis.net/training-exercises.html
@@ -142,5 +142,4 @@ stages:
   - Bisa menjelaskan perilaku satu sampel malware dari awal sampai akhir
   - Bisa menulis aturan YARA yang mendeteksi sampel tersebut tanpa false positive berlebihan
 level: menengah–lanjut
-color: '#f08a5d'
 icon: code

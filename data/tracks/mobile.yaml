@@ -171,5 +171,4 @@ stages:
   - Bisa menguji satu aplikasi dari awal sampai laporan memakai checklist MASVS
   - Paham kontrol mana yang memang bisa dan tidak bisa dicek dari sisi klien
 level: menengah
-color: '#a78bfa'
 icon: phone
