@@ -21,6 +21,7 @@
   </div>
   <span class="lp-prog lp-prog-lg" data-track="{{ $t.slug }}" data-total="{{ len $t.stages }}"><span class="bar"><i style="width:0"></i></span><span class="txt">0/{{ len $t.stages }} tahap selesai</span></span>
 
+  <div class="lp-stagewrap">
   <nav class="lp-stepper" aria-label="Tahap">
     {{- range $i, $s := $t.stages }}
     <a href="#{{ $s.id }}" data-stage-link="{{ $t.slug }}/{{ $s.id }}"><b>{{ add $i 1 }}</b><span>{{ $s.title }}</span></a>
@@ -77,6 +78,15 @@
     </li>
     {{- end }}
   </ol>
+  </div>
+
+  {{- with where hugo.Data.certs "tracks" "intersect" (slice $t.slug) }}
+  <div class="lp-certs">
+    <div class="sh"><h2>sertifikasi terkait</h2><a class="more" href="{{ "sertifikasi/" | relURL }}">semua sertifikasi →</a></div>
+    <p class="faint" style="font-size:.8rem;margin:-6px 0 14px">Berbayar dan opsional. Materi jalur ini tetap bisa diselesaikan tanpa sertifikasi.</p>
+    <div class="ct-grid">{{ range . }}{{ partial "certcard.html" . }}{{ end }}</div>
+  </div>
+  {{- end }}
 
   <nav class="lp-next">
     {{- with .NextInSection }}<a class="btn" href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ else }}<span></span>{{ end }}

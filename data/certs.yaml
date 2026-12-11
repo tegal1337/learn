@@ -1,0 +1,258 @@
+# Sertifikasi berbayar. Hanya info, bukan bagian dari resource gratis.
+# exam: praktik (lab / laporan) atau teori (pilihan ganda / proctored)
+- abbr: Security+
+  name: CompTIA Security+
+  issuer: CompTIA
+  tracks: [fundamental]
+  level: pemula
+  exam: teori
+  url: https://www.comptia.org/en-us/certifications/security/
+  note: Konsep keamanan umum yang vendor-netral, berbasis ujian teori.
+- abbr: CJCA
+  name: HTB Certified Junior Cybersecurity Associate
+  issuer: Hack The Box
+  tracks: [fundamental]
+  level: pemula
+  exam: praktik
+  url: https://academy.hackthebox.com/preview/certifications/htb-certified-junior-cybersecurity-associate
+  note: Pintu masuk sertifikasi HTB, mencakup dasar ofensif dan defensif.
+- abbr: eJPT
+  name: eLearnSecurity Junior Penetration Tester
+  issuer: INE
+  tracks: [fundamental]
+  level: pemula
+  exam: praktik
+  url: https://ine.com/security/certifications/ejpt-certification
+  note: Ujian berbasis lab untuk pentester pemula.
+- abbr: PJPT
+  name: Practical Junior Penetration Tester
+  issuer: TCM Security
+  tracks: [fundamental, red-team]
+  level: pemula
+  exam: praktik
+  url: https://certifications.tcm-sec.com/pjpt/
+  note: Ujian praktik pentest jaringan internal dan Active Directory dasar.
+- abbr: OSCP+
+  name: OffSec Certified Professional (PEN-200)
+  issuer: OffSec
+  tracks: [web-api, red-team]
+  level: menengah
+  exam: praktik
+  url: https://www.offsec.com/courses/pen-200/
+  note: Ujian praktik pentest dari OffSec. Lulusan mendapat OSCP seumur hidup dan OSCP+ yang berlaku tiga tahun.
+- abbr: CPTS
+  name: HTB Certified Penetration Testing Specialist
+  issuer: Hack The Box
+  tracks: [web-api, red-team]
+  level: menengah
+  exam: praktik
+  url: https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist
+  note: Ujian praktik berhari-hari, diakhiri laporan pentest lengkap.
+- abbr: PNPT
+  name: Practical Network Penetration Tester
+  issuer: TCM Security
+  tracks: [red-team, osint]
+  level: menengah
+  exam: praktik
+  url: https://certifications.tcm-sec.com/pnpt/
+  note: Ujian praktik dari OSINT sampai Active Directory, plus presentasi laporan.
+- abbr: CompTIA PenTest+
+  name: CompTIA PenTest+
+  issuer: CompTIA
+  tracks: [web-api]
+  level: menengah
+  exam: teori
+  url: https://www.comptia.org/en-us/certifications/pentest/
+  note: Konsep dan proses pentest, cocok untuk lingkungan yang butuh sertifikasi vendor-netral.
+- abbr: BSCP
+  name: Burp Suite Certified Practitioner
+  issuer: PortSwigger
+  tracks: [web-api]
+  level: menengah
+  exam: praktik
+  url: https://portswigger.net/web-security/certification
+  note: Ujian praktik yang langsung nyambung dengan lab Web Security Academy.
+- abbr: CWES
+  name: HTB Certified Web Exploitation Specialist
+  issuer: Hack The Box
+  tracks: [web-api]
+  level: menengah
+  exam: praktik
+  url: https://academy.hackthebox.com/preview/certifications/htb-certified-web-exploitation-specialist
+  note: Web pentest dan bug bounty, dulu bernama CBBH.
+- abbr: eWPT
+  name: eLearnSecurity Web Application Penetration Tester
+  issuer: INE
+  tracks: [web-api]
+  level: menengah
+  exam: praktik
+  url: https://ine.com/security/certifications/ewpt-certification
+  note: Ujian praktik pengujian aplikasi web.
+- abbr: OSWE
+  name: OffSec Web Expert (WEB-300)
+  issuer: OffSec
+  tracks: [web-api]
+  level: lanjut
+  exam: praktik
+  url: https://www.offsec.com/courses/web-300/
+  note: White-box web pentest, yaitu membaca source code lalu menulis exploit.
+- abbr: CAPT
+  name: Certified Android Penetration Tester
+  issuer: Mobile Hacking Lab
+  tracks: [mobile-android]
+  level: menengah
+  exam: praktik
+  url: https://academy.mobilehackinglab.com/course/free-android-application-security-course
+  note: Materinya tersedia gratis lewat kursus Android Application Security.
+- abbr: eMAPT
+  name: eLearnSecurity Mobile Application Penetration Tester
+  issuer: INE
+  tracks: [mobile-android]
+  level: menengah
+  exam: praktik
+  url: https://ine.com/security/certifications/emapt-certification
+  note: Pengujian aplikasi mobile Android dan iOS.
+- abbr: CRTP
+  name: Certified Red Team Professional
+  issuer: Altered Security
+  tracks: [red-team]
+  level: menengah
+  exam: praktik
+  url: https://www.alteredsecurity.com/adlab
+  note: Serangan Active Directory di lab Windows yang dibangun khusus.
+- abbr: CRTO
+  name: Certified Red Team Operator
+  issuer: Zero-Point Security
+  tracks: [red-team]
+  level: menengah
+  exam: praktik
+  url: https://www.zeropointsecurity.co.uk/course/red-team-ops
+  note: Operasi red team dengan C2, dari initial access sampai objektif.
+- abbr: CAPE
+  name: HTB Certified Active Directory Pentesting Expert
+  issuer: Hack The Box
+  tracks: [red-team]
+  level: lanjut
+  exam: praktik
+  url: https://academy.hackthebox.com/preview/certifications/htb-certified-active-directory-pentesting-expert
+  note: Active Directory dan lingkungan enterprise tingkat lanjut.
+- abbr: OSEP
+  name: OffSec Experienced Penetration Tester (PEN-300)
+  issuer: OffSec
+  tracks: [red-team]
+  level: lanjut
+  exam: praktik
+  url: https://www.offsec.com/courses/pen-300/
+  note: Evasion dan serangan ke organisasi dengan pertahanan matang.
+- abbr: CARTP
+  name: Certified Azure Red Team Professional
+  issuer: Altered Security
+  tracks: [cloud-security, red-team]
+  level: menengah
+  exam: praktik
+  url: https://www.alteredsecurity.com/cartp
+  note: Serangan ke Azure dan Entra ID.
+- abbr: AWS Security
+  name: AWS Certified Security – Specialty
+  issuer: Amazon Web Services
+  tracks: [cloud-security]
+  level: menengah
+  exam: teori
+  url: https://aws.amazon.com/certification/certified-security-specialty/
+  note: Kontrol keamanan di AWS dari sisi defender, berguna untuk paham apa yang diserang.
+- abbr: CKS
+  name: Certified Kubernetes Security Specialist
+  issuer: The Linux Foundation
+  tracks: [cloud-security]
+  level: lanjut
+  exam: praktik
+  url: https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/
+  note: Ujian berbasis terminal untuk mengamankan cluster Kubernetes.
+- abbr: BTL1
+  name: Blue Team Level 1
+  issuer: Centri (Security Blue Team)
+  tracks: [digital-forensics]
+  level: pemula
+  exam: praktik
+  url: https://www.centri.org/certifications/blue-team-level-1
+  note: Ujian investigasi praktik untuk analis defensif pemula.
+- abbr: CDSA
+  name: HTB Certified Defensive Security Analyst
+  issuer: Hack The Box
+  tracks: [digital-forensics]
+  level: menengah
+  exam: praktik
+  url: https://academy.hackthebox.com/preview/certifications/htb-certified-defensive-security-analyst
+  note: Analisis defensif dan respons insiden, diakhiri laporan.
+- abbr: GCFA
+  name: GIAC Certified Forensic Analyst
+  issuer: GIAC
+  tracks: [digital-forensics]
+  level: lanjut
+  exam: teori
+  url: https://www.giac.org/certifications/certified-forensic-analyst-gcfa
+  note: Forensik dan incident response tingkat lanjut di lingkungan enterprise.
+- abbr: GCFE
+  name: GIAC Certified Forensic Examiner
+  issuer: GIAC
+  tracks: [digital-forensics]
+  level: menengah
+  exam: teori
+  url: https://www.giac.org/certifications/certified-forensic-examiner-gcfe
+  note: Forensik artefak Windows.
+- abbr: GREM
+  name: GIAC Reverse Engineering Malware
+  issuer: GIAC
+  tracks: [reverse-engineering]
+  level: lanjut
+  exam: teori
+  url: https://www.giac.org/certifications/reverse-engineering-malware-grem
+  note: Analisis dan reverse engineering malware.
+- abbr: OSED
+  name: OffSec Exploit Developer (EXP-301)
+  issuer: OffSec
+  tracks: [binary-exploitation, reverse-engineering]
+  level: lanjut
+  exam: praktik
+  url: https://www.offsec.com/courses/exp-301/
+  note: Exploit development Windows user mode, termasuk bypass mitigasi.
+- abbr: GOSI
+  name: GIAC Open Source Intelligence
+  issuer: GIAC
+  tracks: [osint]
+  level: menengah
+  exam: teori
+  url: https://www.giac.org/certifications/open-source-intelligence-gosi
+  note: Metodologi dan teknik OSINT.
+- abbr: OSWP
+  name: OffSec Wireless Professional (PEN-210)
+  issuer: OffSec
+  tracks: [hardware-iot]
+  level: menengah
+  exam: praktik
+  url: https://www.offsec.com/courses/pen-210/
+  note: Serangan jaringan wireless.
+- abbr: OSAI
+  name: OffSec AI Red Teamer (AI-300)
+  issuer: OffSec
+  tracks: [ai-security]
+  level: lanjut
+  exam: praktik
+  url: https://www.offsec.com/courses/ai-300/
+  note: Ujian praktik 24 jam menyerang lingkungan enterprise yang memakai AI.
+- abbr: COAE
+  name: HTB Certified Offensive AI Expert
+  issuer: Hack The Box
+  tracks: [ai-security]
+  level: lanjut
+  exam: praktik
+  url: https://academy.hackthebox.com/preview/certifications/htb-certified-offensive-ai-expert
+  note: Serangan terhadap sistem dan infrastruktur AI/ML.
+- abbr: AIRTP+
+  name: AI Red Teaming Professional
+  issuer: Learn Prompting
+  tracks: [ai-security]
+  level: menengah
+  exam: praktik
+  url: https://learnprompting.org/certificates/ai-red-teaming-professional-certification
+  note: Ujian praktik 24 jam seputar prompt injection, jailbreaking, dan pertahanan LLM.
